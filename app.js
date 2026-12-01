@@ -35,6 +35,13 @@ const I18N = {
     until_next:"Next alarm in", no_alarms:"No alarms set.", chess_p1:"Player 1", chess_p2:"Player 2",
     chess_minutes:"Minutes per side", chess_start:"Start game", tap_to_switch:"Tap your side after each move",
     metronome_tap:"Tap tempo", bpm:"BPM", tally_reset:"Reset",
+    help_sw_title:"How to use the stopwatch",
+    help_sw_body:"Press Start to begin timing. Record a lap at any moment to log an entry — each shows its own duration and the running total. Your best and worst entries are highlighted automatically. Use full screen for gyms, classrooms or stage timing.",
+    help_split_title:"How to use the split timer",
+    help_split_body:"Press Start to begin timing. Record a split at any moment to log an entry — each shows its own duration and the running total. Your best and worst entries are highlighted automatically. Use full screen for gyms, classrooms or stage timing.",
+    help_cd_title:"About the countdown timer",
+    help_cd_body:"Set any duration from a single second up to multiple years — pick a unit, enter a number, hit Set, then Start. Save named countdowns for recurring events or deadlines; they'll be here next time you visit.",
+    help_iv_title:"Build a routine",
   },
   es:{ brand:"StopwatchPro",
     nav_home:"Inicio", nav_stopwatch:"Cronómetro", nav_countdown:"Cuenta atrás",
@@ -143,7 +150,12 @@ const I18N = {
 };
 
 let LANG = localStorage.getItem('sp_lang') || 'en';
-function t(key){ return (I18N[LANG] && I18N[LANG][key]) || I18N.en[key] || key; }
+function t(key){
+  if (I18N[LANG] && I18N[LANG][key] != null) return I18N[LANG][key];
+  var chrome = window.I18NC && I18NC.chrome && I18NC.chrome[LANG];
+  if (chrome && chrome[key] != null) return chrome[key];
+  return I18N.en[key] != null ? I18N.en[key] : key;
+}
 
 function applyStaticI18n(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{
@@ -501,8 +513,8 @@ function stopwatchView(mode){ // mode: 'stopwatch' | 'splits'
       </div>
     </div>
     <div class="info-block">
-      <h2>How to use the ${mode==='splits'?'split timer':'stopwatch'}</h2>
-      <p>Press Start to begin timing. Record a ${mode==='splits'?'split':'lap'} at any moment to log an entry — each shows its own duration and the running total. Your best and worst entries are highlighted automatically. Use full screen for gyms, classrooms or stage timing.</p>
+      <h2 data-i18n="${mode==='splits'?'help_split_title':'help_sw_title'}">How to use the ${mode==='splits'?'split timer':'stopwatch'}</h2>
+      <p data-i18n="${mode==='splits'?'help_split_body':'help_sw_body'}">Press Start to begin timing. Record a ${mode==='splits'?'split':'lap'} at any moment to log an entry — each shows its own duration and the running total. Your best and worst entries are highlighted automatically. Use full screen for gyms, classrooms or stage timing.</p>
     </div>
   </div>`;
   buildNav();
@@ -616,8 +628,8 @@ function countdownView(){
       <div class="saved-list" id="savedList"></div>
     </div>
     <div class="info-block">
-      <h2>About the countdown timer</h2>
-      <p>Set any duration from a single second up to multiple years — pick a unit, enter a number, hit Set, then Start. Save named countdowns for recurring events or deadlines; they'll be here next time you visit.</p>
+      <h2 data-i18n="help_cd_title">About the countdown timer</h2>
+      <p data-i18n="help_cd_body">Set any duration from a single second up to multiple years — pick a unit, enter a number, hit Set, then Start. Save named countdowns for recurring events or deadlines; they'll be here next time you visit.</p>
     </div>
   </div>`;
   buildNav();
@@ -740,7 +752,7 @@ function intervalView(){
       </div>
 
       <div class="info-block" style="margin-top:28px;">
-        <h2>Build a routine</h2>
+        <h2 data-i18n="help_iv_title">Build a routine</h2>
         <div id="stepBuilder"></div>
         <button class="btn btn-ghost" id="btnAddStep" data-i18n="add_step">Add step</button>
         <div class="field-row" style="margin-top:14px;">
