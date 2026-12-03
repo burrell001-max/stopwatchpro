@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Why Your Timer Drifts, and How to Time Things Accurately | StopwatchPro</title>
+<meta name="description" content="Why browser and phone timers lose time, what throttling does to a hidden tab, and a simple checklist for timing things accurately without special equipment." />
+<meta name="keywords" content="timer advice, time management, stopwatch guide, productivity" />
+<link rel="canonical" href="https://stopwatchpro.xyz/blog-why-timers-drift.html" />
+  <link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/blog-why-timers-drift.html" />
+  <link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=es" />
+  <link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=fr" />
+  <link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=de" />
+  <link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=pt" />
+  <link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=it" />
+  <link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=nl" />
+  <link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=ja" />
+  <link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=ko" />
+  <link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=ar" />
+  <link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/blog-why-timers-drift.html" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="StopwatchPro" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://stopwatchpro.xyz/blog-why-timers-drift.html" />
+<meta property="og:title" content="Why Your Timer Drifts, and How to Time Things Accurately | StopwatchPro" />
+<meta property="og:description" content="Why browser and phone timers lose time, what throttling does to a hidden tab, and a simple checklist for timing things accurately without special equipment." />
+<meta property="og:site_name" content="StopwatchPro" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Why Your Timer Drifts, and How to Time Things Accurately | StopwatchPro" />
+<meta name="twitter:description" content="Why browser and phone timers lose time, what throttling does to a hidden tab, and a simple checklist for timing things accurately without special equipment." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='57' r='33' fill='none' stroke='%232952e3' stroke-width='9'/%3E%3Cpath d='M50 57V37' stroke='%232952e3' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "inLanguage": "en",
+  "headline": "Why Your Timer Drifts, and How to Time Things Accurately",
+  "description": "Why browser and phone timers lose time, what throttling does to a hidden tab, and a simple checklist for timing things accurately without special equipment.",
+  "dateModified": "2026-12-01",
+  "datePublished": "2026-12-01",
+  "author": {
+    "@type": "Organization",
+    "name": "StopwatchPro"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StopwatchPro"
+  },
+  "mainEntityOfPage": "https://stopwatchpro.xyz/blog-why-timers-drift.html"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why did my timer lose time while the tab was in the background?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browsers throttle timers in hidden tabs. A timer that counts interval callbacks falls behind; one that recalculates from the start time shows the correct value as soon as it runs again."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a phone stopwatch more accurate than a browser timer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both depend on the same underlying clock. A native app is less likely to be throttled while the screen is off, but it can be paused by the operating system too."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does changing the system clock affect a stopwatch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A well-built stopwatch uses a monotonic clock that ignores manual clock changes, so elapsed time stays correct. A date countdown deliberately follows the calendar clock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the millisecond display?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The display updates to the millisecond, but no browser timer is a laboratory instrument. Treat the last digits as resolution, not guaranteed precision."
+      }
+    }
+  ]
+}
+</script>
+
+  <style>
+    :root {
+      --sans: 'Inter', system-ui, sans-serif;
+      --mono: 'Share Tech Mono', monospace;
+      --radius: 12px;
+  --bg: #ffffff;
+  --surface: #f4f8fc;
+  --border: #d6e4f0;
+  --accent: #1e6fa8;
+  --accent2: #0d4d78;
+  --text: #1a1a1a;
+  --muted: #5a6b7a;
+  --danger: #e0304a;
+  --lap-alt: #eaf2fa;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; line-height: 1.7; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 1px solid var(--border); }
+    .logo { font-family: var(--mono); font-size: 1.25rem; color: var(--accent); letter-spacing: 0.06em; text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; margin-left: 24px; display: inline-block; padding: 6px 4px; }
+    nav a:hover { color: var(--text); }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+    .page-tag { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+    h1 { font-size: 2rem; font-weight: 600; margin-bottom: 18px; line-height: 1.25; }
+    .lede { color: var(--muted); font-size: 1.02rem; margin-bottom: 28px; }
+    article h2 { font-size: 1.25rem; font-weight: 600; margin: 32px 0 10px; }
+    article p { margin-bottom: 14px; }
+    article ul, article ol { margin: 0 0 16px 24px; }
+    article li { margin-bottom: 6px; }
+    article a, .card a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: var(--surface); }
+    .cta { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 32px 0; }
+    .cta a.btn { display: inline-block; margin-top: 8px; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 16px; }
+    .card h2 { font-size: 1.1rem; margin-bottom: 6px; }
+    .card h2 a { text-decoration: none; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 20px; font-size: 0.78rem; color: var(--muted); }
+    footer a { color: var(--muted); margin: 0 6px; }
+    @media (max-width: 600px) { header { padding: 14px 16px; } main { padding: 28px 16px; } h1 { font-size: 1.5rem; } th, td { padding: 6px; } }
+  select#langSelect{ border:1px solid var(--border); background:var(--surface);
+    color:var(--text); border-radius:999px; padding:7px 9px; font:inherit;
+    font-size:0.78rem; font-weight:600; cursor:pointer; }
+  footer .footer-social{display:flex; flex-wrap:wrap; gap:4px 12px; justify-content:center; margin:0 0 6px;}
+footer .footer-social a{margin:0; border-bottom:1px solid transparent;}
+footer .footer-social a:hover,footer .footer-social a:focus-visible{border-bottom-color:currentColor;}
+</style>
+<script data-goatcounter="https://stopwatch.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <a href="/" class="logo">⏱ StopwatchPro</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="guides.html">Guides</a>
+    <a href="blog.html">Blog</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+    <option value="pt">Português</option>
+    <option value="it">Italiano</option>
+    <option value="nl">Nederlands</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+    <option value="ar">العربية</option>
+  </select>
+</header>
+<main>
+  <div class="page-tag">Accuracy</div>
+  <article>
+  <h1>Why Your Timer Drifts, and How to Time Things Accurately</h1>
+  <p class="lede">A timer that reads 10:00 when seven minutes have really passed is not broken. Here is what is happening, and how to measure time you can trust.</p>
+<p>A timer that reads 10:00 when the real elapsed time is 10:07 is not broken; it is doing what browsers and phones are designed to do. Understanding why timers drift is the difference between trusting a measurement and being misled by one.</p>
+<h2>Counting ticks is fragile</h2>
+<p>A simple timer adds one second to a counter every time its interval fires. That works until the interval does not fire on time. Browsers throttle timers in background tabs, phones slow JavaScript when the screen locks, and a busy page can delay a callback by hundreds of milliseconds. Each delay is tiny; a thousand of them is not.</p>
+<p>The fix is to stop counting ticks and read the clock instead. A correct timer stores the start time and, on every update, calculates the difference from the current time. Late updates then show the correct value rather than accumulating error. The tools on this site work this way, which is why a tab that was asleep for a minute catches up instead of losing a minute.</p>
+<h2>Background tabs and sleeping devices</h2>
+<ul><li>Browsers reduce timer frequency in hidden tabs, sometimes to once per minute.</li><li>Operating systems may suspend a laptop or phone entirely, stopping timers completely.</li><li>Audio and video calls, heavy pages and battery-saver modes all increase the chance of throttling.</li><li>Waking from sleep can leave a page running for a moment before its timers resume.</li></ul>
+<p>For anything important, keep the tab visible and the device awake. If a timer must run while the screen is off, use the device clock app rather than a browser tab, or check back and verify the elapsed time against a wall clock.</p>
+<h2>Long durations and clock changes</h2>
+<p>Timers that measure elapsed time should use a monotonic source, which is not affected by the user or the network changing the system clock. A countdown to a calendar date is different: it must use the real wall clock, including time zones and daylight saving, which is why date countdowns recalculate from the target timestamp instead of adding days one at a time.</p>
+<h2>A five-point accuracy checklist</h2>
+<ol><li>Prefer a timer that recalculates from the clock rather than counting intervals. Our <a href="stopwatch.html">stopwatch</a> and <a href="countdown-timer.html">countdown timer</a> both do this.</li><li>Keep the tab in the foreground for timing that matters.</li><li>Disable battery-saver mode when you need precise long runs.</li><li>For anything over an hour, sanity-check the reading against a second device.</li><li>When comparing results, keep the method identical: same device, same conditions.</li></ol>
+<h2>Reaction times are a different problem</h2>
+<p>Measuring a human reaction adds display latency and input latency on top of the timer itself. A screen that refreshes 60 times a second can add up to about 16 ms before the change is even drawn; a wireless mouse adds its own delay. That is why the <a href="reaction-time-test.html">reaction time test</a> is best used to compare your own runs on the same hardware rather than to produce an absolute score.</p>
+<h2>What drift does and does not affect</h2>
+<p>Drift matters when the elapsed time is the product: a race, a lab step, a billable hour. It matters less when the timer is a prompt to move on, such as a writing sprint or a classroom transition. Knowing which one you are doing tells you how much engineering the moment needs. Our <a href="work-hours-calculator.html">work hours calculator</a> avoids the issue entirely by subtracting clock times after the fact, which is the right approach for timesheets.</p>
+
+  <div class="cta"><strong>Time it properly.</strong><br>The stopwatch recalculates from the clock, so late updates cannot make it drift.<br><a class="btn" href="stopwatch.html">Open the stopwatch</a></div>
+  <h2>Frequently Asked Questions</h2>
+<h3>Why did my timer lose time while the tab was in the background?</h3>
+<p>Browsers throttle timers in hidden tabs. A timer that counts interval callbacks falls behind; one that recalculates from the start time shows the correct value as soon as it runs again.</p>
+<h3>Is a phone stopwatch more accurate than a browser timer?</h3>
+<p>Both depend on the same underlying clock. A native app is less likely to be throttled while the screen is off, but it can be paused by the operating system too.</p>
+<h3>Does changing the system clock affect a stopwatch?</h3>
+<p>A well-built stopwatch uses a monotonic clock that ignores manual clock changes, so elapsed time stays correct. A date countdown deliberately follows the calendar clock.</p>
+<h3>How accurate is the millisecond display?</h3>
+<p>The display updates to the millisecond, but no browser timer is a laboratory instrument. Treat the last digits as resolution, not guaranteed precision.</p>
+  <h2>More reading</h2>
+  <ul><li><a href="reaction-time-test.html">Reaction Test</a></li><li><a href="work-hours-calculator.html">Work Hours Calculator</a></li><li><a href="guide-time-practice-exams.html">Timing practice exams</a></li><li><a href="blog.html">All blog posts</a></li><li><a href="guides.html">All guides</a></li></ul>
+  </article>
+</main>
+<footer>
+  <p>&copy; 2026 StopwatchPro &nbsp;|&nbsp;
+    <a href="guides.html">Guides</a>
+    <a href="blog.html">Blog</a>
+    <a href="faq.html">FAQ</a>
+    <a href="how-to-use.html">How to Use</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms</a>
+    <a href="contact.html">Contact</a>
+  </p>
+  <nav class="footer-social" aria-label="StopwatchPro on social media" style="margin-top:12px;">
+    <a href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="StopwatchPro on Facebook (opens in a new tab)">Facebook</a>
+    <a href="https://www.pinterest.com/FashionTrendsforward/" target="_blank" rel="noopener noreferrer" aria-label="StopwatchPro on Pinterest (opens in a new tab)">Pinterest</a>
+    <a href="https://www.instagram.com/amazing_top_deals/" target="_blank" rel="noopener noreferrer" aria-label="StopwatchPro on Instagram (opens in a new tab)">Instagram</a>
+  </nav>
+</footer>
+<script src="i18n-languages.js?v=20261210"></script>
+<script src="i18n-chrome.js?v=20261210"></script>
+<script src="site-i18n.js?v=20261210"></script>
+</body>
+</html>
