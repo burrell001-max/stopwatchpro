@@ -62,11 +62,8 @@ TOOL_LABELS = {
     'date-countdown.html': 'Date Countdown', 'breathing-timer.html': 'Breathing Timer',
 }
 
-SOCIAL = '''  <nav class="footer-social" aria-label="StopwatchPro on social media" style="margin-top:12px;">
-    <a href="https://www.facebook.com/AmazeCentral1" target="_blank" rel="noopener noreferrer" aria-label="StopwatchPro on Facebook (opens in a new tab)">Facebook</a>
-    <a href="https://www.pinterest.com/FashionTrendsforward/" target="_blank" rel="noopener noreferrer" aria-label="StopwatchPro on Pinterest (opens in a new tab)">Pinterest</a>
-    <a href="https://www.instagram.com/amazing_top_deals/" target="_blank" rel="noopener noreferrer" aria-label="StopwatchPro on Instagram (opens in a new tab)">Instagram</a>
-  </nav>'''
+# Footer social nav removed: it linked to accounts for other brands, not StopwatchPro.
+SOCIAL = ''
 
 ACCENTS = {
     'speech': '#b02a5b', 'reaction': '#d97706', 'hours': '#2f7d5b',
