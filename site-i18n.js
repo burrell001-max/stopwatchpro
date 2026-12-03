@@ -198,6 +198,28 @@
     setMeta('meta[name="twitter:description"]', m.twitterDescription || src.twitterDescription);
   }
 
+  /* Attribute hooks: data-i18n-aria-label, data-i18n-aria-description,
+     data-i18n-title, data-i18n-placeholder and data-i18n-alt name a chrome
+     key, so labels outside the page regions are translated too. */
+  var ATTR_HOOKS = [
+    ['data-i18n-aria-label', 'aria-label'],
+    ['data-i18n-aria-description', 'aria-description'],
+    ['data-i18n-title', 'title'],
+    ['data-i18n-placeholder', 'placeholder'],
+    ['data-i18n-alt', 'alt']
+  ];
+
+  function applyAttrs(chrome) {
+    for (var a = 0; a < ATTR_HOOKS.length; a++) {
+      var hook = ATTR_HOOKS[a][0], attr = ATTR_HOOKS[a][1];
+      var nodes = document.querySelectorAll('[' + hook + ']');
+      for (var i = 0; i < nodes.length; i++) {
+        var value = chrome[nodes[i].getAttribute(hook)];
+        if (value != null) nodes[i].setAttribute(attr, value);
+      }
+    }
+  }
+
   function applyChrome() {
     var chrome = (window.I18NC && window.I18NC.chrome && window.I18NC.chrome[lang]) || null;
     if (!chrome) return;
@@ -206,6 +228,7 @@
       var value = chrome[nodes[i].getAttribute('data-i18n')];
       if (value != null && nodes[i].textContent !== value) nodes[i].textContent = value;
     }
+    applyAttrs(chrome);
   }
 
   function replace(selector, html) {
@@ -311,7 +334,13 @@
       'html[dir="rtl"] body{direction:rtl;}' +
       'html[dir="rtl"] header nav a{margin-left:0;margin-right:24px;}' +
       'html[dir="rtl"] .footer-social a{margin-left:0;margin-right:10px;}' +
-      'html[dir="rtl"] th,html[dir="rtl"] td{text-align:right;}';
+      'html[dir="rtl"] th,html[dir="rtl"] td{text-align:right;}' +
+      /* Timers, lap/split times and counters are numbers, not prose: isolate
+         them and keep them left-to-right so RTL pages cannot flip the digits. */
+      '[role="timer"],.big-display,.cs-time,.lap-t,.preview,.si-sub,' +
+      '.metro-bpm,.tally-count{unicode-bidi:isolate;}' +
+      '.big-display,.cs-time,.lap-t,.preview,.si-sub,.metro-bpm,' +
+      '.tally-count{direction:ltr;}';
     document.head.appendChild(style);
   }
 

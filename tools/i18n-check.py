@@ -14,6 +14,8 @@ For every i18n/pages/<page>.<lang>.json pack this checks:
   - keys: the top-level keys, metadata keys, section selectors and JSON-LD
     keys match the English page the pack was built from, so a pack cannot
     drift away from the English source;
+  - schema: the pack matches i18n/schema.json, the shared contract that
+    documents the format and keeps the key set identical everywhere;
   - language: no visible sentence is still the English sentence (brand names,
     numbers, units and labels that are genuinely the same in the target
     language are ignored). Attribute values are not compared.
@@ -35,6 +37,55 @@ build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
 
 PACK_DIR = os.path.join(build.ROOT, 'i18n', 'pages')
+SCHEMA_PATH = os.path.join(build.ROOT, 'i18n', 'schema.json')
+
+TYPES = {
+    'object': dict, 'array': list, 'string': str,
+    'number': (int, float), 'integer': int, 'boolean': bool,
+}
+
+
+def schema_errors(value, schema, path):
+    """The parts of the JSON Schema subset the pack contract uses."""
+    errors = []
+    if 'const' in schema and value != schema['const']:
+        errors.append('%s: expected %r' % (path, schema['const']))
+    if 'enum' in schema and value not in schema['enum']:
+        errors.append('%s: %r is not one of %s' % (path, value, schema['enum']))
+    kind = schema.get('type')
+    if kind and not isinstance(value, TYPES[kind]):
+        return errors + ['%s: expected %s' % (path, kind)]
+    if isinstance(value, dict):
+        for name in schema.get('required', []):
+            if name not in value:
+                errors.append('%s: missing required %r' % (path, name))
+        properties = schema.get('properties', {})
+        extra = schema.get('additionalProperties', True)
+        for name, child in value.items():
+            if name in properties:
+                errors.extend(schema_errors(child, properties[name],
+                                            '%s.%s' % (path, name)))
+            elif extra is False:
+                errors.append('%s: unexpected key %r' % (path, name))
+            elif isinstance(extra, dict):
+                errors.extend(schema_errors(child, extra,
+                                            '%s.%s' % (path, name)))
+    if isinstance(value, list):
+        minimum = schema.get('minItems', 0)
+        if len(value) < minimum:
+            errors.append('%s: needs at least %d item(s)' % (path, minimum))
+        items = schema.get('items')
+        if isinstance(items, dict):
+            for index, child in enumerate(value):
+                errors.extend(schema_errors(child, items,
+                                            '%s[%d]' % (path, index)))
+    if isinstance(value, str):
+        minimum = schema.get('minLength', 0)
+        if len(value) < minimum:
+            errors.append('%s: shorter than %d characters' % (path, minimum))
+        if schema.get('pattern') and not re.search(schema['pattern'], value):
+            errors.append('%s: does not match %s' % (path, schema['pattern']))
+    return errors
 
 # Common English words: a run that still matches the English source and
 # contains one of these is an untranslated sentence, not a shared label.
@@ -93,7 +144,8 @@ def main():
     except Exception:
         pass
 
-    layout, keys, leftovers = [], [], []
+    schema = json.load(open(SCHEMA_PATH, encoding='utf-8'))
+    layout, keys, leftovers, invalid = [], [], [], []
     checked = 0
 
     for name in build.pages():
@@ -131,6 +183,9 @@ def main():
                 layout.append('%s: %s' % (label, reason))
                 continue
 
+            for problem in schema_errors(pack, schema, '$'):
+                invalid.append('%s: %s' % (label, problem))
+
             if list(pack) != ['v', 'meta', 'sections', 'ld']:
                 keys.append('%s: top-level keys %s' % (label, list(pack)))
                 continue
@@ -163,18 +218,20 @@ def main():
                 if found:
                     leftovers.append((label, sel, found))
 
-    print('packs checked: %d | layout: %d | key problems: %d | '
+    print('packs checked: %d | layout: %d | schema: %d | key problems: %d | '
           'English leftovers: %d'
-          % (checked, len(layout), len(keys), len(leftovers)))
+          % (checked, len(layout), len(invalid), len(keys), len(leftovers)))
     for problem in layout:
         print('  layout:', problem)
+    for problem in invalid:
+        print('  schema:', problem)
     for problem in keys:
         print('  keys:', problem)
     for label, sel, found in leftovers:
         print('  untranslated: %s %s (%d): %s'
               % (label, sel, len(found), ' | '.join(found[:3])))
 
-    return 1 if layout or keys or leftovers else 0
+    return 1 if layout or invalid or keys or leftovers else 0
 
 
 if __name__ == '__main__':

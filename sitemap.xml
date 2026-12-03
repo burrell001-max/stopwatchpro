@@ -1,43 +1,603 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stopwatchpro.xyz/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/about.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/alarm.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/blog-timeboxing-your-day.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/blog-two-minute-rule.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/blog-why-timers-drift.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/blog.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/breathing-timer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/chess-clock.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/clock.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/contact.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/countdown-timer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/date-countdown.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/exam-timer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/faq.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-chess-time-controls.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-metronome-practice.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-pacing-a-5k.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-pomodoro-technique.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-rest-between-sets.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-tabata-hiit-timer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-time-practice-exams.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guide-timers-in-the-classroom.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/guides.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/how-to-use.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/interval-timer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/lap-timer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/metronome.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/pomodoro-timer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/privacy.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/reaction-time-test.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/speech-timer.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/splits.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/stopwatch.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/tally-counter.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/terms.html</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://stopwatchpro.xyz/work-hours-calculator.html</loc><lastmod>2026-12-01</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://stopwatchpro.xyz/about.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/about.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/about.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/about.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/about.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/about.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/about.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/about.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/about.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/about.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/about.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/about.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/alarm.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/alarm.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/alarm.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/alarm.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/alarm.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/alarm.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/alarm.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/alarm.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/alarm.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/alarm.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/alarm.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/alarm.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/blog-meeting-that-ends-on-time.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/blog-timeboxing-your-day.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/blog-timeboxing-your-day.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/blog-two-minute-rule.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/blog-two-minute-rule.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/blog-two-minute-rule.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/blog-two-minute-rule.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/blog-why-timers-drift.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/blog-why-timers-drift.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/blog-why-timers-drift.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/blog-why-timers-drift.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/blog.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/blog.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/blog.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/blog.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/blog.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/blog.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/blog.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/blog.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/blog.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/blog.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/blog.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/blog.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/breathing-timer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/breathing-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/breathing-timer.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/breathing-timer.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/breathing-timer.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/breathing-timer.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/breathing-timer.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/breathing-timer.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/breathing-timer.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/breathing-timer.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/breathing-timer.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/breathing-timer.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/chess-clock.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/chess-clock.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/chess-clock.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/chess-clock.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/chess-clock.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/chess-clock.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/chess-clock.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/chess-clock.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/chess-clock.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/chess-clock.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/chess-clock.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/chess-clock.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/clock.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/clock.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/clock.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/clock.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/clock.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/clock.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/clock.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/clock.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/clock.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/clock.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/clock.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/clock.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/contact.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/contact.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/contact.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/contact.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/contact.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/contact.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/contact.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/contact.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/contact.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/contact.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/contact.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/countdown-timer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/countdown-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/countdown-timer.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/countdown-timer.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/countdown-timer.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/countdown-timer.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/countdown-timer.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/countdown-timer.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/countdown-timer.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/countdown-timer.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/countdown-timer.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/countdown-timer.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/date-countdown.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/date-countdown.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/date-countdown.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/date-countdown.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/date-countdown.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/date-countdown.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/date-countdown.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/date-countdown.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/date-countdown.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/date-countdown.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/date-countdown.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/date-countdown.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/exam-timer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/exam-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/exam-timer.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/exam-timer.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/exam-timer.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/exam-timer.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/exam-timer.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/exam-timer.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/exam-timer.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/exam-timer.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/exam-timer.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/exam-timer.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/faq.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/faq.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/faq.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/faq.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/faq.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/faq.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/faq.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/faq.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/faq.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/faq.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/faq.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-chess-time-controls.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-chess-time-controls.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-chess-time-controls.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-chess-time-controls.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-how-long-to-steep-tea.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-metronome-practice.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-metronome-practice.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-metronome-practice.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-metronome-practice.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-pacing-a-5k.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-pacing-a-5k.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-pomodoro-technique.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-pomodoro-technique.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-rest-between-sets.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-rest-between-sets.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-rest-between-sets.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-rest-between-sets.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-tabata-hiit-timer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-tabata-hiit-timer.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-time-a-speech-or-presentation.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-time-practice-exams.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-time-practice-exams.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-time-practice-exams.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-time-practice-exams.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guide-timers-in-the-classroom.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guide-timers-in-the-classroom.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/guides.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/guides.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/guides.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/guides.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/guides.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/guides.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/guides.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/guides.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/guides.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/guides.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/guides.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/guides.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/how-to-use.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/how-to-use.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/how-to-use.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/how-to-use.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/how-to-use.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/how-to-use.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/how-to-use.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/how-to-use.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/how-to-use.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/how-to-use.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/how-to-use.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/how-to-use.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/interval-timer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/interval-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/interval-timer.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/interval-timer.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/interval-timer.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/interval-timer.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/interval-timer.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/interval-timer.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/interval-timer.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/interval-timer.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/interval-timer.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/interval-timer.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/lap-timer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/lap-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/lap-timer.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/lap-timer.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/lap-timer.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/lap-timer.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/lap-timer.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/lap-timer.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/lap-timer.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/lap-timer.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/lap-timer.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/lap-timer.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/metronome.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/metronome.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/metronome.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/metronome.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/metronome.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/metronome.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/metronome.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/metronome.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/metronome.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/metronome.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/metronome.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/metronome.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/pomodoro-timer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/pomodoro-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/pomodoro-timer.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/pomodoro-timer.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/privacy.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/privacy.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/privacy.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/privacy.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/privacy.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/privacy.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/privacy.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/privacy.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/privacy.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/privacy.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/reaction-time-test.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/reaction-time-test.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/reaction-time-test.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/reaction-time-test.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/speech-timer.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/speech-timer.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/speech-timer.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/speech-timer.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/speech-timer.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/speech-timer.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/speech-timer.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/speech-timer.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/speech-timer.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/speech-timer.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/speech-timer.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/speech-timer.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/splits.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/splits.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/splits.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/splits.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/splits.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/splits.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/splits.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/splits.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/splits.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/splits.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/splits.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/splits.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/stopwatch.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/stopwatch.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/stopwatch.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/stopwatch.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/stopwatch.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/stopwatch.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/stopwatch.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/stopwatch.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/stopwatch.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/stopwatch.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/stopwatch.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/stopwatch.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/tally-counter.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/tally-counter.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/tally-counter.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/tally-counter.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/tally-counter.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/tally-counter.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/tally-counter.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/tally-counter.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/tally-counter.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/tally-counter.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/tally-counter.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/tally-counter.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/terms.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/terms.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/terms.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/terms.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/terms.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/terms.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/terms.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/terms.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/terms.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/terms.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/terms.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/work-hours-calculator.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/work-hours-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=it"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=nl"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=ko"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/work-hours-calculator.html"/>
+  </url>
 </urlset>

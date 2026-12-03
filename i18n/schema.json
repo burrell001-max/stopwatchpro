@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://stopwatchpro.xyz/i18n/schema.json",
+  "title": "StopwatchPro page pack",
+  "description": "One translated page pack: i18n/pages/<page>.<lang>.json. Checked by tools/i18n-check.py, which also compares it with the English page it was built from.",
+  "type": "object",
+  "required": ["v", "meta", "sections", "ld"],
+  "additionalProperties": false,
+  "properties": {
+    "v": {
+      "description": "Pack format version.",
+      "const": 1
+    },
+    "meta": {
+      "description": "Translated title, description and social metadata. A key is omitted when the English page leaves it empty.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "ogTitle": { "type": "string", "minLength": 1 },
+        "ogDescription": { "type": "string", "minLength": 1 },
+        "twitterTitle": { "type": "string", "minLength": 1 },
+        "twitterDescription": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sections": {
+      "description": "Translated page regions, in document order. .info-block may repeat.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sel", "html"],
+        "additionalProperties": false,
+        "properties": {
+          "sel": {
+            "type": "string",
+            "enum": ["header", "main", "footer", "#toolIntro", ".info-block"]
+          },
+          "html": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "ld": {
+      "description": "Translated JSON-LD strings, keyed by the English string they replace.",
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    }
+  }
+}

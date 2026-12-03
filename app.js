@@ -11,6 +11,26 @@
 --------------------------------------------------------- */
 const I18N = {
   en:{ brand:"StopwatchPro",
+    btn_close:"Close",
+    lbl_dark_mode:"Dark mode",
+    btn_toggle_dark:"Toggle dark mode",
+    lbl_settings:"Settings",
+    lbl_colors_a11y:"Colors & accessibility",
+    lbl_countdown_unit:"Countdown unit",
+    lbl_countdown_amount:"Countdown amount",
+    lbl_step_duration:"Step duration in seconds",
+    lbl_alarm_sound:"Alarm sound",
+    lbl_tempo_bpm:"Tempo, beats per minute",
+    card_sw_sub:"Millisecond-accurate timing with unlimited laps.",
+    card_cd_sub:"Any duration from 1 second to multiple years.",
+    card_go:"Open tool →",
+    card_open:"Open {tool}",
+    seo_big_title:"Built for big screens",
+    seo_big_body:"Every tool has a true full-screen mode with oversized digits — perfect for classrooms, gyms, conference rooms and stage presentations.",
+    seo_everywhere_title:"Works everywhere",
+    seo_everywhere_body:"Runs entirely in your browser on desktop, tablet or mobile. No installs, no accounts, fast to load.",
+    seo_saved_title:"Your timers, saved locally",
+    seo_saved_body:"Countdowns, interval routines and alarms save to your device automatically, ready whenever you come back.",
     nav_home:"Home", nav_stopwatch:"Stopwatch", nav_countdown:"Countdown",
     nav_splits:"Split Timer", nav_interval:"Interval", nav_clock:"Clock",
     nav_alarm:"Alarm", nav_metronome:"Metronome", nav_chess:"Chess Clock", nav_tally:"Tally Counter",
@@ -153,11 +173,38 @@ const I18N = {
 };
 
 let LANG = localStorage.getItem('sp_lang') || 'en';
-function t(key){
-  if (I18N[LANG] && I18N[LANG][key] != null) return I18N[LANG][key];
-  var chrome = window.I18NC && I18NC.chrome && I18NC.chrome[LANG];
-  if (chrome && chrome[key] != null) return chrome[key];
-  return I18N.en[key] != null ? I18N.en[key] : key;
+/* Strings resolve in this order: the tool dictionary for the language, then the
+   shared chrome layer, then English. A value may use {name} placeholders, which
+   the caller fills with values that change (a tool name, a count, a date). */
+function t(key, vars){
+  var text;
+  if (I18N[LANG] && I18N[LANG][key] != null) text = I18N[LANG][key];
+  else {
+    var chrome = window.I18NC && I18NC.chrome && I18NC.chrome[LANG];
+    if (chrome && chrome[key] != null) text = chrome[key];
+    else text = I18N.en[key] != null ? I18N.en[key] : key;
+  }
+  if (vars) text = String(text).replace(/\{(\w+)\}/g,
+    (match, name)=> vars[name] != null ? vars[name] : match);
+  return text;
+}
+
+/* Attribute hooks: data-i18n-aria-label, data-i18n-aria-description,
+   data-i18n-title, data-i18n-placeholder and data-i18n-alt hold a key, so a
+   label is translated like visible text instead of being hardcoded. */
+const I18N_ATTRS = [
+  ['data-i18n-aria-label', 'aria-label'],
+  ['data-i18n-aria-description', 'aria-description'],
+  ['data-i18n-title', 'title'],
+  ['data-i18n-placeholder', 'placeholder'],
+  ['data-i18n-alt', 'alt'],
+];
+function applyI18nAttributes(){
+  I18N_ATTRS.forEach(([hook, attr])=>{
+    document.querySelectorAll('['+hook+']').forEach(el=>{
+      el.setAttribute(attr, t(el.getAttribute(hook)));
+    });
+  });
 }
 
 function applyStaticI18n(){
@@ -165,7 +212,13 @@ function applyStaticI18n(){
     const k = el.getAttribute('data-i18n');
     el.textContent = t(k);
   });
-  document.getElementById('langSelect').value = LANG;
+  applyI18nAttributes();
+  document.querySelectorAll('.primary-card[data-tool]').forEach(card=>{
+    card.setAttribute('aria-label',
+      t('card_open', {tool: toolLabel(card.getAttribute('data-tool'))}));
+  });
+  const picker = document.getElementById('langSelect');
+  if(picker) picker.value = LANG;
 }
 
 /* ---------------------------------------------------------
@@ -458,14 +511,18 @@ function renderHome(){
     <p data-i18n="hero_sub">Stopwatch, countdown, intervals, alarms and more — fast, distraction-free, and built for presentations, workouts, classrooms and meetings.</p>
 
     <div class="primary-tools">
-      ${primary.map(tl=>`
-        <a href="${toolHref(tl.id)}" class="primary-card" style="--card-color:var(${tl.color})">
+      ${primary.map(tl=>{
+        const cardKey = tl.id==='stopwatch' ? 'card_sw_sub' : 'card_cd_sub';
+        return `
+        <a href="${toolHref(tl.id)}" class="primary-card" data-tool="${tl.id}" style="--card-color:var(${tl.color})"
+           aria-label="${t('card_open', {tool: toolLabel(tl.id)})}">
           <span class="tool-icon">${tl.icon}</span>
           <h2 data-i18n="nav_${tl.id}">${toolLabel(tl.id)}</h2>
-          <div class="preview">${tl.id==='stopwatch' ? '00:00.000' : '01:00:00'}</div>
-          <p>${tl.id==='stopwatch' ? 'Millisecond-accurate timing with unlimited laps.' : 'Any duration from 1 second to multiple years.'}</p>
-          <span class="go">Open tool →</span>
-        </a>`).join('')}
+          <div class="preview"><bdi>${tl.id==='stopwatch' ? '00:00.000' : '01:00:00'}</bdi></div>
+          <p data-i18n="${cardKey}">${t(cardKey)}</p>
+          <span class="go" data-i18n="card_go">${t('card_go')}</span>
+        </a>`;
+      }).join('')}
     </div>
 
     <div class="quick-access-label" data-i18n="quick_access">Quick access</div>
@@ -479,9 +536,9 @@ function renderHome(){
   </section>
 
   <section class="seo-grid">
-    <div class="seo-card"><h3>Built for big screens</h3><p>Every tool has a true full-screen mode with oversized digits — perfect for classrooms, gyms, conference rooms and stage presentations.</p></div>
-    <div class="seo-card"><h3>Works everywhere</h3><p>Runs entirely in your browser on desktop, tablet or mobile. No installs, no accounts, fast to load.</p></div>
-    <div class="seo-card"><h3>Your timers, saved locally</h3><p>Countdowns, interval routines and alarms save to your device automatically, ready whenever you come back.</p></div>
+    <div class="seo-card"><h3 data-i18n="seo_big_title">Built for big screens</h3><p data-i18n="seo_big_body">Every tool has a true full-screen mode with oversized digits — perfect for classrooms, gyms, conference rooms and stage presentations.</p></div>
+    <div class="seo-card"><h3 data-i18n="seo_everywhere_title">Works everywhere</h3><p data-i18n="seo_everywhere_body">Runs entirely in your browser on desktop, tablet or mobile. No installs, no accounts, fast to load.</p></div>
+    <div class="seo-card"><h3 data-i18n="seo_saved_title">Your timers, saved locally</h3><p data-i18n="seo_saved_body">Countdowns, interval routines and alarms save to your device automatically, ready whenever you come back.</p></div>
   </section>
 
   <section class="seo-grid">
@@ -567,7 +624,7 @@ function stopwatchView(mode){ // mode: 'stopwatch' | 'splits'
     for(let i=laps.length-1;i>=0;i--){
       const lap=laps[i]; const li=document.createElement('li');
       const lf=fmtStopwatch(lap.split), tf=fmtStopwatch(lap.total);
-      li.innerHTML = `<span class="lap-num">#${pad(i+1)}</span><span class="lap-t">${lf.main}${lf.ms}</span><span>${tf.main}${tf.ms}</span>`;
+      li.innerHTML = `<span class="lap-num">#${pad(i+1)}</span><span class="lap-t"><bdi>${lf.main}${lf.ms}</bdi></span><span><bdi>${tf.main}${tf.ms}</bdi></span>`;
       if(splits.length>1){ if(lap.split===best) li.classList.add('best'); if(lap.split===worst) li.classList.add('worst'); }
       lapList.appendChild(li);
     }
@@ -632,7 +689,7 @@ function countdownView(){
       </div>
 
       <div class="dropdown-row">
-        <select id="unitSelect" aria-label="Countdown unit">
+        <select id="unitSelect" data-i18n-aria-label="lbl_countdown_unit" aria-label="Countdown unit">
           <option value="s">${t('countdown_units_s')}</option>
           <option value="m" selected>${t('countdown_units_m')}</option>
           <option value="h">${t('countdown_units_h')}</option>
@@ -641,7 +698,7 @@ function countdownView(){
           <option value="mo">${t('countdown_units_mo')}</option>
           <option value="y">${t('countdown_units_y')}</option>
         </select>
-        <input class="text-input" style="max-width:100px;font-family:var(--mono);text-align:center;" id="unitAmount" type="number" min="1" value="1" aria-label="Countdown amount">
+        <input class="text-input" style="max-width:100px;font-family:var(--mono);text-align:center;" id="unitAmount" type="number" min="1" value="1" data-i18n-aria-label="lbl_countdown_amount" aria-label="Countdown amount">
         <button class="btn btn-ghost" id="btnApply">Set</button>
       </div>
       <div class="field-row">
@@ -802,7 +859,7 @@ function intervalView(){
     builder.innerHTML = steps.map((s,i)=>`
       <div class="step-row" data-i="${i}">
         <input type="text" value="${s.name}" data-f="name" placeholder="${t('step_name')}">
-        <input type="number" class="step-dur" value="${s.seconds}" min="1" data-f="seconds" aria-label="Step duration in seconds">
+        <input type="number" class="step-dur" value="${s.seconds}" min="1" data-f="seconds" data-i18n-aria-label="lbl_step_duration" aria-label="Step duration in seconds">
         <button data-act="rm" title="${t('delete')}">✕</button>
       </div>`).join('');
     builder.querySelectorAll('.step-row').forEach(row=>{
@@ -931,7 +988,7 @@ function alarmView(){
       </div>
       <div class="field-row">
         <input class="text-input" style="max-width:220px;" id="alLabel" placeholder="${t('alarm_label')}">
-        <select id="alSound" aria-label="Alarm sound">
+        <select id="alSound" data-i18n-aria-label="lbl_alarm_sound" aria-label="Alarm sound">
           <option value="beep">Beep</option>
           <option value="chime">Chime</option>
           <option value="digital">Digital</option>
@@ -1034,7 +1091,7 @@ function metronomeView(){
       <button class="fs-exit" id="fsExit" style="display:none;">✕</button>
       <div class="metro-visual" id="metroVisual"></div>
       <div class="metro-bpm" id="bpmDisplay">100 <small style="font-size:.4em;color:var(--muted);" data-i18n="bpm">BPM</small></div>
-      <input type="range" class="metro-slider" id="bpmSlider" min="30" max="240" value="100" aria-label="Tempo, beats per minute">
+      <input type="range" class="metro-slider" id="bpmSlider" min="30" max="240" value="100" data-i18n-aria-label="lbl_tempo_bpm" aria-label="Tempo, beats per minute">
       <div class="controls-row">
         <button class="btn btn-primary" id="btnStart" data-i18n="start">Start</button>
         <button class="btn btn-ghost" id="btnTap" data-i18n="metronome_tap">Tap tempo</button>
