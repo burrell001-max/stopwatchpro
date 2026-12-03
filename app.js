@@ -42,6 +42,28 @@ const I18N = {
     help_cd_title:"About the countdown timer",
     help_cd_body:"Set any duration from a single second up to multiple years — pick a unit, enter a number, hit Set, then Start. Save named countdowns for recurring events or deadlines; they'll be here next time you visit.",
     help_iv_title:"Build a routine",
+    nav_speech:"Speech Timer", nav_reaction:"Reaction Test", nav_hours:"Work Hours",
+    nav_datecount:"Date Countdown", nav_breathe:"Breathing Timer", nav_blog:"Blog",
+    st_ready:"Ready — press Start", st_green:"Green — keep going", st_amber:"Amber — wrap up", st_red:"Red — stop",
+    st_target:"Speaking time (minutes)", st_warn:"Amber warning (minutes before the end)",
+    st_lamp_green:"Green light", st_lamp_amber:"Amber light", st_lamp_red:"Red light",
+    rt_ready:"Press Start, then click the panel as soon as it turns green.", rt_wait:"Wait for green…",
+    rt_go:"Click!", rt_early:"Too soon — wait for green.", rt_last:"Last", rt_best:"Best",
+    rt_avg:"Average", rt_round:"Round", rt_done:"Set complete — press Start for five more.", rt_ms:"ms",
+    wh_start:"Start time", wh_end:"End time", wh_break:"Unpaid break (minutes)",
+    wh_rate:"Hourly rate (optional)", wh_total:"Total time", wh_decimal:"Decimal hours",
+    wh_pay:"Estimated pay", wh_calc:"Calculate", wh_invalid:"Enter a start and an end time.",
+    dc_date:"Target date", dc_time:"Time (optional)", dc_set:"Set countdown", dc_clear:"Clear",
+    dc_days:"Days", dc_hours:"Hours", dc_minutes:"Minutes", dc_seconds:"Seconds",
+    dc_past:"Time since target", dc_none:"Choose a date to start the countdown.",
+    br_inhale:"Inhale", br_hold_in:"Hold", br_exhale:"Exhale", br_hold_out:"Hold",
+    br_cycle:"Cycles completed", br_pace:"Phase length (seconds)", br_start:"Start breathing",
+    br_in:"Inhale (s)", br_hi:"Hold in (s)", br_out:"Exhale (s)", br_ho:"Hold out (s)",
+    blog_home_title:"From the blog",
+    blog_home_1:"The two-minute rule for starting avoided work",
+    blog_home_2:"Timeboxing your day with a timer",
+    blog_home_3:"How to run a meeting that ends on time",
+    blog_home_4:"Why your timer drifts, and how to time accurately",
   },
   es:{ brand:"StopwatchPro",
     nav_home:"Inicio", nav_stopwatch:"Cronómetro", nav_countdown:"Cuenta atrás",
@@ -121,32 +143,13 @@ const I18N = {
     chess_minutes:"Minuten pro Spieler", chess_start:"Spiel starten", tap_to_switch:"Nach jedem Zug Ihre Seite antippen",
     metronome_tap:"Tempo tippen", bpm:"BPM", tally_reset:"Zurücksetzen",
   },
-  nl:{ brand:"StopwatchPro",
-    nav_home:"Home", nav_stopwatch:"Stopwatch", nav_countdown:"Aftellen",
-    nav_splits:"Tussentijden", nav_interval:"Interval", nav_clock:"Klok",
-    nav_alarm:"Wekker", nav_metronome:"Metronoom", nav_chess:"Schaakklok", nav_tally:"Teller",
-    nav_faq:"FAQ", nav_about:"Over ons", nav_privacy:"Privacy", nav_contact:"Contact",
-    hero_eyebrow:"Gratis · Geen account · Werkt offline",
-    hero_title:"Alle timertools die je nodig hebt, op één plek.",
-    hero_sub:"Stopwatch, aftellen, intervallen, wekkers en meer — snel, zonder afleiding, ideaal voor presentaties, trainingen, lessen en vergaderingen.",
-    quick_access:"Snelle toegang",
-    start:"Start", stop:"Stop", pause:"Pauze", resume:"Hervatten", reset:"Resetten", lap:"Ronde", split:"Tussentijd",
-    fullscreen:"Volledig scherm", exit_fullscreen:"Volledig scherm sluiten",
-    copy:"Resultaten kopiëren", save:"Opslaan", edit:"Bewerken", delete:"Verwijderen", load:"Laden", cancel:"Annuleren",
-    ready:"klaar", running:"loopt", paused:"gepauzeerd",
-    settings_title:"Weergave & toegankelijkheid", lbl_bg:"Achtergrond", lbl_text:"Timer-tekst", lbl_accent:"Accent",
-    lbl_largetext:"Grote tekst", lbl_contrast:"Hoog contrast", btn_save:"Opslaan",
-    ad_placeholder:"Advertentie — plaatshouder (actief na AdSense-goedkeuring)",
-    shortcuts:"Sneltoetsen", sc_fullscreen:"volledig scherm", sc_start:"start/stop", sc_lap:"ronde/tussentijd", sc_reset:"resetten",
-    empty_saved:"Nog niets opgeslagen.", name_placeholder:"Naam voor deze timer…", add_step:"Stap toevoegen",
-    step_name:"Naam van stap", step_seconds:"Seconden", routine_name:"Naam van routine…",
-    countdown_units_s:"Seconden", countdown_units_m:"Minuten", countdown_units_h:"Uren",
-    countdown_units_d:"Dagen", countdown_units_w:"Weken", countdown_units_mo:"Maanden", countdown_units_y:"Jaren",
-    alarm_add:"Wekker toevoegen", alarm_time:"Tijd", alarm_label:"Label", alarm_sound:"Geluid", preview:"Voorbeeld", test:"Testen",
-    until_next:"Volgende wekker over", no_alarms:"Geen wekkers ingesteld.", chess_p1:"Speler 1", chess_p2:"Speler 2",
-    chess_minutes:"Minuten per speler", chess_start:"Spel starten", tap_to_switch:"Tik op jouw kant na elke zet",
-    metronome_tap:"Tempo tikken", bpm:"BPM", tally_reset:"Resetten",
-  }
+  nl:{ brand:"StopwatchPro", nav_home:"Thuis", nav_stopwatch:"Stopwatch", nav_countdown:"Aftellen", nav_splits:"Split-timer", nav_interval:"Interval", nav_clock:"Klok", nav_alarm:"Alarm", nav_metronome:"Metronoom", nav_chess:"Schaakklok", nav_tally:"Tally-teller", nav_faq:"Veelgestelde vragen", nav_about:"Over", nav_privacy:"Privacy", nav_contact:"Contact", hero_eyebrow:"Gratis · Geen aanmelding · Werkt offline", hero_title:"Gratis online stopwatch, countdown-timer en intervaltimer", hero_sub:"Alle timertools die u nodig heeft, op één overzichtelijke plek: stopwatch, aftellen, intervallen, alarmen en meer — snel, zonder afleiding en gebouwd voor presentaties, trainingen, klaslokalen en vergaderingen.", quick_access:"Snelle toegang", start:"Begin", stop:"Stop", pause:"Pauze", resume:"Cv", reset:"Opnieuw instellen", lap:"Ronde", split:"Splitsen", fullscreen:"Volledig scherm", exit_fullscreen:"Sluit het volledige scherm af", copy:"Kopieer resultaten", save:"Redden", edit:"Bewerking", delete:"Verwijderen", load:"Laden", cancel:"Annuleren", ready:"gereed", running:"lopende", paused:"gepauzeerd", settings_title:"Uiterlijk en toegankelijkheid", lbl_bg:"Achtergrond", lbl_text:"Timertekst", lbl_accent:"Accent", lbl_largetext:"Grote tekstmodus", lbl_contrast:"Hoog contrastmodus", btn_save:"Redden", ad_placeholder:"Advertentie — tijdelijke aanduiding (wordt geactiveerd na goedkeuring door AdSense)", shortcuts:"Snelkoppelingen", sc_fullscreen:"volledig scherm", sc_start:"start/stop", sc_lap:"ronde/splitsing", sc_reset:"reset", empty_saved:"Nog niets opgeslagen.", name_placeholder:"Noem deze timer...", add_step:"Stap toevoegen", step_name:"Naam van stap", step_seconds:"Seconden", routine_name:"Routinenaam…", countdown_units_s:"Seconden", countdown_units_m:"Notulen", countdown_units_h:"Uur", countdown_units_d:"Dagen", countdown_units_w:"Weken", countdown_units_mo:"Maanden", countdown_units_y:"Jaren", alarm_add:"Alarm toevoegen", alarm_time:"Tijd", alarm_label:"Label", alarm_sound:"Geluid", preview:"Voorbeeld", test:"Test", until_next:"Volgende alarm binnen", no_alarms:"Geen alarmen ingesteld.", chess_p1:"Speler 1", chess_p2:"Speler 2", chess_minutes:"Minuten per kant", chess_start:"Spel starten", tap_to_switch:"Tik na elke beweging op uw zij", metronome_tap:"Tik op tempo", bpm:"BPM", tally_reset:"Opnieuw instellen", help_sw_title:"Hoe de stopwatch te gebruiken", help_sw_body:"Druk op Start om de timing te starten. Neem op elk moment een ronde op om iets vast te leggen; elke ronde toont zijn eigen duur en het lopende totaal. Uw beste en slechtste inzendingen worden automatisch gemarkeerd. Gebruik volledig scherm voor sportscholen, klaslokalen of podiumtiming.", help_split_title:"Hoe de splittimer te gebruiken", help_split_body:"Druk op Start om de timing te starten. Neem op elk moment een tussentijd op om een ​​item vast te leggen; elk toont zijn eigen duur en het lopende totaal. Uw beste en slechtste inzendingen worden automatisch gemarkeerd. Gebruik volledig scherm voor sportscholen, klaslokalen of podiumtiming.", help_cd_title:"Over de afteltimer", help_cd_body:"Stel een duur in van één seconde tot meerdere jaren: kies een eenheid, voer een getal in, druk op Set en vervolgens op Start. Bewaar benoemde aftellingen voor terugkerende evenementen of deadlines; de volgende keer dat u op bezoek komt, zijn ze er weer.", help_iv_title:"Bouw een routine op", nav_speech:"Spreektimer", nav_reaction:"Reactietest", nav_hours:"Werkuren", nav_datecount:"Datum aftellen", nav_breathe:"Ademhalings Timer", nav_blog:"Blog", st_ready:"Klaar — druk op Start", st_green:"Groen — doorgaan", st_amber:"Amber — afronden", st_red:"Rood — stop", st_target:"Spreektijd (minuten)", st_warn:"Amber waarschuwing (minuten voor het einde)", st_lamp_green:"Groen licht", st_lamp_amber:"Amberkleurig licht", st_lamp_red:"Rood licht", rt_ready:"Druk op Start en klik vervolgens op het paneel zodra het groen wordt.", rt_wait:"Wacht op groen…", rt_go:"Klik!", rt_early:"Te vroeg — wacht op groen.", rt_last:"Laat", rt_best:"Beste", rt_avg:"Gemiddeld", rt_round:"Ronde", rt_done:"Instelling voltooid — druk op Start voor nog eens vijf.", rt_ms:"ms", wh_start:"Starttijd", wh_end:"Eindtijd", wh_break:"Onbetaalde pauze (minuten)", wh_rate:"Uurtarief (optioneel)", wh_total:"Totale tijd", wh_decimal:"Decimale uren", wh_pay:"Geschat loon", wh_calc:"Bereken", wh_invalid:"Voer een begin- en eindtijd in.", dc_date:"Doeldatum", dc_time:"Tijd (optioneel)", dc_set:"Stel aftelling in", dc_clear:"Wissen", dc_days:"Dagen", dc_hours:"Uur", dc_minutes:"Notulen", dc_seconds:"Seconden", dc_past:"Tijd sinds het doel", dc_none:"Kies een datum om de aftelling te starten.", br_inhale:"Inademen", br_hold_in:"Vasthouden", br_exhale:"Uitademen", br_hold_out:"Vasthouden", br_cycle:"Voltooide cycli", br_pace:"Faselengte (seconden)", br_start:"Begin met ademen", br_in:"Inademen(s)", br_hi:"Inhouden (s)", br_out:"Uitademen (s)", br_ho:"Uithouden (s)", blog_home_title:"Van de blog", blog_home_1:"De regel van twee minuten om starten werk te vermijden", blog_home_2:"Timeboxing je dag met een timer", blog_home_3:"Hoe organiseer je een vergadering die op tijd eindigt", blog_home_4:"Waarom je timer afwijkt, en hoe je nauwkeurig kunt timen" },
+
+  pt:{ brand:"StopwatchPro", nav_home:"Lar", nav_stopwatch:"Cronômetro", nav_countdown:"Contagem regressiva", nav_splits:"Temporizador dividido", nav_interval:"Intervalo", nav_clock:"Relógio", nav_alarm:"Alarme", nav_metronome:"Metrônomo", nav_chess:"Relógio de xadrez", nav_tally:"Contador de contagem", nav_faq:"Perguntas frequentes", nav_about:"Sobre", nav_privacy:"Privacidade", nav_contact:"Contato", hero_eyebrow:"Gratuito · Sem inscrição · Funciona off-line", hero_title:"Cronômetro online gratuito, cronômetro de contagem regressiva e cronômetro de intervalo", hero_sub:"Todas as ferramentas de cronômetro que você precisa, em um só lugar: cronômetro, contagem regressiva, intervalos, alarmes e muito mais — rápido, sem distrações e desenvolvido para apresentações, treinos, salas de aula e reuniões.", quick_access:"Acesso rápido", start:"Começar", stop:"Parar", pause:"Pausa", resume:"Retomar", reset:"Reiniciar", lap:"Colo", split:"Dividir", fullscreen:"Tela cheia", exit_fullscreen:"Sair da tela inteira", copy:"Copiar resultados", save:"Salvar", edit:"Editar", delete:"Excluir", load:"Carregar", cancel:"Cancelar", ready:"preparar", running:"correndo", paused:"pausado", settings_title:"Aparência e acessibilidade", lbl_bg:"Fundo", lbl_text:"Texto do temporizador", lbl_accent:"Sotaque", lbl_largetext:"Modo de texto grande", lbl_contrast:"Modo de alto contraste", btn_save:"Salvar", ad_placeholder:"Anúncio — espaço reservado (ativado após a aprovação do AdSense)", shortcuts:"Atalhos", sc_fullscreen:"tela cheia", sc_start:"iniciar/parar", sc_lap:"volta/repartição", sc_reset:"reiniciar", empty_saved:"Nada salvo ainda.", name_placeholder:"Dê um nome a este cronômetro…", add_step:"Adicionar etapa", step_name:"Nome da etapa", step_seconds:"Segundos", routine_name:"Nome da rotina…", countdown_units_s:"Segundos", countdown_units_m:"Minutos", countdown_units_h:"Horas", countdown_units_d:"Dias", countdown_units_w:"Semanas", countdown_units_mo:"Meses", countdown_units_y:"Anos", alarm_add:"Adicionar alarme", alarm_time:"Tempo", alarm_label:"Rótulo", alarm_sound:"Som", preview:"Visualização", test:"Teste", until_next:"Próximo alarme em", no_alarms:"Nenhum alarme definido.", chess_p1:"Jogador 1", chess_p2:"Jogador 2", chess_minutes:"Minutos por lado", chess_start:"Iniciar jogo", tap_to_switch:"Toque no seu lado após cada movimento", metronome_tap:"Toque no ritmo", bpm:"BPM", tally_reset:"Reiniciar", help_sw_title:"Como usar o cronômetro", help_sw_body:"Pressione Iniciar para começar a cronometrar. Grave uma volta a qualquer momento para registrar uma entrada — cada uma mostra sua própria duração e o total da corrida. Suas melhores e piores entradas são destacadas automaticamente. Use tela inteira para academias, salas de aula ou cronometragem de palco.", help_split_title:"Como usar o temporizador dividido", help_split_body:"Pressione Iniciar para começar a cronometrar. Grave uma divisão a qualquer momento para registrar uma entrada — cada uma mostra sua própria duração e o total acumulado. Suas melhores e piores entradas são destacadas automaticamente. Use tela inteira para academias, salas de aula ou cronometragem de palco.", help_cd_title:"Sobre o cronômetro de contagem regressiva", help_cd_body:"Defina qualquer duração de um único segundo a vários anos – escolha uma unidade, insira um número, pressione Definir e depois Iniciar. Salve contagens regressivas nomeadas para eventos ou prazos recorrentes; eles estarão aqui na próxima vez que você visitar.", help_iv_title:"Construa uma rotina", nav_speech:"Cronômetro de Fala", nav_reaction:"Teste de Reação", nav_hours:"Horas de Trabalho", nav_datecount:"Contagem regressiva de datas", nav_breathe:"Temporizador de Respiração", nav_blog:"Blog", st_ready:"Pronto — pressione Iniciar", st_green:"Verde — continue", st_amber:"Âmbar — termine", st_red:"Vermelho — pare", st_target:"Tempo de fala (minutos)", st_warn:"Aviso âmbar (minutos antes do fim)", st_lamp_green:"Luz verde", st_lamp_amber:"Luz âmbar", st_lamp_red:"Luz vermelha", rt_ready:"Pressione Iniciar, então clique no painel assim que ele ficar verde.", rt_wait:"Espere pelo verde…", rt_go:"Clique!", rt_early:"Muito cedo — espere pelo verde.", rt_last:"Último", rt_best:"Melhor", rt_avg:"Média", rt_round:"Rodada", rt_done:"Definição concluída — pressione Iniciar para mais cinco.", rt_ms:"ms", wh_start:"Hora de início", wh_end:"Hora de término", wh_break:"Pausa não remunerada (minutos)", wh_rate:"Taxa por hora (opcional)", wh_total:"Tempo total", wh_decimal:"Horas decimais", wh_pay:"Pagamento estimado", wh_calc:"Calcular", wh_invalid:"Digite uma hora de início e uma hora de término.", dc_date:"Data alvo", dc_time:"Tempo (opcional)", dc_set:"Definir contagem regressiva", dc_clear:"Limpar", dc_days:"Dias", dc_hours:"Horas", dc_minutes:"Minutos", dc_seconds:"Segundos", dc_past:"Tempo desde o alvo", dc_none:"Escolha uma data para iniciar a contagem regressiva.", br_inhale:"Inspire", br_hold_in:"Manter", br_exhale:"Expire", br_hold_out:"Manter", br_cycle:"Ciclos concluídos", br_pace:"Duração da fase (segundos)", br_start:"Comece a respirar", br_in:"Inspire (s)", br_hi:"Manter pressionado (s)", br_out:"Expire (s)", br_ho:"Manter para fora (s)", blog_home_title:"Do blog", blog_home_1:"A regra de dois minutos para evitar iniciar o trabalho", blog_home_2:"Timeboxing do seu dia com um temporizador", blog_home_3:"Como conduzir uma reunião que termina no horário", blog_home_4:"Por que seu temporizador se atrasa e como cronometrar com precisão" },
+  it:{ brand:"StopwatchPro", nav_home:"Casa", nav_stopwatch:"Cronometro", nav_countdown:"Conto alla rovescia", nav_splits:"Temporizzatore diviso", nav_interval:"Intervallo", nav_clock:"Orologio", nav_alarm:"Allarme", nav_metronome:"Metronomo", nav_chess:"Orologio degli scacchi", nav_tally:"Contatore di riscontri", nav_faq:"Domande frequenti", nav_about:"Di", nav_privacy:"Privacy", nav_contact:"Contatto", hero_eyebrow:"Gratuito · Nessuna registrazione · Funziona offline", hero_title:"Cronometro online gratuito, timer per il conto alla rovescia e timer a intervalli", hero_sub:"Tutti gli strumenti timer di cui hai bisogno, in un unico posto pulito: cronometro, conto alla rovescia, intervalli, sveglie e altro ancora: veloce, senza distrazioni e progettato per presentazioni, allenamenti, aule e riunioni.", quick_access:"Accesso rapido", start:"Inizio", stop:"Fermare", pause:"Pausa", resume:"Riprendere", reset:"Reset", lap:"Giro", split:"Diviso", fullscreen:"A schermo intero", exit_fullscreen:"Esci dallo schermo intero", copy:"Copia i risultati", save:"Salva", edit:"Modificare", delete:"Eliminare", load:"Carico", cancel:"Cancellare", ready:"pronto", running:"corsa", paused:"in pausa", settings_title:"Aspetto e accessibilità", lbl_bg:"Sfondo", lbl_text:"Testo del timer", lbl_accent:"Accento", lbl_largetext:"Modalità testo grande", lbl_contrast:"Modalità ad alto contrasto", btn_save:"Salva", ad_placeholder:"Pubblicità: segnaposto (si attiva dopo l'approvazione di AdSense)", shortcuts:"Scorciatoie", sc_fullscreen:"a schermo intero", sc_start:"avviare/interrompere", sc_lap:"giro/parziale", sc_reset:"reset", empty_saved:"Niente ancora salvato.", name_placeholder:"Assegna un nome a questo timer...", add_step:"Aggiungi passaggio", step_name:"Nome del passaggio", step_seconds:"Secondi", routine_name:"Nome della routine...", countdown_units_s:"Secondi", countdown_units_m:"Minuti", countdown_units_h:"Ore", countdown_units_d:"Giorni", countdown_units_w:"Settimane", countdown_units_mo:"Mesi", countdown_units_y:"Anni", alarm_add:"Aggiungi allarme", alarm_time:"Tempo", alarm_label:"Etichetta", alarm_sound:"Suono", preview:"Anteprima", test:"Test", until_next:"Prossimo allarme in arrivo", no_alarms:"Nessun allarme impostato.", chess_p1:"Giocatore 1", chess_p2:"Giocatore 2", chess_minutes:"Minuti per lato", chess_start:"Inizia il gioco", tap_to_switch:"Tocca il tuo fianco dopo ogni mossa", metronome_tap:"Tocca il tempo", bpm:"BPM", tally_reset:"Reset", help_sw_title:"Come utilizzare il cronometro", help_sw_body:"Premere Start per iniziare il cronometraggio. Registra un giro in qualsiasi momento per registrare una voce: ciascuno mostra la propria durata e il totale parziale. Le tue voci migliori e peggiori vengono evidenziate automaticamente. Utilizza lo schermo intero per palestre, aule o cronometraggio sul palco.", help_split_title:"Come utilizzare il timer diviso", help_split_body:"Premere Start per iniziare il cronometraggio. Registra un tempo parziale in qualsiasi momento per registrare una voce: ciascuno mostra la propria durata e il totale parziale. Le tue voci migliori e peggiori vengono evidenziate automaticamente. Utilizza lo schermo intero per palestre, aule o cronometraggio sul palco.", help_cd_title:"Informazioni sul timer per il conto alla rovescia", help_cd_body:"Imposta qualsiasi durata da un singolo secondo fino a più anni: scegli un'unità, inserisci un numero, premi Imposta, quindi Avvia. Salva i conti alla rovescia con nome per eventi o scadenze ricorrenti; saranno qui la prossima volta che visiterai.", help_iv_title:"Costruisci una routine", nav_speech:"Timer del discorso", nav_reaction:"Test di reazione", nav_hours:"Ore di lavoro", nav_datecount:"Conto alla rovescia della data", nav_breathe:"Timer di respirazione", nav_blog:"Blog", st_ready:"Pronto — premi Avvia", st_green:"Verde — continua", st_amber:"Ambra — concludi", st_red:"Rosso — fermati", st_target:"Tempo di parola (minuti)", st_warn:"Avviso ambrato (minuti prima della fine)", st_lamp_green:"Luce verde", st_lamp_amber:"Luce ambrata", st_lamp_red:"Luce rossa", rt_ready:"Premi Start, poi clicca il pannello appena diventa verde.", rt_wait:"Aspetta il verde…", rt_go:"Clicca!", rt_early:"Troppo presto — aspetta il verde.", rt_last:"Ultimo", rt_best:"Migliore", rt_avg:"Media", rt_round:"Giro", rt_done:"Impostazione completata — premi Start per altri cinque minuti.", rt_ms:"ms", wh_start:"Orario di inizio", wh_end:"Ora di fine", wh_break:"Pausa non retribuita (minuti)", wh_rate:"Tariffa oraria (opzionale)", wh_total:"Tempo totale", wh_decimal:"Ore decimali", wh_pay:"Retribuzione stimata", wh_calc:"Calcola", wh_invalid:"Inserisci un orario di inizio e un orario di fine.", dc_date:"Data obiettivo", dc_time:"Tempo (opzionale)", dc_set:"Imposta conto alla rovescia", dc_clear:"Cancella", dc_days:"Giorni", dc_hours:"Ore", dc_minutes:"Minuti", dc_seconds:"Secondi", dc_past:"Tempo trascorso dal target", dc_none:"Scegli una data per iniziare il conto alla rovescia.", br_inhale:"Inspira", br_hold_in:"Tieni premuto", br_exhale:"Espira", br_hold_out:"Tieni premuto", br_cycle:"Cicli completati", br_pace:"Lunghezza della fase (secondi)", br_start:"Inizia a respirare", br_in:"Inspira (s)", br_hi:"Tieni premuto in (s)", br_out:"Espira (s)", br_ho:"Tieni premuto fuori (s)", blog_home_title:"Dal blog", blog_home_1:"La regola dei due minuti per evitare il lavoro", blog_home_2:"Timeboxing della tua giornata con un timer", blog_home_3:"Come condurre una riunione che finisca in orario", blog_home_4:"Perché il tuo timer deriva e come cronometrarlo con precisione" },
+  ja:{ brand:"StopwatchPro", nav_home:"ホーム", nav_stopwatch:"ストップウォッチ", nav_countdown:"カウントダウン", nav_splits:"スプリットタイマー", nav_interval:"インターバル", nav_clock:"時計", nav_alarm:"アラーム", nav_metronome:"メトロノーム", nav_chess:"チェスクロック", nav_tally:"集計カウンター", nav_faq:"よくある質問", nav_about:"概要", nav_privacy:"プライバシー", nav_contact:"連絡先", hero_eyebrow:"無料・サインアップ不要・オフラインでも使用可能", hero_title:"無料オンラインストップウォッチ、カウントダウンタイマー＆インターバルタイマー", hero_sub:"必要なすべてのタイマーツールを、ここひとつにまとめました：ストップウォッチ、カウントダウン、インターバル、アラームなど — 迅速で、気が散らず、プレゼンテーション、トレーニング、教室、会議のために作られています。", quick_access:"クイックアクセス", start:"開始", stop:"停止", pause:"一時停止", resume:"再開", reset:"リセット", lap:"ラップ", split:"スプリット", fullscreen:"フルスクリーン", exit_fullscreen:"全画面を終了", copy:"結果をコピー", save:"保存", edit:"編集", delete:"削除", load:"ロード", cancel:"キャンセル", ready:"準備完了", running:"実行中", paused:"一時停止", settings_title:"外観とアクセシビリティ", lbl_bg:"背景", lbl_text:"タイマーテキスト", lbl_accent:"アクセント", lbl_largetext:"大きな文字モード", lbl_contrast:"高コントラストモード", btn_save:"保存", ad_placeholder:"広告 — プレースホルダー（AdSense承認後に有効化）", shortcuts:"ショートカット", sc_fullscreen:"全画面", sc_start:"開始/停止", sc_lap:"周回/分割", sc_reset:"リセット", empty_saved:"まだ何も保存されていません。", name_placeholder:"このタイマーに名前を付けます…", add_step:"ステップを追加", step_name:"ステップ名", step_seconds:"秒", routine_name:"ルーチン名…", countdown_units_s:"秒", countdown_units_m:"分", countdown_units_h:"時間", countdown_units_d:"日数", countdown_units_w:"週間", countdown_units_mo:"月", countdown_units_y:"年数", alarm_add:"アラームを追加", alarm_time:"時間", alarm_label:"ラベル", alarm_sound:"音", preview:"プレビュー", test:"テスト", until_next:"次のアラームまで", no_alarms:"アラームは設定されていません。", chess_p1:"プレイヤー1", chess_p2:"プレイヤー2", chess_minutes:"片面あたりの分数", chess_start:"ゲーム開始", tap_to_switch:"各動作の後に自分の側をタップしてください", metronome_tap:"タップテンポ", bpm:"BPM", tally_reset:"リセット", help_sw_title:"ストップウォッチの使い方", help_sw_body:"タイミングを開始するにはスタートを押します。エントリを記録するためにいつでもラップを記録できます — それぞれのラップは自身の所要時間と合計時間を表示します。最良と最悪のエントリは自動的にハイライトされます。ジム、教室、舞台でのタイミングには全画面表示を使用してください。", help_split_title:"スプリットタイマーの使い方", help_split_body:"タイミングを開始するにはスタートを押します。エントリを記録するためにいつでもスプリットを記録できます — それぞれのスプリットは自身の所要時間と合計時間を表示します。最良と最悪のエントリは自動的にハイライトされます。ジム、教室、舞台でのタイミングには全画面表示を使用してください。", help_cd_title:"カウントダウンタイマーについて", help_cd_body:"1秒から数年までの任意の期間を設定できます — 単位を選び、数字を入力して、設定を押し、その後スタートを押します。繰り返しのイベントや締め切りのために名前付きカウントダウンを保存できます；次回訪問時にもここに表示されます。", help_iv_title:"ルーティンを作成する", nav_speech:"スピーチタイマー", nav_reaction:"反応テスト", nav_hours:"作業時間", nav_datecount:"日付カウントダウン", nav_breathe:"呼吸タイマー", nav_blog:"ブログ", st_ready:"準備完了 — スタートを押す", st_green:"グリーン — 続けて", st_amber:"アンバー — まとめ", st_red:"赤 — 停止", st_target:"発話時間（分）", st_warn:"終了前の警告（残り数分）", st_lamp_green:"グリーンライト", st_lamp_amber:"アンバーライト", st_lamp_red:"赤いライト", rt_ready:"スタートを押し、パネルが緑に変わったらすぐにクリックしてください。", rt_wait:"緑を待ちます…", rt_go:"クリック！", rt_early:"早すぎます — 緑になるのを待ちましょう。", rt_last:"最後", rt_best:"最適", rt_avg:"平均", rt_round:"ラウンド", rt_done:"設定完了 — スタートを押してさらに5回行います。", rt_ms:"ミリ秒", wh_start:"開始時間", wh_end:"終了時間", wh_break:"未払いの休憩（分）", wh_rate:"時給（任意）", wh_total:"総時間", wh_decimal:"十進数の時間", wh_pay:"推定給与", wh_calc:"計算する", wh_invalid:"開始時間と終了時間を入力してください。", dc_date:"目標日", dc_time:"時間（任意）", dc_set:"カウントダウンを設定", dc_clear:"クリア", dc_days:"日数", dc_hours:"時間", dc_minutes:"分", dc_seconds:"秒", dc_past:"目標からの経過時間", dc_none:"カウントダウンを開始する日付を選択してください。", br_inhale:"息を吸い込め", br_hold_in:"保持", br_exhale:"息を吐く", br_hold_out:"保持", br_cycle:"完了したサイクル", br_pace:"フェーズの長さ（秒）", br_start:"呼吸を始める", br_in:"吸い込む(s)", br_hi:"保持（秒）", br_out:"息を吐く（秒数）", br_ho:"保持（外）（秒）", blog_home_title:"ブログから", blog_home_1:"2分間のスタートルールは作業を回避するものでした", blog_home_2:"タイマーを使った1日のタイムボクシング", blog_home_3:"時間通りに終わる会議の運営方法", blog_home_4:"なぜあなたのタイマーがずれるのか、そして正確に時間を計る方法" },
+  ko:{ brand:"StopwatchPro", nav_home:"홈", nav_stopwatch:"스톱워치", nav_countdown:"카운트다운", nav_splits:"분할 타이머", nav_interval:"인터벌", nav_clock:"시계", nav_alarm:"알람", nav_metronome:"메트로놈", nav_chess:"체스 시계", nav_tally:"카운터", nav_faq:"자주 묻는 질문", nav_about:"정보", nav_privacy:"개인정보", nav_contact:"연락처", hero_eyebrow:"무료 · 회원 가입 불필요 · 오프라인에서 작동", hero_title:"무료 온라인 스톱워치, 카운트다운 타이머 및 인터벌 타이머", hero_sub:"한 곳에서 필요한 모든 타이머 도구: 스톱워치, 카운트다운, 인터벌, 알람 등 — 빠르고, 방해받지 않으며, 프레젠테이션, 운동, 교실, 회의에 맞게 설계되었습니다.", quick_access:"빠른 접근", start:"시작", stop:"중지", pause:"일시정지", resume:"다시 시작", reset:"재설정", lap:"랩", split:"분할", fullscreen:"전체 화면", exit_fullscreen:"전체 화면 종료", copy:"결과 복사", save:"저장", edit:"편집", delete:"삭제", load:"로드", cancel:"취소", ready:"준비됨", running:"실행 중", paused:"일시정지됨", settings_title:"외관 및 접근성", lbl_bg:"배경", lbl_text:"타이머 텍스트", lbl_accent:"강조", lbl_largetext:"큰 글자 모드", lbl_contrast:"고대비 모드", btn_save:"저장", ad_placeholder:"광고 — 자리 표시자 (AdSense 승인 후 활성화)", shortcuts:"단축키", sc_fullscreen:"전체 화면", sc_start:"시작/중지", sc_lap:"랩/스플릿", sc_reset:"리셋", empty_saved:"아직 저장된 내용이 없습니다.", name_placeholder:"이 타이머의 이름을 지정하세요…", add_step:"단계 추가", step_name:"단계 이름", step_seconds:"초", routine_name:"루틴 이름…", countdown_units_s:"초", countdown_units_m:"분", countdown_units_h:"시간", countdown_units_d:"일수", countdown_units_w:"주간", countdown_units_mo:"개월", countdown_units_y:"연도", alarm_add:"알람 추가", alarm_time:"시간", alarm_label:"라벨", alarm_sound:"소리", preview:"미리보기", test:"테스트", until_next:"다음 알람까지", no_alarms:"설정된 알람 없음.", chess_p1:"플레이어 1", chess_p2:"플레이어 2", chess_minutes:"각 측당 분", chess_start:"게임 시작", tap_to_switch:"각 이동 후에 당신의 쪽을 탭하세요", metronome_tap:"템포 탭", bpm:"BPM", tally_reset:"재설정", help_sw_title:"스톱워치를 사용하는 방법", help_sw_body:"시작을 눌러 타이머를 시작하세요. 언제든 랩을 기록하여 항목을 로그로 남길 수 있습니다 — 각각의 항목은 개별 지속 시간과 누적 시간을 표시합니다. 최고의 항목과 최악의 항목이 자동으로 강조 표시됩니다. 체육관, 교실, 무대 타이밍에는 전체 화면을 사용하세요.", help_split_title:"스플릿 타이머를 사용하는 방법", help_split_body:"시작을 눌러 타이머를 시작하세요. 언제든 스플릿을 기록하여 항목을 로그로 남길 수 있습니다 — 각각의 항목은 개별 지속 시간과 누적 시간을 표시합니다. 최고의 항목과 최악의 항목이 자동으로 강조 표시됩니다. 체육관, 교실, 무대 타이밍에는 전체 화면을 사용하세요.", help_cd_title:"카운트다운 타이머에 대하여", help_cd_body:"1초부터 수년까지 원하는 기간을 설정할 수 있습니다 — 단위를 선택하고, 숫자를 입력한 후 설정(Set) 버튼을 누르고 시작(Start)하세요. 반복되는 이벤트나 마감일을 위해 이름을 붙인 카운트다운을 저장하면, 다음 방문 때 이곳에서 확인할 수 있습니다.", help_iv_title:"루틴 만들기", nav_speech:"스피치 타이머", nav_reaction:"반응 테스트", nav_hours:"근무 시간", nav_datecount:"날짜 카운트다운", nav_breathe:"호흡 타이머", nav_blog:"블로그", st_ready:"준비 — 시작 버튼 누르기", st_green:"초록 — 계속 진행", st_amber:"앰버 — 정리", st_red:"빨강 — 정지", st_target:"발화 시간(분)", st_warn:"종료 몇 분 전에 나타나는 황색 경고", st_lamp_green:"초록 불", st_lamp_amber:"앰버 라이트", st_lamp_red:"빨간 불", rt_ready:"시작 버튼을 누른 후 패널이 녹색으로 바뀌자마자 클릭하세요.", rt_wait:"녹색이 될 때까지 기다리세요…", rt_go:"클릭!", rt_early:"너무 이르다 — 초록색을 기다리세요.", rt_last:"마지막", rt_best:"최고", rt_avg:"평균", rt_round:"라운드", rt_done:"설정 완료 — 시작(Start)을 눌러 다섯 번 더 진행하세요.", rt_ms:"밀리초", wh_start:"시작 시간", wh_end:"종료 시간", wh_break:"무급 휴식(분)", wh_rate:"시간당 요금 (선택 사항)", wh_total:"총 시간", wh_decimal:"십진법 시간", wh_pay:"예상 급여", wh_calc:"계산하기", wh_invalid:"시작 시간과 종료 시간을 입력하세요.", dc_date:"목표 날짜", dc_time:"시간 (선택 사항)", dc_set:"카운트다운 설정", dc_clear:"지우기", dc_days:"일수", dc_hours:"시간", dc_minutes:"분", dc_seconds:"초", dc_past:"목표 이후의 시간", dc_none:"카운트다운을 시작할 날짜를 선택하세요.", br_inhale:"숨 들이마시기", br_hold_in:"홀드", br_exhale:"내쉬기", br_hold_out:"홀드", br_cycle:"완료된 사이클", br_pace:"단계 길이(초)", br_start:"호흡 시작", br_in:"숨 들이마시기 (초)", br_hi:"홀드 인 (초)", br_out:"내쉬기(s)", br_ho:"홀드 아웃 (초)", blog_home_title:"블로그에서", blog_home_1:"시작을 위해 일하지 않는 2분 규칙", blog_home_2:"타이머로 하루를 타임박싱하기", blog_home_3:"시간에 맞춰 회의를 진행하는 방법", blog_home_4:"타이머가 흔들리는 이유와 정확하게 시간을 측정하는 방법" },
+  ar:{ brand:"StopwatchPro", nav_home:"الصفحة الرئيسية", nav_stopwatch:"ساعة توقيت", nav_countdown:"العد التنازلي", nav_splits:"مؤقت التقسيم", nav_interval:"الفاصل الزمني", nav_clock:"الساعة", nav_alarm:"المنبه", nav_metronome:"المترونوم", nav_chess:"ساعة الشطرنج", nav_tally:"عداد التعداد", nav_faq:"الأسئلة الشائعة", nav_about:"حول", nav_privacy:"الخصوصية", nav_contact:"اتصال", hero_eyebrow:"مجاني · لا حاجة للتسجيل · يعمل دون اتصال", hero_title:"ساعة توقيت مجانية على الإنترنت، ومؤقت تنازلي ومؤقت فترات", hero_sub:"كل أداة توقيت تحتاجها، في مكان واحد منظم: ساعة توقيت، عد تنازلي، فترات، منبهات والمزيد — بسرعة، بدون تشويش، ومصممة للعروض التقديمية، التمارين، الفصول الدراسية والاجتماعات.", quick_access:"وصول سريع", start:"ابدأ", stop:"توقف", pause:"إيقاف مؤقت", resume:"استئناف", reset:"إعادة ضبط", lap:"لفة", split:"التقسيم", fullscreen:"ملء الشاشة", exit_fullscreen:"الخروج من الشاشة الكاملة", copy:"نسخ النتائج", save:"حفظ", edit:"تحرير", delete:"حذف", load:"تحميل", cancel:"إلغاء", ready:"جاهز", running:"تشغيل", paused:"موقوف مؤقتًا", settings_title:"المظهر وسهولة الوصول", lbl_bg:"الخلفية", lbl_text:"نص المؤقت", lbl_accent:"لهجة", lbl_largetext:"وضع النص الكبير", lbl_contrast:"وضع التباين العالي", btn_save:"حفظ", ad_placeholder:"إعلان — عنصر نائب (يتفعل بعد موافقة AdSense)", shortcuts:"الاختصارات", sc_fullscreen:"ملء الشاشة", sc_start:"ابدأ/توقف", sc_lap:"لفة/تقسيم", sc_reset:"إعادة تعيين", empty_saved:"لم يتم حفظ أي شيء بعد.", name_placeholder:"سمِّ هذا المؤقت…", add_step:"أضف خطوة", step_name:"اسم الخطوة", step_seconds:"ثوانٍ", routine_name:"اسم الروتين…", countdown_units_s:"ثوانٍ", countdown_units_m:"الدقائق", countdown_units_h:"الساعات", countdown_units_d:"أيام", countdown_units_w:"أسابيع", countdown_units_mo:"الأشهر", countdown_units_y:"سنوات", alarm_add:"أضف منبه", alarm_time:"الوقت", alarm_label:"الوسم", alarm_sound:"الصوت", preview:"معاينة", test:"اختبار", until_next:"المنبه التالي في", no_alarms:"لا توجد منبهات مضبوطة.", chess_p1:"اللاعب 1", chess_p2:"اللاعب 2", chess_minutes:"الدقائق لكل جانب", chess_start:"ابدأ اللعبة", tap_to_switch:"اضغط على جانبك بعد كل حركة", metronome_tap:"اضغط على الإيقاع", bpm:"BPM", tally_reset:"إعادة ضبط", help_sw_title:"كيفية استخدام ساعة الإيقاف", help_sw_body:"اضغط على ابدأ لبدء التوقيت. سجّل لفة في أي لحظة لتسجيل إدخال — كل واحد يظهر مدته الخاصة والإجمالي الجاري. يتم تسليط الضوء تلقائيًا على أفضل وأسوأ إدخالاتك. استخدم الشاشة الكاملة للصالات الرياضية أو الفصول الدراسية أو توقيت المسرح.", help_split_title:"كيفية استخدام المؤقت المقسم", help_split_body:"اضغط على ابدأ لبدء التوقيت. سجّل جزءاً في أي لحظة لتسجيل إدخال — كل واحد يظهر مدته الخاصة والإجمالي الجاري. يتم تسليط الضوء تلقائيًا على أفضل وأسوأ إدخالاتك. استخدم الشاشة الكاملة للصالات الرياضية أو الفصول الدراسية أو توقيت المسرح.", help_cd_title:"حول عداد العد التنازلي", help_cd_body:"اضبط أي مدة من ثانية واحدة حتى عدة سنوات — اختر وحدة زمنية، أدخل رقمًا، اضغط تعيين، ثم ابدأ. احفظ العدادات التنازلية المسماة للأحداث أو المواعيد المتكررة؛ ستكون هنا في المرة التالية التي تزور فيها.", help_iv_title:"بناء روتين", nav_speech:"مؤقت الخطاب", nav_reaction:"اختبار رد الفعل", nav_hours:"ساعات العمل", nav_datecount:"العد التنازلي للتاريخ", nav_breathe:"مؤقت التنفس", nav_blog:"مدونة", st_ready:"جاهز — اضغط بدء", st_green:"أخضر — استمر", st_amber:"عنبر — الخلاصة", st_red:"أحمر — توقف", st_target:"وقت الكلام (بالدقائق)", st_warn:"تحذير بالضوء الكهرماني (بالدقائق قبل النهاية)", st_lamp_green:"الضوء الأخضر", st_lamp_amber:"الضوء الكهرماني", st_lamp_red:"الضوء الأحمر", rt_ready:"اضغط على ابدأ، ثم انقر على اللوحة بمجرد أن تتحول إلى اللون الأخضر.", rt_wait:"انتظر حتى يصبح اللون أخضر...", rt_go:"انقر!", rt_early:"أسبق من اللازم — انتظر حتى يصبح اللون أخضر.", rt_last:"آخر", rt_best:"الأفضل", rt_avg:"المتوسط", rt_round:"جولة", rt_done:"تم التعيين — اضغط ابدأ لخمس مرات أخرى.", rt_ms:"مللي ثانية", wh_start:"ابدأ الوقت", wh_end:"وقت الانتهاء", wh_break:"استراحة غير مدفوعة (بالدقائق)", wh_rate:"الأجرة بالساعة (اختياري)", wh_total:"إجمالي الوقت", wh_decimal:"الساعات العشرية", wh_pay:"الأجر المقدر.", wh_calc:"حساب", wh_invalid:"أدخل وقت البدء ووقت الانتهاء.", dc_date:"تاريخ الهدف", dc_time:"الوقت (اختياري)", dc_set:"اضبط العد التنازلي", dc_clear:"مسح", dc_days:"أيام", dc_hours:"الساعات", dc_minutes:"الدقائق", dc_seconds:"ثوانٍ", dc_past:"الوقت منذ الهدف", dc_none:"اختر تاريخًا لبدء العد التنازلي.", br_inhale:"الشهيق", br_hold_in:"ثَبِّت", br_exhale:"ازفر", br_hold_out:"ثَبِّت", br_cycle:"الدورات المكتملة", br_pace:"طول المرحلة (بالثواني)", br_start:"ابدأ التنفس", br_in:"الشهيق (ثوانٍ)", br_hi:"الثبات في الداخل (ثوانٍ)", br_out:"ازفر (ث)", br_ho:"الثبات في الخارج (ثوانٍ)", blog_home_title:"من المدونة", blog_home_1:"قاعدة الدقيقتين لتجنب بدء العمل", blog_home_2:"تحديد وقت يومك باستخدام مؤقت", blog_home_3:"كيفية إدارة اجتماع ينتهي في الوقت المحدد", blog_home_4:"لماذا يتحرك مؤقتك، وكيفية القياس بدقة" }
 };
 
 let LANG = localStorage.getItem('sp_lang') || 'en';
@@ -177,7 +180,12 @@ const TOOLS = [
   {id:'alarm',     icon:'⏰', color:'--accent-alarm'},
   {id:'metronome', icon:'🎵', color:'--accent-metronome'},
   {id:'chess',     icon:'♟️', color:'--accent-chess'},
-  {id:'tally',     icon:'🔢', color:'--accent-tally'},
+    {id:'tally',    icon:'🔢', color:'--accent-tally'},
+  {id:'speech',   icon:'🎤', color:'--accent-speech'},
+  {id:'reaction', icon:'⚡', color:'--accent-reaction'},
+  {id:'hours',    icon:'🧾', color:'--accent-hours'},
+  {id:'datecount',icon:'📅', color:'--accent-datecount'},
+  {id:'breathe',  icon:'🫁', color:'--accent-breathe'},
 ];
 
 /* Standalone page slugs — maps each internal tool id to its real, crawlable
@@ -188,6 +196,8 @@ const PAGE_SLUGS = {
   stopwatch:'stopwatch', countdown:'countdown-timer', splits:'splits',
   interval:'interval-timer', clock:'clock', alarm:'alarm',
   metronome:'metronome', chess:'chess-clock', tally:'tally-counter',
+  speech:'speech-timer', reaction:'reaction-time-test', hours:'work-hours-calculator',
+  datecount:'date-countdown', breathe:'breathing-timer',
 };
 const SLUG_TO_ID = Object.fromEntries(Object.entries(PAGE_SLUGS).map(([id,slug])=>[slug,id]));
 /* Extra landing pages that reuse an engine under a search-specific page. Not in nav. */
@@ -431,7 +441,8 @@ function insertToolAdSlot(){
 function buildNav(){
   const nav = document.getElementById('primaryNav');
   nav.innerHTML = `<a href="/" data-route=""><span>⌂</span> <span data-i18n="nav_home">Home</span></a>` +
-    TOOLS.map(tl=>`<a href="${toolHref(tl.id)}" data-route="${tl.id}"><span data-i18n="nav_${tl.id}">${toolLabel(tl.id)}</span></a>`).join('');
+    TOOLS.map(tl=>`<a href="${toolHref(tl.id)}" data-route="${tl.id}"><span data-i18n="nav_${tl.id}">${toolLabel(tl.id)}</span></a>`).join('') +
+    `<a href="blog.html" data-route="blog"><span data-i18n="nav_blog">Blog</span></a>`;
 }
 
 /* ---------------------------------------------------------
@@ -471,6 +482,19 @@ function renderHome(){
     <div class="seo-card"><h3>Built for big screens</h3><p>Every tool has a true full-screen mode with oversized digits — perfect for classrooms, gyms, conference rooms and stage presentations.</p></div>
     <div class="seo-card"><h3>Works everywhere</h3><p>Runs entirely in your browser on desktop, tablet or mobile. No installs, no accounts, fast to load.</p></div>
     <div class="seo-card"><h3>Your timers, saved locally</h3><p>Countdowns, interval routines and alarms save to your device automatically, ready whenever you come back.</p></div>
+  </section>
+
+  <section class="seo-grid">
+    <div class="seo-card">
+      <h3 data-i18n="blog_home_title">From the blog</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <li><a href="blog-two-minute-rule.html" data-i18n="blog_home_1">The two-minute rule for starting avoided work</a></li>
+        <li><a href="blog-timeboxing-your-day.html" data-i18n="blog_home_2">Timeboxing your day with a timer</a></li>
+        <li><a href="blog-meeting-that-ends-on-time.html" data-i18n="blog_home_3">How to run a meeting that ends on time</a></li>
+        <li><a href="blog-why-timers-drift.html" data-i18n="blog_home_4">Why your timer drifts, and how to time accurately</a></li>
+        <li><a href="blog.html" data-i18n="nav_blog">Blog</a></li>
+      </ul>
+    </div>
   </section>
   `;
   buildNav();
@@ -1281,6 +1305,434 @@ function pomodoroView(){
 }
 
 /* ---------------------------------------------------------
+   SPEECH TIMER  (green / amber / red speaking lights + overtime)
+--------------------------------------------------------- */
+function speechView(){
+  const cfg = Object.assign({target:5, warn:1}, store('sp_speech')||{});
+  app.innerHTML = `
+  <div class="tool-shell" id="stContainer">
+    <div class="tool-header">
+      <div class="tool-title"><span class="ti">🎤</span><h1 data-i18n="nav_speech">Speech Timer</h1></div>
+      <div class="tool-actions"><button id="fsBtn">⛶ <span data-i18n="fullscreen">Full screen</span></button></div>
+    </div>
+    <div class="tool-card">
+      <button class="fs-exit" id="fsExit" style="display:none;">✕</button>
+      <div class="lamp-row">
+        <span class="lamp lamp-green" id="lampGreen" role="img" aria-label="${t('st_lamp_green')}"></span>
+        <span class="lamp lamp-amber" id="lampAmber" role="img" aria-label="${t('st_lamp_amber')}"></span>
+        <span class="lamp lamp-red" id="lampRed" role="img" aria-label="${t('st_lamp_red')}"></span>
+      </div>
+      <div class="big-display" id="stTime" role="timer" aria-live="polite">05:00</div>
+      <div class="status-label" id="stStatus" aria-live="polite">Ready — press Start</div>
+      <div class="controls-row">
+        <button class="btn btn-primary" id="btnStart" data-i18n="start">Start</button>
+        <button class="btn btn-ghost" id="btnReset" data-i18n="reset">Reset</button>
+      </div>
+      <div class="field-row">
+        <label class="field"><span data-i18n="st_target">Speaking time (minutes)</span>
+          <input id="stTarget" type="number" min="1" max="120" step="1" value="${cfg.target}"></label>
+        <label class="field"><span data-i18n="st_warn">Amber warning (minutes before the end)</span>
+          <input id="stWarn" type="number" min="0" max="30" step="1" value="${cfg.warn}"></label>
+      </div>
+    </div>
+  </div>`;
+  buildNav();
+  const $ = id => document.getElementById(id);
+  const container = $('stContainer'), fsExit = $('fsExit');
+  let running = false, endAt = 0, remaining = cfg.target*60, iv = null, over = 0;
+  const mmss = s => pad(Math.floor(s/60)) + ':' + pad(s%60);
+
+  function phase(){
+    if(over > 0) return 'red';
+    if(remaining <= Math.max(0, cfg.warn)*60) return 'amber';
+    return 'green';
+  }
+  function draw(){
+    $('stTime').textContent = over > 0 ? '+' + mmss(over) : mmss(remaining);
+    const p = phase();
+    $('lampGreen').classList.toggle('on', p==='green');
+    $('lampAmber').classList.toggle('on', p==='amber');
+    $('lampRed').classList.toggle('on', p==='red');
+    $('stStatus').textContent = t(p==='green' ? 'st_green' : p==='amber' ? 'st_amber' : 'st_red');
+    container.style.setProperty('--accent', p==='green' ? '#157a4c' : p==='amber' ? '#b57612' : '#c2263c');
+  }
+  function tick(){
+    const left = endAt - Date.now();
+    if(left > 0){ remaining = Math.ceil(left/1000); over = 0; }
+    else { remaining = 0; over = Math.floor(-left/1000) + 1; }
+    draw();
+  }
+  function start(){
+    running = true;
+    endAt = Date.now() + (over > 0 ? -over*1000 : remaining*1000);
+    if(over > 0) endAt = Date.now() - over*1000;
+    iv = setInterval(tick, 200);
+    $('btnStart').textContent = t('pause'); $('btnStart').classList.add('btn-danger');
+    draw();
+  }
+  function stop(){
+    running = false; if(iv) clearInterval(iv); iv = null;
+    $('btnStart').textContent = t('resume'); $('btnStart').classList.remove('btn-danger');
+  }
+  function toggle(){ running ? stop() : start(); }
+  function reset(){
+    stop(); remaining = Math.max(1, cfg.target)*60; over = 0;
+    $('btnStart').textContent = t('start');
+    container.style.removeProperty('--accent');
+    draw();
+  }
+  function readCfg(){
+    cfg.target = Math.min(120, Math.max(1, Math.round(+$('stTarget').value || 1)));
+    cfg.warn = Math.min(30, Math.max(0, Math.round(+$('stWarn').value || 0)));
+    $('stTarget').value = cfg.target; $('stWarn').value = cfg.warn;
+    store('sp_speech', cfg);
+    if(!running) reset(); else draw();
+  }
+  $('btnStart').addEventListener('click', toggle);
+  $('btnReset').addEventListener('click', reset);
+  $('stTarget').addEventListener('change', readCfg);
+  $('stWarn').addEventListener('change', readCfg);
+  $('fsBtn').addEventListener('click', ()=>{ toggleFullscreen(container); fsExit.style.display='block'; });
+  fsExit.addEventListener('click', ()=>document.exitFullscreen && document.exitFullscreen());
+  draw();
+  currentToolApi = { start:toggle, reset, fullscreen:()=>$('fsBtn').click() };
+  currentTeardown = ()=>{ if(iv) clearInterval(iv); };
+}
+
+/* ---------------------------------------------------------
+   REACTION TIME TEST  (five trials, best and average)
+--------------------------------------------------------- */
+function reactionView(){
+  app.innerHTML = `
+  <div class="tool-shell" id="rtContainer">
+    <div class="tool-header">
+      <div class="tool-title"><span class="ti">⚡</span><h1 data-i18n="nav_reaction">Reaction Test</h1></div>
+      <div class="tool-actions"><button id="fsBtn">⛶ <span data-i18n="fullscreen">Full screen</span></button></div>
+    </div>
+    <div class="tool-card">
+      <button class="fs-exit" id="fsExit" style="display:none;">✕</button>
+      <button class="reaction-pad" id="rtPad" type="button">
+        <span class="reaction-msg" id="rtMsg" aria-live="polite">Press Start, then click the panel as soon as it turns green.</span>
+        <span class="reaction-ms" id="rtMs"></span>
+      </button>
+      <div class="rt-stats">
+        <div class="rt-stat"><span class="rt-k" data-i18n="rt_last">Last</span><span class="rt-v" id="rtLast">—</span></div>
+        <div class="rt-stat"><span class="rt-k" data-i18n="rt_best">Best</span><span class="rt-v" id="rtBest">—</span></div>
+        <div class="rt-stat"><span class="rt-k" data-i18n="rt_avg">Average</span><span class="rt-v" id="rtAvg">—</span></div>
+      </div>
+      <div class="controls-row">
+        <button class="btn btn-primary" id="btnStart" data-i18n="start">Start</button>
+        <button class="btn btn-ghost" id="btnReset" data-i18n="reset">Reset</button>
+      </div>
+    </div>
+  </div>`;
+  buildNav();
+  const $ = id => document.getElementById(id);
+  const pad = $('rtPad'), msg = $('rtMsg'), ms = $('rtMs');
+  const container = $('rtContainer'), fsExit = $('fsExit');
+  let state = 'idle', timer = null, goAt = 0, rounds = [];
+
+  function setPad(cls, key, value){
+    pad.className = 'reaction-pad ' + cls;
+    msg.textContent = key ? t(key) : '';
+    msg.removeAttribute('data-i18n');
+    ms.textContent = value || '';
+  }
+  function stats(){
+    $('rtLast').textContent = rounds.length ? rounds[rounds.length-1] + ' ' + t('rt_ms') : '—';
+    $('rtBest').textContent = rounds.length ? Math.min.apply(null, rounds) + ' ' + t('rt_ms') : '—';
+    const avg = rounds.length ? Math.round(rounds.reduce((a,b)=>a+b,0)/rounds.length) : 0;
+    $('rtAvg').textContent = rounds.length ? avg + ' ' + t('rt_ms') : '—';
+  }
+  function arm(){
+    state = 'wait';
+    setPad('wait', 'rt_wait', '');
+    clearTimeout(timer);
+    timer = setTimeout(()=>{ state = 'go'; goAt = performance.now(); setPad('go', 'rt_go', ''); }, 1500 + Math.random()*3000);
+  }
+  function finish(){
+    state = 'done';
+    clearTimeout(timer);
+    setPad('idle', 'rt_done', '');
+    $('btnStart').textContent = t('start');
+  }
+  function start(){
+    rounds = []; stats();
+    $('btnStart').textContent = t('pause');
+    arm();
+  }
+  function reset(){
+    clearTimeout(timer); state = 'idle'; rounds = [];
+    setPad('idle', 'rt_ready', '');
+    $('btnStart').textContent = t('start');
+    stats();
+  }
+  pad.addEventListener('click', ()=>{
+    if(state === 'wait'){
+      clearTimeout(timer); state = 'early';
+      setPad('early', 'rt_early', '');
+      timer = setTimeout(()=>{ if(state === 'early') arm(); }, 1200);
+      return;
+    }
+    if(state !== 'go') return;
+    const value = Math.max(1, Math.round(performance.now() - goAt));
+    rounds.push(value);
+    stats();
+    if(rounds.length >= 5) finish();
+    else arm();
+  });
+  $('btnStart').addEventListener('click', ()=>{ if(state === 'wait' || state === 'go') reset(); start(); });
+  $('btnReset').addEventListener('click', reset);
+  $('fsBtn').addEventListener('click', ()=>{ toggleFullscreen(container); fsExit.style.display='block'; });
+  fsExit.addEventListener('click', ()=>document.exitFullscreen && document.exitFullscreen());
+  reset();
+  currentToolApi = { start, reset, fullscreen:()=>$('fsBtn').click() };
+  currentTeardown = ()=>{ clearTimeout(timer); };
+}
+
+/* ---------------------------------------------------------
+   WORK HOURS CALCULATOR  (shift length, decimal hours, pay)
+--------------------------------------------------------- */
+function hoursView(){
+  const cfg = Object.assign({start:'09:00', end:'17:00', brk:30, rate:''}, store('sp_hours')||{});
+  app.innerHTML = `
+  <div class="tool-shell" id="whContainer">
+    <div class="tool-header">
+      <div class="tool-title"><span class="ti">🧾</span><h1 data-i18n="nav_hours">Work Hours Calculator</h1></div>
+      <div class="tool-actions"><button id="fsBtn">⛶ <span data-i18n="fullscreen">Full screen</span></button></div>
+    </div>
+    <div class="tool-card">
+      <button class="fs-exit" id="fsExit" style="display:none;">✕</button>
+      <div class="field-row">
+        <label class="field"><span data-i18n="wh_start">Start time</span><input id="whStart" type="time" value="${cfg.start}"></label>
+        <label class="field"><span data-i18n="wh_end">End time</span><input id="whEnd" type="time" value="${cfg.end}"></label>
+        <label class="field"><span data-i18n="wh_break">Unpaid break (minutes)</span><input id="whBreak" type="number" min="0" max="480" step="5" value="${cfg.brk}"></label>
+        <label class="field"><span data-i18n="wh_rate">Hourly rate (optional)</span><input id="whRate" type="number" min="0" step="0.01" value="${cfg.rate}"></label>
+      </div>
+      <div class="controls-row"><button class="btn btn-primary" id="btnCalc" data-i18n="wh_calc">Calculate</button></div>
+      <div class="wh-results" aria-live="polite">
+        <div class="wh-result"><span class="wh-k" data-i18n="wh_total">Total time</span><span class="wh-v" id="whTotal">—</span></div>
+        <div class="wh-result"><span class="wh-k" data-i18n="wh_decimal">Decimal hours</span><span class="wh-v" id="whDecimal">—</span></div>
+        <div class="wh-result"><span class="wh-k" data-i18n="wh_pay">Estimated pay</span><span class="wh-v" id="whPay">—</span></div>
+      </div>
+      <p class="status-label" id="whNote" aria-live="polite"></p>
+    </div>
+  </div>`;
+  buildNav();
+  const $ = id => document.getElementById(id);
+  const container = $('whContainer'), fsExit = $('fsExit');
+  function read(){
+    cfg.start = $('whStart').value; cfg.end = $('whEnd').value;
+    cfg.brk = Math.max(0, Math.min(480, Math.round(+$('whBreak').value || 0)));
+    cfg.rate = $('whRate').value === '' ? '' : Math.max(0, +$('whRate').value || 0);
+    $('whBreak').value = cfg.brk;
+    store('sp_hours', cfg);
+  }
+  function calc(){
+    read();
+    const s = cfg.start, e = cfg.end;
+    if(!s || !e){
+      $('whTotal').textContent = '—'; $('whDecimal').textContent = '—'; $('whPay').textContent = '—';
+      $('whNote').textContent = t('wh_invalid');
+      return;
+    }
+    const sh = +s.split(':')[0], sm = +s.split(':')[1];
+    const eh = +e.split(':')[0], em = +e.split(':')[1];
+    let mins = (eh*60 + em) - (sh*60 + sm);
+    const overnight = mins < 0;
+    if(overnight) mins += 1440;
+    mins = Math.max(0, mins - cfg.brk);
+    const dec = mins/60;
+    $('whTotal').textContent = Math.floor(mins/60) + 'h ' + pad(mins%60) + 'm';
+    $('whDecimal').textContent = dec.toFixed(2);
+    $('whPay').textContent = cfg.rate !== '' ? (dec * cfg.rate).toFixed(2) : '—';
+    $('whNote').textContent = overnight ? '24h' : '';
+  }
+  $('btnCalc').addEventListener('click', calc);
+  ['whStart','whEnd','whBreak','whRate'].forEach(id=>$(id).addEventListener('change', calc));
+  $('fsBtn').addEventListener('click', ()=>{ toggleFullscreen(container); fsExit.style.display='block'; });
+  fsExit.addEventListener('click', ()=>document.exitFullscreen && document.exitFullscreen());
+  calc();
+  currentToolApi = { start:calc, reset:calc, fullscreen:()=>$('fsBtn').click() };
+  currentTeardown = null;
+}
+
+/* ---------------------------------------------------------
+   DATE COUNTDOWN  (days, hours, minutes and seconds to a date)
+--------------------------------------------------------- */
+function dateCountView(){
+  const saved = store('sp_datecount') || {date:'', time:''};
+  app.innerHTML = `
+  <div class="tool-shell" id="dcContainer">
+    <div class="tool-header">
+      <div class="tool-title"><span class="ti">📅</span><h1 data-i18n="nav_datecount">Date Countdown</h1></div>
+      <div class="tool-actions"><button id="fsBtn">⛶ <span data-i18n="fullscreen">Full screen</span></button></div>
+    </div>
+    <div class="tool-card">
+      <button class="fs-exit" id="fsExit" style="display:none;">✕</button>
+      <div class="field-row">
+        <label class="field"><span data-i18n="dc_date">Target date</span><input id="dcDate" type="date" value="${saved.date || ''}"></label>
+        <label class="field"><span data-i18n="dc_time">Time (optional)</span><input id="dcTime" type="time" value="${saved.time || ''}"></label>
+      </div>
+      <div class="controls-row">
+        <button class="btn btn-primary" id="btnSet" data-i18n="dc_set">Set countdown</button>
+        <button class="btn btn-ghost" id="btnClear" data-i18n="dc_clear">Clear</button>
+      </div>
+      <div class="dc-grid" aria-live="polite">
+        <div class="dc-cell"><span class="dc-num" id="dcDays">0</span><span class="dc-lab" data-i18n="dc_days">Days</span></div>
+        <div class="dc-cell"><span class="dc-num" id="dcHours">0</span><span class="dc-lab" data-i18n="dc_hours">Hours</span></div>
+        <div class="dc-cell"><span class="dc-num" id="dcMins">0</span><span class="dc-lab" data-i18n="dc_minutes">Minutes</span></div>
+        <div class="dc-cell"><span class="dc-num" id="dcSecs">0</span><span class="dc-lab" data-i18n="dc_seconds">Seconds</span></div>
+      </div>
+      <p class="status-label" id="dcNote" aria-live="polite"></p>
+    </div>
+  </div>`;
+  buildNav();
+  const $ = id => document.getElementById(id);
+  const container = $('dcContainer'), fsExit = $('fsExit');
+  let target = 0, iv = null;
+
+  function setTarget(value, time){
+    if(!value){ target = 0; draw(); return; }
+    target = new Date(value + 'T' + (time || '00:00')).getTime();
+    if(isNaN(target)) target = 0;
+    draw();
+  }
+  function draw(){
+    if(!target){
+      $('dcDays').textContent = '0'; $('dcHours').textContent = '0';
+      $('dcMins').textContent = '0'; $('dcSecs').textContent = '0';
+      $('dcNote').textContent = t('dc_none');
+      return;
+    }
+    const diff = Math.abs(target - Date.now());
+    const total = Math.floor(diff/1000);
+    $('dcDays').textContent = Math.floor(total/86400);
+    $('dcHours').textContent = Math.floor(total%86400/3600);
+    $('dcMins').textContent = Math.floor(total%3600/60);
+    $('dcSecs').textContent = total%60;
+    $('dcNote').textContent = target > Date.now() ? '' : t('dc_past');
+  }
+  function apply(){
+    const value = $('dcDate').value, time = $('dcTime').value;
+    store('sp_datecount', {date:value, time:time});
+    setTarget(value, time);
+  }
+  $('btnSet').addEventListener('click', apply);
+  $('dcDate').addEventListener('change', apply);
+  $('dcTime').addEventListener('change', apply);
+  $('btnClear').addEventListener('click', ()=>{
+    $('dcDate').value = ''; $('dcTime').value = '';
+    store('sp_datecount', {date:'', time:''});
+    setTarget('');
+  });
+  $('fsBtn').addEventListener('click', ()=>{ toggleFullscreen(container); fsExit.style.display='block'; });
+  fsExit.addEventListener('click', ()=>document.exitFullscreen && document.exitFullscreen());
+  iv = setInterval(draw, 1000);
+  setTarget(saved.date || '', saved.time || '');
+  currentToolApi = { start:apply, reset:draw, fullscreen:()=>$('fsBtn').click() };
+  currentTeardown = ()=>{ if(iv) clearInterval(iv); };
+}
+
+/* ---------------------------------------------------------
+   BREATHING TIMER  (guided breathing with adjustable phases)
+--------------------------------------------------------- */
+function breatheView(){
+  const cfg = Object.assign({in:4, hi:4, out:4, ho:4}, store('sp_breathe')||{});
+  app.innerHTML = `
+  <div class="tool-shell" id="brContainer">
+    <div class="tool-header">
+      <div class="tool-title"><span class="ti">🫁</span><h1 data-i18n="nav_breathe">Breathing Timer</h1></div>
+      <div class="tool-actions"><button id="fsBtn">⛶ <span data-i18n="fullscreen">Full screen</span></button></div>
+    </div>
+    <div class="tool-card">
+      <button class="fs-exit" id="fsExit" style="display:none;">✕</button>
+      <div class="breath-stage">
+        <div class="breath-circle" id="brCircle"><span class="breath-phase" id="brPhase" aria-live="polite">Inhale</span><span class="breath-left" id="brLeft">4</span></div>
+      </div>
+      <div class="status-label"><span data-i18n="br_cycle">Cycles completed</span>: <span id="brCycles">0</span></div>
+      <div class="controls-row">
+        <button class="btn btn-primary" id="btnStart" data-i18n="br_start">Start breathing</button>
+        <button class="btn btn-ghost" id="btnReset" data-i18n="reset">Reset</button>
+      </div>
+      <div class="field-row">
+        <label class="field"><span data-i18n="br_in">Inhale (s)</span><input id="brIn" type="number" min="1" max="20" value="${cfg.in}"></label>
+        <label class="field"><span data-i18n="br_hi">Hold in (s)</span><input id="brHi" type="number" min="0" max="20" value="${cfg.hi}"></label>
+        <label class="field"><span data-i18n="br_out">Exhale (s)</span><input id="brOut" type="number" min="1" max="20" value="${cfg.out}"></label>
+        <label class="field"><span data-i18n="br_ho">Hold out (s)</span><input id="brHo" type="number" min="0" max="20" value="${cfg.ho}"></label>
+      </div>
+    </div>
+  </div>`;
+  buildNav();
+  const $ = id => document.getElementById(id);
+  const container = $('brContainer'), fsExit = $('fsExit'), circle = $('brCircle');
+  const order = ['in','hi','out','ho'];
+  const keys = {in:'br_inhale', hi:'br_hold_in', out:'br_exhale', ho:'br_hold_out'};
+  let step = 0, left = cfg.in, running = false, iv = null, endAt = 0, cycles = 0;
+
+  function phaseSeconds(key){ return Math.max(0, Math.round(cfg[key] || 0)); }
+  function paint(){
+    const key = order[step];
+    const secs = phaseSeconds(key);
+    $('brPhase').textContent = t(keys[key]);
+    $('brLeft').textContent = Math.max(0, Math.ceil(left));
+    circle.className = 'breath-circle ' + key;
+    circle.style.transitionDuration = Math.max(0.2, secs) + 's';
+    $('brCycles').textContent = cycles;
+  }
+  function nextPhase(){
+    step = (step + 1) % 4;
+    if(step === 0) cycles++;
+    if(phaseSeconds(order[step]) === 0) return nextPhase();
+    left = phaseSeconds(order[step]);
+    endAt = Date.now() + left*1000;
+    paint();
+  }
+  function tick(){
+    left = (endAt - Date.now())/1000;
+    if(left <= 0){ nextPhase(); return; }
+    paint();
+  }
+  function start(){
+    if(running) return;
+    running = true;
+    if(phaseSeconds(order[step]) === 0) step = 0;
+    left = phaseSeconds(order[step]);
+    endAt = Date.now() + left*1000;
+    iv = setInterval(tick, 200);
+    $('btnStart').textContent = t('pause'); $('btnStart').classList.add('btn-danger');
+    paint();
+  }
+  function stop(){
+    running = false; if(iv) clearInterval(iv); iv = null;
+    $('btnStart').textContent = t('br_start'); $('btnStart').classList.remove('btn-danger');
+  }
+  function reset(){
+    stop(); step = 0; cycles = 0; left = phaseSeconds('in');
+    circle.className = 'breath-circle in'; circle.style.transitionDuration = '0.4s';
+    paint();
+  }
+  function readCfg(){
+    ['in','hi','out','ho'].forEach(key=>{
+      const max = key === 'in' || key === 'out' ? 20 : 20;
+      const min = key === 'in' || key === 'out' ? 1 : 0;
+      cfg[key] = Math.min(max, Math.max(min, Math.round(+$('br' + key.charAt(0).toUpperCase() + key.slice(1)).value || min)));
+      $('br' + key.charAt(0).toUpperCase() + key.slice(1)).value = cfg[key];
+    });
+    store('sp_breathe', cfg);
+    if(!running) reset();
+  }
+  $('btnStart').addEventListener('click', ()=>{ running ? stop() : start(); });
+  $('btnReset').addEventListener('click', reset);
+  ['brIn','brHi','brOut','brHo'].forEach(id=>$(id).addEventListener('change', readCfg));
+  $('fsBtn').addEventListener('click', ()=>{ toggleFullscreen(container); fsExit.style.display='block'; });
+  fsExit.addEventListener('click', ()=>document.exitFullscreen && document.exitFullscreen());
+  reset();
+  currentToolApi = { start:()=>{ running ? stop() : start(); }, reset, fullscreen:()=>$('fsBtn').click() };
+  currentTeardown = ()=>{ if(iv) clearInterval(iv); };
+}
+
+/* ---------------------------------------------------------
    16. VIEW MAP + GLOBAL KEYBOARD SHORTCUTS
 --------------------------------------------------------- */
 const VIEWS = {
@@ -1293,6 +1745,11 @@ const VIEWS = {
   metronome:metronomeView,
   chess:chessView,
   tally:tallyView,
+  speech:speechView,
+  reaction:reactionView,
+  hours:hoursView,
+  datecount:dateCountView,
+  breathe:breatheView,
   pomodoro:pomodoroView,
 };
 

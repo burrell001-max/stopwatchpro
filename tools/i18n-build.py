@@ -38,7 +38,8 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE_PATH = os.path.join(tempfile.gettempdir(), 'sp-i18n-cache.json')
+CACHE_PATH = (os.environ.get('I18N_CACHE') or
+              os.path.join(tempfile.gettempdir(), 'sp-i18n-cache.json'))
 ENDPOINT = 'https://translate.googleapis.com/translate_a/single'
 VERSION = '20261201'
 
@@ -64,6 +65,8 @@ INLINE = {
 }
 PROTECT = re.compile(r'(?is)<(script|style|noscript|template)\b.*?</\1>')
 TOKEN_RE = re.compile(r'\[\[\s*(\d+)\s*\]\]')
+SWITCHER_RE = re.compile(
+    r'(?is)\s*<select\b[^>]*langSelect[^>]*>.*?</select>')
 TOKEN_ANY = re.compile(r'\[\[\s*\d+\s*\]\]')
 BRAND = 'StopwatchPro'
 BRAND_TOKEN = '[[B]]'
@@ -109,7 +112,11 @@ def region(html_text, kind):
 def page_sections(html_text):
     """[(selector, English inner HTML)] for the translatable regions."""
     out = []
+    html_text = SWITCHER_RE.sub("", html_text)
     if 'id="app"' in html_text:
+        intro = re.search(r'(?is)<p\b[^>]*\bid="toolIntro"[^>]*>(.*?)</p>', html_text)
+        if intro:
+            out.append(('#toolIntro', intro.group(1)))
         info = region(html_text, 'info')
         if info is not None:
             out.append(('.info-block', info))
@@ -124,6 +131,47 @@ def page_sections(html_text):
     if foot is not None:
         out.append(('footer', foot))
     return out
+
+
+LD_KEYS = {'name', 'headline', 'description', 'text'}
+
+
+def ld_unit(text):
+    """True for JSON-LD values worth translating (not URLs or dates)."""
+    text = norm(text)
+    if not ok_unit(text):
+        return False
+    if re.match(r'^(https?://|mailto:|[\w.+-]+@)', text):
+        return False
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', text):
+        return False
+    return True
+
+
+def page_ld(html_text):
+    """English name/headline/description/text strings from the JSON-LD blocks."""
+    found = []
+    for match in re.finditer(r'(?is)<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html_text):
+        try:
+            data = json.loads(match.group(1))
+        except Exception:
+            continue
+
+        def walk(node):
+            if isinstance(node, list):
+                for item in node:
+                    walk(item)
+            elif isinstance(node, dict):
+                for key, value in node.items():
+                    if key in LD_KEYS and isinstance(value, str):
+                        text = norm(value)
+                        if ld_unit(text) and text not in found:
+                            found.append(text)
+                    else:
+                        walk(value)
+
+        walk(data)
+    return found
 
 
 def page_meta(html_text):
@@ -435,18 +483,21 @@ def translate_language(lang, units, cache, waits=24, pause=240):
 
 def main():
     names = pages()
-    sections, metas = {}, {}
+    sections, metas, lds = {}, {}, {}
     texts, attrs = set(), set()
     for name in names:
         source = open(os.path.join(ROOT, name), encoding='utf-8', errors='replace').read()
         sections[name] = page_sections(source)
         metas[name] = page_meta(source)
+        lds[name] = page_ld(source)
         for _, english in sections[name]:
             collect(english, texts, attrs)
         for value in metas[name].values():
             key = norm(value)
             if ok_unit(key):
                 texts.add(key)
+        for value in lds[name]:
+            texts.add(value)
 
     app_source = open(os.path.join(ROOT, 'app.js'), encoding='utf-8', errors='replace').read()
     dicts = appjs_dicts(app_source)
@@ -516,7 +567,8 @@ def main():
                     continue
                 plain = norm(value)
                 meta[key] = table.get(plain, value) if ok_unit(plain) else value
-            pack = {'v': 1, 'meta': meta, 'sections': pack_sections}
+            pack = {'v': 1, 'meta': meta, 'sections': pack_sections,
+                    'ld': {key: table[key] for key in lds[name] if table.get(key)}}
             with open(os.path.join(out_dir, '%s.%s.json' % (slug, lang)),
                       'w', encoding='utf-8', newline='\n') as handle:
                 json.dump(pack, handle, ensure_ascii=False, separators=(',', ':'))

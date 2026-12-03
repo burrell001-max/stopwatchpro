@@ -14,9 +14,9 @@
   'use strict';
 
   var KEY = 'sp_lang';
-  var VERSION = '20261201';
+  var VERSION = '20261205';
   var RTL = 'ar';
-  var REGIONS = ['header', 'main', 'footer', '.info-block'];
+  var REGIONS = ['header', 'main', '#toolIntro', '.info-block', 'footer'];
 
   var LANGS = [
     { code: 'en', name: 'English' },
@@ -76,6 +76,7 @@
   }
 
   function snapshot() {
+    select = document.getElementById('langSelect') || select;
     metaEN = {
       title: document.title,
       description: metaContent('meta[name="description"]'),
@@ -97,6 +98,8 @@
     if (header) add('header', header);
     var main = document.querySelector('main');
     if (main) add('main', main);
+    var intro = document.getElementById('toolIntro');
+    if (intro) add('#toolIntro', intro);
     var infos = document.querySelectorAll('.info-block');
     for (var i = 0; i < infos.length; i++) add('.info-block', infos[i]);
     var footer = document.querySelector('footer');
@@ -158,28 +161,29 @@
     add('x-default', langUrl('en'));
   }
 
-  function applyJsonLd() {
+  function applyJsonLd(ld) {
     var nodes = document.querySelectorAll('script[type="application/ld+json"]');
     function walk(node) {
-      var changed = false;
-      if (!node || typeof node !== 'object') return false;
-      if (typeof node['@type'] === 'string' &&
-          /^(Article|BlogPosting|FAQPage|WebPage|WebSite|HowTo)$/.test(node['@type'])) {
-        if (node.inLanguage !== lang) { node.inLanguage = lang; changed = true; }
-      }
-      for (var key in node) {
-        if (Object.prototype.hasOwnProperty.call(node, key) && node[key] && typeof node[key] === 'object') {
-          if (walk(node[key])) changed = true;
+      if (node && typeof node === 'object') {
+        if (Object.prototype.toString.call(node) === '[object Array]') {
+          for (var i = 0; i < node.length; i++) node[i] = walk(node[i]);
+          return node;
         }
+        for (var key in node) {
+          if (!Object.prototype.hasOwnProperty.call(node, key)) continue;
+          if (key === 'inLanguage') node[key] = lang;
+          else node[key] = walk(node[key]);
+        }
+        return node;
       }
-      return changed;
+      if (typeof node === 'string' && ld && ld[node]) return ld[node];
+      return node;
     }
     for (var i = 0; i < nodes.length; i++) {
       var data;
       try { data = JSON.parse(nodes[i].textContent); } catch (e) { continue; }
-      if (walk(data)) {
-        try { nodes[i].textContent = JSON.stringify(data); } catch (e) { /* keep original */ }
-      }
+      var next = walk(data);
+      try { nodes[i].textContent = JSON.stringify(next); } catch (e) { /* keep original */ }
     }
   }
 
@@ -210,6 +214,9 @@
       var item = captured[i];
       if (item.sel !== selector) continue;
       item.el.innerHTML = html;
+      if (selector === 'header' && select && !document.contains(select)) {
+        item.el.appendChild(select);
+      }
       item.touched = true;
       return;
     }
@@ -220,6 +227,9 @@
       var item = captured[i];
       if (!item.touched) continue;
       item.el.innerHTML = item.html;
+      if (item.sel === 'header' && select && !document.contains(select)) {
+        item.el.appendChild(select);
+      }
       item.touched = false;
     }
   }
@@ -238,9 +248,55 @@
     applyChrome();
     ensureSelect();
     applyAlt();
-    applyJsonLd();
+    applyJsonLd(pack && pack.ld);
+    decorateLinks();
     try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode */ }
   }
+
+  function internalHref(href) {
+    if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return null;
+    var url;
+    try { url = new URL(href, location.href); } catch (e) { return null; }
+    if (url.origin !== location.origin) return null;
+    if (!/\.html$/.test(url.pathname) && url.pathname !== '/') return null;
+    return url;
+  }
+
+  function withLang(href) {
+    if (!internalHref(href)) return href;
+    var hashAt = href.indexOf('#');
+    var hash = hashAt >= 0 ? href.slice(hashAt) : '';
+    var base = hashAt >= 0 ? href.slice(0, hashAt) : href;
+    var queryAt = base.indexOf('?');
+    var path = queryAt >= 0 ? base.slice(0, queryAt) : base;
+    var query = queryAt >= 0 ? base.slice(queryAt + 1) : '';
+    var params = new URLSearchParams(query);
+    params.delete('lang');
+    if (lang !== 'en') params.set('lang', lang);
+    var next = params.toString();
+    return path + (next ? '?' + next : '') + hash;
+  }
+
+  /* Keep the chosen language on every internal page link, including the ones
+     app.js rebuilds after this script runs. */
+  function decorateLinks() {
+    var links = document.querySelectorAll('a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var raw = links[i].getAttribute('href');
+      if (!internalHref(raw)) continue;
+      var next = withLang(raw);
+      if (next !== raw) links[i].setAttribute('href', next);
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var node = event.target;
+    while (node && node.nodeType === 1 && node.tagName !== 'A') node = node.parentNode;
+    if (!node || node.tagName !== 'A') return;
+    var raw = node.getAttribute('href');
+    if (!internalHref(raw)) return;
+    node.setAttribute('href', withLang(raw));
+  }, true);
 
   function addStyle() {
     if (document.getElementById('site-lang-style')) return;
@@ -282,11 +338,26 @@
         select.setAttribute('aria-label', 'Language');
         header.appendChild(select);
       }
+    }
+    /* The static #langSelect in the markup is also wired by app.js for the
+       tool labels. Populate it here too, so choosing a language applies the
+       page pack, metadata and the ?lang= URL - not just the tool strings. */
+    if (select.dataset.i18nBound !== '1') {
       populate(select);
+      select.dataset.i18nBound = '1';
     }
     if (!document.contains(select)) {
-      var host = document.querySelector('header') || document.body;
+      var host = document.querySelector('header .header-actions') ||
+                 document.querySelector('header') || document.body;
       host.appendChild(select);
+    }
+    /* A translated region carries its own copy of the markup; keep the one
+       element that has the change listener and drop the copies. */
+    var copies = document.querySelectorAll('select#langSelect,select#siteLang,select.site-lang');
+    for (var c = 0; c < copies.length; c++) {
+      if (copies[c] !== select && copies[c].parentNode) {
+        copies[c].parentNode.removeChild(copies[c]);
+      }
     }
     var chrome = (window.I18NC && window.I18NC.chrome && window.I18NC.chrome[lang]) || null;
     select.setAttribute('aria-label', (chrome && chrome.language) || 'Language');

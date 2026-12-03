@@ -15,6 +15,7 @@ Run from the repository root:
 """
 
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +27,7 @@ SKIP_PAGES = {
     'countdown-timer-changes.html', 'stopwatch-changes.html',
 }
 
-VERSION = '20261201'
+VERSION = '20261203'
 SNIPPET = ('<script src="i18n-languages.js?v=%s"></script>\r\n'
            '<script src="i18n-chrome.js?v=%s"></script>\r\n'
            '<script src="site-i18n.js?v=%s"></script>\r\n') % (VERSION, VERSION, VERSION)
@@ -47,8 +48,8 @@ def main():
                                           '<script src="i18n-languages.js"></script>\r\n'
                                           '<script src="i18n-chrome.js"></script>', 1)
             for plain in ('i18n-languages.js', 'i18n-chrome.js', 'site-i18n.js'):
-                updated = updated.replace('<script src="%s"></script>' % plain,
-                                          '<script src="%s?v=%s"></script>' % (plain, VERSION))
+                updated = re.sub(r'<script src="%s(?:\?v=[0-9]+)?"></script>' % re.escape(plain),
+                                 '<script src="%s?v=%s"></script>' % (plain, VERSION), updated)
             if updated != source:
                 with open(path, 'w', encoding='utf-8', newline='') as handle:
                     handle.write(updated)

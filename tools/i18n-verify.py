@@ -79,9 +79,17 @@ def pages():
                   if f.endswith('.html') and f not in SKIP_PAGES)
 
 
+SWITCHER_RE = re.compile(
+    r'(?is)\s*<select\b[^>]*langSelect[^>]*>.*?</select>')
+
+
 def page_sections(source):
     out = []
+    source = SWITCHER_RE.sub('', source)
     if 'id="app"' in source:
+        intro = re.search(r'(?is)<p\b[^>]*\bid="toolIntro"[^>]*>(.*?)</p>', source)
+        if intro:
+            out.append(('#toolIntro', intro.group(1)))
         info = re.search(r'(?is)<section\b[^>]*\binfo-block\b[^>]*>(.*?)</section>', source)
         if info:
             out.append(('.info-block', info.group(1)))
