@@ -4,7 +4,9 @@
 The site routes a language through the query string (?lang=xx), and every page
 carries <link rel="alternate" hreflang> tags in its head. This script keeps the
 sitemap in step with that: one <url> per public page, each carrying an
-<xhtml:link rel="alternate"> for every available language plus x-default.
+<xhtml:link rel="alternate"> for the languages that page actually has a pack for,
+plus x-default. A page with no pack for a language is not advertised in it: an
+alternate that serves the English page is duplicate content, not a translation.
 
 Run from the repository root after adding a page or a language:
 
@@ -50,6 +52,20 @@ def languages():
     return ['en'] + [code for code in found if code in known and code != 'en']
 
 
+def has_pack(name, code):
+    """True when i18n/pages/<page>.<lang>.json exists, so the page can serve it."""
+    if code == 'en':
+        return True
+    path = os.path.join(build.ROOT, 'i18n', 'pages',
+                        '%s.%s.json' % (name[:-5], code))
+    return os.path.exists(path)
+
+
+def languages_for(name):
+    """The languages one page can serve, English first."""
+    return [code for code in languages() if has_pack(name, code)]
+
+
 def page_url(name, code):
     path = '/' if name == 'index.html' else '/' + name
     if code == 'en':
@@ -59,7 +75,6 @@ def page_url(name, code):
 
 
 def build_xml():
-    codes = languages()
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
@@ -70,7 +85,7 @@ def build_xml():
         lines.append('    <loc>%s</loc>' % page_url(name, 'en'))
         lines.append('    <lastmod>%s</lastmod>'
                      % LASTMOD_BY_PAGE.get(name, LASTMOD))
-        for code in codes:
+        for code in languages_for(name):
             lines.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
                          % (code, page_url(name, code)))
         lines.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>'
@@ -100,8 +115,9 @@ def main():
 
     with open(path, 'w', encoding='utf-8', newline='') as handle:
         handle.write(xml)
-    print('sitemap.xml written: %d pages, %d languages each'
-          % (len(build.pages()), len(languages())))
+    alternates = sum(len(languages_for(name)) for name in build.pages())
+    print('sitemap.xml written: %d pages, %d hreflang alternates plus x-default'
+          % (len(build.pages()), alternates))
     return 0
 
 
