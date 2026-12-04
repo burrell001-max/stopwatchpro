@@ -27,6 +27,15 @@ spec.loader.exec_module(build)
 
 SITE = 'https://stopwatchpro.xyz'
 LASTMOD = '2026-12-03'
+# Pages edited after the date above carry their own lastmod, so a new post does
+# not silently claim to have been updated on the day of the last bulk change.
+LASTMOD_BY_PAGE = {
+    'blog.html': '2026-12-04',
+    'blog-pomodoro-ratios.html': '2026-12-04',
+    'blog-negative-splits.html': '2026-12-04',
+    'privacy.html': '2026-12-04',
+    'terms.html': '2026-12-04',
+}
 
 
 def languages():
@@ -59,7 +68,8 @@ def build_xml():
     for name in build.pages():
         lines.append('  <url>')
         lines.append('    <loc>%s</loc>' % page_url(name, 'en'))
-        lines.append('    <lastmod>%s</lastmod>' % LASTMOD)
+        lines.append('    <lastmod>%s</lastmod>'
+                     % LASTMOD_BY_PAGE.get(name, LASTMOD))
         for code in codes:
             lines.append('    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>'
                          % (code, page_url(name, code)))
