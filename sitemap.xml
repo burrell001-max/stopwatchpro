@@ -31,6 +31,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/alarm.html"/>
   </url>
   <url>
+    <loc>https://stopwatchpro.xyz/author.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/author.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/author.html"/>
+  </url>
+  <url>
     <loc>https://stopwatchpro.xyz/blog-90-minute-focus-block.html</loc>
     <lastmod>2026-12-04</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/blog-90-minute-focus-block.html"/>
@@ -218,6 +224,12 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/date-countdown.html?lang=ko"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/date-countdown.html?lang=ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/date-countdown.html"/>
+  </url>
+  <url>
+    <loc>https://stopwatchpro.xyz/editorial-standards.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/editorial-standards.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/editorial-standards.html"/>
   </url>
   <url>
     <loc>https://stopwatchpro.xyz/exam-timer.html</loc>
