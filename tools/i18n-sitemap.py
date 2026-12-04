@@ -35,6 +35,8 @@ LASTMOD_BY_PAGE = {
     'blog.html': '2026-12-04',
     'blog-pomodoro-ratios.html': '2026-12-04',
     'blog-negative-splits.html': '2026-12-04',
+    'blog-90-minute-focus-block.html': '2026-12-04',
+    'blog-parkinsons-law.html': '2026-12-04',
     'privacy.html': '2026-12-04',
     'terms.html': '2026-12-04',
 }
