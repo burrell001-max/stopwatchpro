@@ -64,7 +64,7 @@ const I18N = {
     help_cd_body:"Set any duration from a single second up to multiple years — pick a unit, enter a number, hit Set, then Start. Save named countdowns for recurring events or deadlines; they'll be here next time you visit.",
     help_iv_title:"Build a routine",
     nav_speech:"Speech Timer", nav_reaction:"Reaction Test", nav_hours:"Work Hours",
-    nav_datecount:"Date Countdown", nav_breathe:"Breathing Timer", nav_blog:"Blog",
+    nav_datecount:"Date Countdown", nav_breathe:"Breathing Timer", nav_blog:"Blog", nav_guides:"Guides", menu_learn:"Learn",
     st_ready:"Ready — press Start", st_green:"Green — keep going", st_amber:"Amber — wrap up", st_red:"Red — stop",
     st_target:"Speaking time (minutes)", st_warn:"Amber warning (minutes before the end)",
     st_lamp_green:"Green light", st_lamp_amber:"Amber light", st_lamp_red:"Red light",
