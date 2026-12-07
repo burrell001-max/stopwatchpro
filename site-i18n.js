@@ -233,6 +233,10 @@
 
   function replace(selector, html) {
     if (typeof html !== 'string') return;
+    /* The header is built by nav.js and translated through the chrome layer
+       ([data-i18n]), so the per-page packs must not overwrite it: theirs still
+       carry the old page-specific nav and would drop the All Tools menu. */
+    if (selector === 'header') return;
     for (var i = 0; i < captured.length; i++) {
       var item = captured[i];
       if (item.sel !== selector) continue;

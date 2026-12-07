@@ -1,0 +1,127 @@
+/* ============================================================
+   StopwatchPro — shared header navigation (all pages)
+   The "All Tools" mega-menu, the mobile hamburger and the
+   quieter footer tool links. Every colour, radius and shadow
+   comes from the page tokens, so light mode, dark mode, the
+   theme presets and high-contrast mode all stay in sync.
+   ============================================================ */
+
+/* The panel hangs outside the nav box, so the nav must not clip it. */
+.site-header .primary-nav{ display:flex; align-items:center; overflow:visible; }
+
+/* ── Hamburger (mobile / tablet only) ───────────────────── */
+.nav-toggle{
+  display:none; align-items:center; justify-content:center;
+  width:38px; height:38px; flex:0 0 auto;
+  margin-inline-start:auto;
+  border:1px solid var(--border); border-radius:999px;
+  background:var(--surface); color:var(--text);
+  font-size:1.05rem; line-height:1; cursor:pointer;
+  transition:background .15s ease;
+}
+.nav-toggle:hover{ background:var(--surface-alt); }
+.nav-toggle[aria-expanded="true"]{ background:var(--surface-alt); border-color:var(--border); }
+
+/* ── "All Tools" trigger ────────────────────────────────── */
+.tools-wrap{ position:relative; display:flex; align-items:center; }
+.tools-btn{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:inherit; font-size:.82rem; font-weight:600;
+  color:var(--muted); background:transparent;
+  border:1px solid transparent; border-radius:999px;
+  padding:8px 12px; cursor:pointer; white-space:nowrap;
+  transition:color .15s ease, background .15s ease, border-color .15s ease;
+}
+.tools-btn:hover,
+.tools-btn:focus-visible{ color:var(--text); background:var(--surface-alt); }
+.tools-btn[aria-expanded="true"]{
+  color:var(--text); background:var(--surface-alt); border-color:var(--border);
+}
+.tools-caret{ font-size:.7em; line-height:1; transition:transform .16s ease; }
+.tools-btn[aria-expanded="true"] .tools-caret{ transform:rotate(180deg); }
+
+/* ── Mega-menu panel ────────────────────────────────────── */
+.tools-menu{
+  position:absolute; top:calc(100% + 8px); inset-inline-end:0;
+  z-index:60;
+  width:min(600px, calc(100vw - 32px));
+  max-width:calc(100vw - 32px);
+  display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px 20px; padding:18px 16px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius); box-shadow:var(--shadow);
+  opacity:0; visibility:hidden; transform:translateY(-6px);
+  transition:opacity .16s ease, transform .16s ease, visibility .16s ease;
+}
+.tools-menu.is-open{ opacity:1; visibility:visible; transform:none; }
+
+.tools-col{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+/* Column label, not a heading: keeps the document outline free of three h3s
+   that would sit before the page's h1. */
+.tools-col-title{
+  margin:0 0 6px; padding:0 10px;
+  font-size:.66rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted);
+}
+.primary-nav .tools-menu a{
+  display:block; margin:0; padding:7px 10px; border:0;
+  border-radius:calc(var(--radius) / 2);
+  color:var(--text); font-size:.82rem; font-weight:600;
+  letter-spacing:normal; text-transform:none;
+  text-decoration:none; overflow-wrap:anywhere;
+  transition:background .15s ease, color .15s ease;
+}
+.primary-nav .tools-menu a:hover,
+.primary-nav .tools-menu a:focus-visible{ background:var(--surface-alt); color:var(--text); }
+
+/* ── Footer tool links: kept, but quieter ───────────────── */
+footer .tool-links{
+  margin-top:12px; font-size:.66rem; line-height:1.95;
+  color:var(--muted); opacity:.75;
+}
+footer .tool-links strong{ font-weight:600; }
+footer .tool-links a{ margin:0 6px; padding:0; font-weight:500; }
+footer .tool-links a:hover{ color:var(--text); }
+
+/* ── Mobile / tablet: hamburger + single-column accordion ─ */
+@media (max-width:900px){
+  /* The mobile panel is dropped below the header, so the header has to be the
+     containing block even on the content pages (their header is not sticky). */
+  .site-header{ position:relative; flex-wrap:wrap; row-gap:8px; z-index:70; }
+  .nav-toggle{ display:inline-flex; }
+
+  .site-header .primary-nav{
+    position:absolute; top:100%; inset-inline:0;
+    display:none; flex-direction:column; align-items:stretch; gap:2px;
+    padding:10px 12px 16px;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    box-shadow:var(--shadow);
+    max-height:calc(100vh - 60px); overflow-y:auto;
+  }
+  .site-header .primary-nav.is-open{ display:flex; }
+  .site-header .primary-nav a{
+    margin:0; padding:11px 12px; border-radius:calc(var(--radius) / 2);
+    font-size:.95rem; white-space:normal;
+  }
+
+  .tools-wrap{ display:block; }
+  .tools-btn{ width:100%; justify-content:space-between; padding:11px 12px; font-size:.95rem; }
+  .tools-menu{
+    position:static; width:auto; max-width:none;
+    padding:0; border:0; box-shadow:none; background:transparent;
+    grid-template-columns:minmax(0, 1fr); gap:0;
+    max-height:0; opacity:0; visibility:hidden; transform:none;
+    overflow:hidden;
+    transition:max-height .22s ease, opacity .16s ease, visibility .16s ease;
+  }
+  .tools-menu.is-open{ max-height:1400px; opacity:1; visibility:visible; }
+  .tools-col{ padding:2px 0 10px; }
+  .tools-col-title{ padding:6px 12px 2px; }
+  .site-header .primary-nav .tools-menu a{ padding:9px 22px; font-size:.92rem; font-weight:500; }
+}
+
+@media (max-width:520px){
+  .site-header{ gap:10px; }
+  .header-actions{ gap:6px; }
+}

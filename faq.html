@@ -25,6 +25,8 @@
 <meta property="og:url" content="https://stopwatchpro.xyz/faq.html">
 <meta property="og:site_name" content="StopwatchPro">
 
+<link rel="stylesheet" href="nav-menu.css?v=20261221">
+
 <style>
   :root{
     --bg:#ffffff;
@@ -32,6 +34,10 @@
     --muted:#5a5a5a;
     --accent:#2563eb;
     --border:#e5e5e5;
+    --surface:#ffffff;
+    --surface-alt:#f3f4f6;
+    --radius:12px;
+    --shadow: 0 1px 2px rgba(20,24,31,0.04), 0 8px 24px rgba(20,24,31,0.08);
   }
   *{box-sizing:border-box;}
   body{
@@ -331,27 +337,23 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 </head>
 <body>
 
-<header>
-  <a class="logo" href="https://stopwatchpro.xyz/">⏱ StopwatchPro</a>
-  <nav>
-    <a href="https://stopwatchpro.xyz/index.html">Stopwatch</a>
-    <a href="https://stopwatchpro.xyz/countdown-timer.html">Countdown</a>
-    <a href="https://stopwatchpro.xyz/faq.html">FAQ</a>
-    <a href="https://stopwatchpro.xyz/about.html">About</a>
-    <a href="https://stopwatchpro.xyz/contact.html">Contact</a>
-  </nav>
-  <select id="langSelect" aria-label="Language" data-i18n-aria-label="language">
-    <option value="en">English</option>
-    <option value="es">Español</option>
-    <option value="fr">Français</option>
-    <option value="de">Deutsch</option>
-    <option value="pt">Português</option>
-    <option value="it">Italiano</option>
-    <option value="nl">Nederlands</option>
-    <option value="ja">日本語</option>
-    <option value="ko">한국어</option>
-    <option value="ar">العربية</option>
-  </select>
+<header class="site-header">
+  <a href="/" class="logo">⏱ StopwatchPro</a>
+  <nav class="primary-nav" id="primaryNav"></nav>
+  <div class="header-actions">
+    <select id="langSelect" aria-label="Language" data-i18n-aria-label="language">
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="fr">Français</option>
+      <option value="de">Deutsch</option>
+      <option value="pt">Português</option>
+      <option value="it">Italiano</option>
+      <option value="nl">Nederlands</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="ar">العربية</option>
+    </select>
+  </div>
 </header>
 
 <main>
@@ -498,7 +500,8 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 </footer>
 
 <script src="i18n-languages.js?v=20261212"></script>
-<script src="i18n-chrome.js?v=20261213"></script>
-<script src="site-i18n.js?v=20261213"></script>
+<script src="i18n-chrome.js?v=20261222"></script>
+<script src="site-i18n.js?v=20261222"></script>
+<script src="nav.js?v=20261222"></script>
 </body>
 </html>
