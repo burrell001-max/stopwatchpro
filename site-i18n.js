@@ -240,7 +240,11 @@
     for (var i = 0; i < captured.length; i++) {
       var item = captured[i];
       if (item.sel !== selector) continue;
+      /* The packs' footer snapshots predate the footer tools list, so keep the
+         page's own list (plain links, English labels) around the translation. */
+      var tools = selector === 'footer' ? item.el.querySelector('.tool-links') : null;
       item.el.innerHTML = html;
+      if (tools && !item.el.querySelector('.tool-links')) item.el.appendChild(tools);
       if (selector === 'header' && select && !document.contains(select)) {
         item.el.appendChild(select);
       }

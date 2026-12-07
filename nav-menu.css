@@ -74,11 +74,23 @@
 .primary-nav .tools-menu a:hover,
 .primary-nav .tools-menu a:focus-visible{ background:var(--surface-alt); color:var(--text); }
 
+/* Learn row: sitting under the three tool columns, so the blog and guides are
+   one hover from the header without taking a top-level slot. */
+.primary-nav .tools-menu .tools-more{
+  grid-column:1 / -1;
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:0 16px;
+  margin-top:2px; padding:10px 0 0; border-top:1px solid var(--border);
+}
+.primary-nav .tools-menu .tools-more .tools-col-title{ margin:0; padding:0 10px; }
+.primary-nav .tools-menu .tools-more a{ padding:5px 0; }
+
 /* ── Footer tool links: kept, but quieter ───────────────── */
 footer .tool-links{
   margin-top:12px; font-size:.66rem; line-height:1.95;
   color:var(--muted); opacity:.75;
 }
+/* 17 links on one line: keep the gaps tight so the list stays in two rows. */
+footer .tool-links a{ margin:0 8px 0 0; }
 footer .tool-links strong{ font-weight:600; }
 footer .tool-links a{ margin:0 6px; padding:0; font-weight:500; }
 footer .tool-links a:hover{ color:var(--text); }
@@ -119,6 +131,11 @@ footer .tool-links a:hover{ color:var(--text); }
   .tools-col{ padding:2px 0 10px; }
   .tools-col-title{ padding:6px 12px 2px; }
   .site-header .primary-nav .tools-menu a{ padding:9px 22px; font-size:.92rem; font-weight:500; }
+
+  /* One column in the accordion: the Learn row stacks like any other group. */
+  .primary-nav .tools-menu .tools-more{ display:block; margin:0; padding:2px 0 10px; }
+  .primary-nav .tools-menu .tools-more .tools-col-title{ padding:6px 12px 2px; }
+  .site-header .primary-nav .tools-menu .tools-more a{ padding:9px 22px; font-size:.92rem; font-weight:500; }
 }
 
 @media (max-width:520px){

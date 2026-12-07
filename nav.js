@@ -48,6 +48,13 @@ const MENU_GROUPS = [
   ]},
 ];
 
+/* Content pages, reached from the bottom of the panel rather than a seventh
+   top-level link: the five tools in the top row stay the only top links. */
+const LEARN_LINKS = [
+  ['guides.html', 'nav_guides', 'Guides'],
+  ['blog.html', 'nav_blog', 'Blog'],
+];
+
 /* Labels come from the shared chrome layer, so the nav is translated even on
    pages where site-i18n.js ran before this file built the markup. */
 function currentLang(){
@@ -86,7 +93,11 @@ function build(){
       '<p class="tools-col-title" data-i18n="' + g.key + '">' + label(g.key, g.label) + '</p>' +
       g.items.map(it=>link(it[0], it[1], label(it[1], it[2]))).join('') +
     '</div>'
-  ).join('');
+  ).join('') +
+  '<div class="tools-more">' +
+    '<p class="tools-col-title" data-i18n="menu_learn">' + label('menu_learn', 'Learn') + '</p>' +
+    LEARN_LINKS.map(it=>link(it[0], it[1], label(it[1], it[2]))).join('') +
+  '</div>';
   nav.innerHTML =
     TOP_LINKS.map(it=>link(it[0], it[1], label(it[1], it[2]))).join('') +
     '<div class="tools-wrap">' +
