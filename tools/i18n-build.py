@@ -48,6 +48,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_PATH = (os.environ.get('I18N_CACHE') or
               os.path.join(tempfile.gettempdir(), 'sp-i18n-cache.json'))
 OVERRIDES_PATH = os.path.join(ROOT, 'i18n', 'chrome-overrides.json')
+LINK_KEYS_PATH = os.path.join(ROOT, 'i18n', 'link-keys.json')
 ENDPOINT = 'https://translate.googleapis.com/translate_a/single'
 VERSION = '20261201'
 
@@ -324,6 +325,88 @@ def restore(translated, tags, trans):
     return TOKEN_RE.sub(lambda m: rewrite_tag(tags[int(m.group(1))], trans), escaped)
 
 
+def load_link_keys():
+    """href -> chrome key, plus the footer tools label key.
+
+    Shared with tools/check-labels.mjs so the builder and the drift check use
+    one list of labels rather than two copies of it."""
+    data = json.load(open(LINK_KEYS_PATH, encoding='utf-8'))
+    return data.get('pages', {}), data.get('footer_label', 'footer_tools')
+
+
+def chrome_links(english, chrome):
+    """Label the footer from the chrome table instead of translating it.
+
+    nav.js renders the header from that table, so the footer repeats the same
+    wording; the translator never touches these labels (machine output gave
+    'Leitfaden' for Guides and 'Wie man Benutzung' for How to Use)."""
+    def repl_link(match):
+        tag, inner = match.group(1), match.group(2)
+        if '<' in inner or not inner.strip():
+            return match.group(0)
+        href = re.search(r'href="([^"]*)"', tag)
+        if not href:
+            return match.group(0)
+        clean = href.group(1).split('?')[0].split('#')[0].replace('./', '')
+        key = LINK_MAP.get(clean)
+        value = chrome.get(key) if key else None
+        if not value:
+            return match.group(0)
+        return '%s%s</a>' % (tag, html.escape(value, quote=False))
+
+    out = re.sub(r'(?is)(<a\b[^>]*>)([^<]*)</a>', repl_link, english)
+
+    def repl_strong(match):
+        value = chrome.get(FOOTER_LABEL_KEY)
+        if not value:
+            return match.group(0)
+        return '%s%s</strong>' % (match.group(1), html.escape(value, quote=False))
+
+    return re.sub(r'(?is)(<strong\b[^>]*>)[^<]*</strong>', repl_strong, out)
+
+
+def chrome_attrs(english, chrome):
+    """Header labels (title, aria-label) are chrome keys named by data-i18n-*."""
+    def repl(match):
+        tag = match.group(0)
+        for attr, key in re.findall(r'data-i18n-([a-z-]+)="([^"]*)"', tag):
+            value = chrome.get(key)
+            if not value:
+                continue
+            tag = re.sub(r'\b%s="[^"]*"' % attr,
+                         '%s="%s"' % (attr, esc_attr(value)), tag, count=1)
+        return tag
+
+    return re.sub(r'(?i)<[a-z][^>]*\bdata-i18n-[a-z-]+="[^"]*"[^>]*>', repl, english)
+
+
+def render_region(selector, english, table, chrome):
+    """Chrome owns the header and footer labels; the body goes to the translator."""
+    if selector == 'footer':
+        return chrome_links(english, chrome)
+    if selector == 'header':
+        return chrome_attrs(english, chrome)
+    return build_html(english, table)
+
+
+def build_chrome(en_pairs, dicts, cached_table, overrides):
+    """Chrome labels are shared by every page, so they do not depend on the
+    packs being complete: a page without a pack keeps its English text, but the
+    header, footer and settings labels stay translated."""
+    chrome = {}
+    for code, _ in LANGS:
+        if code == 'en':
+            chrome[code] = {key: value for key, value in en_pairs}
+        else:
+            existing = dict(dicts.get(code, []))
+            table = cached_table(code)
+            chrome[code] = {key: existing.get(key) or table.get(norm(value)) or value
+                            for key, value in en_pairs}
+            chrome[code]['language'] = table.get('Language') or 'Language'
+        chrome[code].update(overrides.get(code, {}))
+    return chrome
+
+
 def build_html(english, trans):
     """Translate a region, keeping every tag and attribute in place."""
     out = []
@@ -383,7 +466,9 @@ def gtx_request(lines, lang):
     characters per request, while the POST form now redirects and is refused.
     """
     query = '\n'.join(protect_brand(line) for line in lines)
-    url = (ENDPOINT + '?client=at&sl=en&dt=t&tl=' + lang +
+    # client=gtx: the same endpoint, and the quota the 'at' client was hitting
+    # answers 429 from a home connection while this one still serves.
+    url = (ENDPOINT + '?client=gtx&sl=en&dt=t&tl=' + lang +
            '&q=' + urllib.parse.quote(query))
     request = urllib.request.Request(url, headers={
         'User-Agent': 'Mozilla/5.0',
@@ -500,6 +585,9 @@ def translate_language(lang, units, cache, waits=24, pause=240):
     return table
 
 
+LINK_MAP, FOOTER_LABEL_KEY = load_link_keys()
+
+
 def main():
     names = pages()
     overrides = load_overrides()
@@ -511,7 +599,9 @@ def main():
         sections[name] = page_sections(source)
         metas[name] = page_meta(source)
         lds[name] = page_ld(source)
-        for _, english in sections[name]:
+        for selector, english in sections[name]:
+            if selector in ('header', 'footer'):
+                continue  # these labels come from the chrome table, not the translator
             collect(english, texts, attrs)
         for value in metas[name].values():
             key = norm(value)
@@ -572,6 +662,8 @@ def main():
                 out[unit] = fix_brand(value)
         return out
 
+    chrome = build_chrome(en_pairs, dicts, cached_table, overrides)
+
     out_dir = os.path.join(ROOT, 'i18n', 'pages')
     os.makedirs(out_dir, exist_ok=True)
     written = 0
@@ -583,7 +675,8 @@ def main():
                 print('[%s] not translated yet, skipped' % lang)
                 continue
             table = translations[lang]
-            pack_sections = [{'sel': selector, 'html': build_html(english, table)}
+            pack_sections = [{'sel': selector,
+                              'html': render_region(selector, english, table, chrome[lang])}
                              for selector, english in sections[name]]
             meta = {}
             for key, value in metas[name].items():
@@ -611,20 +704,6 @@ def main():
         print('languages available:', available)
 
     lang_js = ',\n    '.join("{ code: '%s', name: '%s' }" % (code, label) for code, label in LANGS)
-    chrome = {}
-    # Chrome labels are shared by every page, so they do not depend on the
-    # packs being complete: a page without a pack keeps its English text, but
-    # the header, footer and settings labels stay translated.
-    for code, _ in LANGS:
-        if code == 'en':
-            chrome[code] = {key: value for key, value in en_pairs}
-        else:
-            existing = dict(dicts.get(code, []))
-            table = cached_table(code)
-            chrome[code] = {key: existing.get(key) or table.get(norm(value)) or value
-                            for key, value in en_pairs}
-            chrome[code]['language'] = table.get('Language') or 'Language'
-        chrome[code].update(overrides.get(code, {}))
     chrome_js = (
         '/* Shared UI strings for the site language layer (10 languages).\n'
         '   Generated by tools/i18n-build.py - edit the English in the pages and\n'

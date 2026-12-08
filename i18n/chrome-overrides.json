@@ -176,7 +176,10 @@
     "seo_everywhere_title": "Funciona en todas partes",
     "seo_everywhere_body": "Se ejecuta por completo en tu navegador, en ordenador, tableta o móvil. Sin instalaciones, sin cuentas y con carga rápida.",
     "seo_saved_title": "Tus temporizadores, guardados en el dispositivo",
-    "seo_saved_body": "Las cuentas atrás, las rutinas de intervalos y las alarmas se guardan automáticamente en tu dispositivo y están listas cuando vuelvas."
+    "seo_saved_body": "Las cuentas atrás, las rutinas de intervalos y las alarmas se guardan automáticamente en tu dispositivo y están listas cuando vuelvas.",
+    "nav_terms": "Términos",
+    "nav_how_to_use": "Cómo usar",
+    "footer_tools": "Herramientas:"
   },
   "fr": {
     "brand": "StopwatchPro",
@@ -354,7 +357,10 @@
     "seo_everywhere_title": "Fonctionne partout",
     "seo_everywhere_body": "Fonctionne entièrement dans votre navigateur, sur ordinateur, tablette ou mobile. Aucune installation, aucun compte, un chargement rapide.",
     "seo_saved_title": "Vos minuteurs, enregistrés localement",
-    "seo_saved_body": "Les comptes à rebours, les routines d'intervalles et les alarmes sont enregistrés automatiquement sur votre appareil et prêts à votre retour."
+    "seo_saved_body": "Les comptes à rebours, les routines d'intervalles et les alarmes sont enregistrés automatiquement sur votre appareil et prêts à votre retour.",
+    "nav_terms": "Conditions",
+    "nav_how_to_use": "Mode d'emploi",
+    "footer_tools": "Outils de chronométrage :"
   },
   "de": {
     "brand": "StopwatchPro",
@@ -532,7 +538,10 @@
     "seo_everywhere_title": "Funktioniert überall",
     "seo_everywhere_body": "Läuft vollständig im Browser auf Desktop, Tablet oder Handy. Keine Installation, keine Konten, schnell geladen.",
     "seo_saved_title": "Deine Timer, lokal gespeichert",
-    "seo_saved_body": "Countdowns, Intervall-Routinen und Alarme werden automatisch auf deinem Gerät gespeichert und sind beim nächsten Besuch bereit."
+    "seo_saved_body": "Countdowns, Intervall-Routinen und Alarme werden automatisch auf deinem Gerät gespeichert und sind beim nächsten Besuch bereit.",
+    "nav_terms": "AGB",
+    "nav_how_to_use": "Anleitung",
+    "footer_tools": "Timer-Tools:"
   },
   "pt": {
     "brand": "StopwatchPro",
@@ -710,7 +719,10 @@
     "seo_everywhere_title": "Funciona em qualquer lugar",
     "seo_everywhere_body": "Roda inteiramente no seu navegador, no computador, tablet ou celular. Sem instalações, sem contas e com carregamento rápido.",
     "seo_saved_title": "Seus temporizadores, salvos no aparelho",
-    "seo_saved_body": "Contagens regressivas, rotinas de intervalos e alarmes são salvos automaticamente no seu aparelho e ficam prontos quando você voltar."
+    "seo_saved_body": "Contagens regressivas, rotinas de intervalos e alarmes são salvos automaticamente no seu aparelho e ficam prontos quando você voltar.",
+    "nav_terms": "Termos",
+    "nav_how_to_use": "Como usar",
+    "footer_tools": "Ferramentas de temporização:"
   },
   "it": {
     "brand": "StopwatchPro",
@@ -888,7 +900,10 @@
     "seo_everywhere_title": "Funziona ovunque",
     "seo_everywhere_body": "Funziona interamente nel browser su computer, tablet o telefono. Nessuna installazione, nessun account, caricamento rapido.",
     "seo_saved_title": "I tuoi timer, salvati in locale",
-    "seo_saved_body": "Conti alla rovescia, routine a intervalli e sveglie vengono salvati automaticamente sul tuo dispositivo e sono pronti al tuo ritorno."
+    "seo_saved_body": "Conti alla rovescia, routine a intervalli e sveglie vengono salvati automaticamente sul tuo dispositivo e sono pronti al tuo ritorno.",
+    "nav_terms": "Termini",
+    "nav_how_to_use": "Come usare",
+    "footer_tools": "Strumenti timer:"
   },
   "nl": {
     "brand": "StopwatchPro",
@@ -1066,7 +1081,10 @@
     "seo_everywhere_title": "Werkt overal",
     "seo_everywhere_body": "Draait volledig in je browser op desktop, tablet of telefoon. Geen installatie, geen accounts, snel geladen.",
     "seo_saved_title": "Je timers, lokaal opgeslagen",
-    "seo_saved_body": "Countdowns, intervalroutines en alarmen worden automatisch op je apparaat opgeslagen en staan klaar wanneer je terugkomt."
+    "seo_saved_body": "Countdowns, intervalroutines en alarmen worden automatisch op je apparaat opgeslagen en staan klaar wanneer je terugkomt.",
+    "nav_terms": "Voorwaarden",
+    "nav_how_to_use": "Hoe te gebruiken",
+    "footer_tools": "Timertools:"
   },
   "ja": {
     "brand": "StopwatchPro",
@@ -1244,7 +1262,10 @@
     "seo_everywhere_title": "どこでも使えます",
     "seo_everywhere_body": "デスクトップ、タブレット、スマートフォンのブラウザだけで動作します。インストールもアカウントも不要で、すぐに読み込めます。",
     "seo_saved_title": "タイマーは端末に保存",
-    "seo_saved_body": "カウントダウン、インターバルのルーティン、アラームは自動的に端末に保存され、次に戻ってきたときにすぐ使えます。"
+    "seo_saved_body": "カウントダウン、インターバルのルーティン、アラームは自動的に端末に保存され、次に戻ってきたときにすぐ使えます。",
+    "nav_terms": "利用規約",
+    "nav_how_to_use": "使い方",
+    "footer_tools": "タイマーツール："
   },
   "ko": {
     "brand": "StopwatchPro",
@@ -1422,7 +1443,10 @@
     "seo_everywhere_title": "어디서나 작동",
     "seo_everywhere_body": "데스크톱, 태블릿, 모바일 브라우저에서 전부 실행됩니다. 설치도 계정도 필요 없고 빠르게 로드됩니다.",
     "seo_saved_title": "타이머는 기기에 저장",
-    "seo_saved_body": "카운트다운, 인터벌 루틴, 알람은 기기에 자동으로 저장되어 다시 방문할 때 바로 사용할 수 있습니다."
+    "seo_saved_body": "카운트다운, 인터벌 루틴, 알람은 기기에 자동으로 저장되어 다시 방문할 때 바로 사용할 수 있습니다.",
+    "nav_terms": "약관",
+    "nav_how_to_use": "사용 방법",
+    "footer_tools": "타이머 도구:"
   },
   "ar": {
     "brand": "StopwatchPro",
@@ -1600,6 +1624,9 @@
     "seo_everywhere_title": "يعمل في كل مكان",
     "seo_everywhere_body": "يعمل بالكامل في متصفحك على الحاسوب أو الجهاز اللوحي أو الهاتف. بلا تثبيت وبلا حسابات وسريع التحميل.",
     "seo_saved_title": "مؤقتاتك محفوظة محليًا",
-    "seo_saved_body": "تُحفظ العدادات التنازلية وروتين الفترات والمنبهات تلقائيًا على جهازك وتكون جاهزة عند عودتك."
+    "seo_saved_body": "تُحفظ العدادات التنازلية وروتين الفترات والمنبهات تلقائيًا على جهازك وتكون جاهزة عند عودتك.",
+    "nav_terms": "الشروط",
+    "nav_how_to_use": "كيفية الاستخدام",
+    "footer_tools": "أدوات المؤقت:"
   }
 }

@@ -1,0 +1,160 @@
+#!/usr/bin/env node
+/* ============================================================
+   STOPWATCHPRO — label drift check
+   Compares the shared labels (nav, footer, header, All Tools)
+   across the three places they live:
+
+     i18n-chrome.js   the runtime table the header renders from
+     app.js           the English source the builder reads
+     i18n/pages/*.json the generated page packs
+
+   Exits 1 and lists every mismatch. Run:  node tools/check-labels.mjs
+   ============================================================ */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+
+/* ---------- chrome ---------- */
+const sandbox = { window: {} };
+vm.runInNewContext(read('i18n-chrome.js'), sandbox, { filename: 'i18n-chrome.js' });
+const chrome = sandbox.window.I18NC.chrome;
+const LANGS = Object.keys(chrome);
+const EN = chrome.en;
+
+const linkKeys = JSON.parse(read('i18n/link-keys.json'));
+const byHref = linkKeys.pages;
+const footerLabelKey = linkKeys.footer_label;
+const labelKeys = [...new Set([
+  ...Object.values(byHref),
+  ...Object.keys(EN).filter((k) => k.startsWith('nav_') || k.startsWith('menu_')),
+  footerLabelKey,
+])].sort();
+
+/* ---------- app.js dictionaries ---------- */
+function appLocales(source) {
+  const out = {};
+  const blocks = [...source.matchAll(/\n {2}([a-z]{2}):\{/g)];
+  blocks.forEach((m, i) => {
+    const end = i + 1 < blocks.length ? blocks[i + 1].index : source.length;
+    const body = source.slice(m.index, end);
+    const pairs = {};
+    for (const p of body.matchAll(/(\w+)\s*:\s*"((?:[^"\\]|\\.)*)"/g)) pairs[p[1]] = p[2];
+    out[m[1]] = pairs;
+  });
+  return out;
+}
+const appDicts = appLocales(read('app.js'));
+
+/* ---------- packs ---------- */
+const PACK_DIR = path.join(ROOT, 'i18n', 'pages');
+const packs = fs.readdirSync(PACK_DIR).filter((f) => f.endsWith('.json'));
+
+const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+  .replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+
+const norm = (s) => String(s).replace(/\s+/g, ' ').trim();
+
+const problems = [];
+const seen = new Set();
+
+function fail(kind, lang, where, key, got, want) {
+  const id = [kind, lang, where, key].join('|');
+  if (seen.has(id)) return;
+  seen.add(id);
+  problems.push({ kind, lang, where, key, got: norm(got), want: norm(want) });
+}
+
+/* 1. chrome table completeness: every language, every shared label */
+for (const lang of LANGS) {
+  for (const key of labelKeys) {
+    const value = chrome[lang]?.[key];
+    if (!value) fail('chrome', lang, 'i18n-chrome.js', key, '(missing)', EN[key] || key);
+  }
+}
+
+/* 2. app.js against chrome — only where app.js still defines the label */
+for (const [lang, dict] of Object.entries(appDicts)) {
+  for (const key of labelKeys) {
+    if (!(key in dict)) continue;
+    const want = chrome[lang]?.[key];
+    if (want && dict[key] !== want) fail('app.js', lang, 'app.js', key, dict[key], want);
+  }
+}
+
+/* 3. generated packs against chrome */
+for (const file of packs) {
+  const match = file.match(/^(.*)\.([a-z]{2})\.json$/);
+  if (!match) continue;
+  const [, page, lang] = match;
+  if (!chrome[lang]) continue;
+  let pack;
+  try {
+    pack = JSON.parse(fs.readFileSync(path.join(PACK_DIR, file), 'utf8'));
+  } catch (error) {
+    fail('pack', lang, file, '(json)', error.message, 'valid JSON');
+    continue;
+  }
+  for (const section of pack.sections || []) {
+    if (section.sel !== 'footer' && section.sel !== 'header') continue;
+    const html = String(section.html || '');
+    for (const a of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const href = (a[1].match(/href="([^"]*)"/i) || [])[1] || '';
+      const clean = href.split('?')[0].split('#')[0].replace(/^\.?\//, '');
+      const key = byHref[clean];
+      if (!key) continue;
+      const text = unescape(a[2].replace(/<[^>]+>/g, ''));
+      if (!text) continue;
+      const want = chrome[lang][key];
+      if (want && text !== norm(want)) {
+        fail(section.sel, lang, page + '.html', key, text, want);
+      }
+    }
+    const strong = html.match(new RegExp('<strong[^>]*>([\\s\\S]*?)</strong>', 'i'));
+    if (strong && section.sel === 'footer') {
+      const text = unescape(strong[1].replace(/<[^>]+>/g, ''));
+      const want = chrome[lang][footerLabelKey];
+      if (want && text !== norm(want)) {
+        fail('footer', lang, page + '.html', footerLabelKey, text, want);
+      }
+    }
+    for (const el of html.matchAll(/data-i18n-([a-z-]+)="([^"]+)"/g)) {
+      const [, attr, key] = el;
+      const want = chrome[lang][key];
+      if (!want) continue;
+      const tagStart = html.lastIndexOf('<', el.index);
+      const tagEnd = html.indexOf('>', el.index);
+      const tag = html.slice(tagStart, tagEnd + 1);
+      const got = (tag.match(new RegExp('\\b' + attr + '="([^"]*)"')) || [])[1];
+      if (got && unescape(got) !== norm(want)) {
+        fail(section.sel, lang, page + '.html', key, unescape(got), want);
+      }
+    }
+  }
+}
+
+/* ---------- report ---------- */
+if (!problems.length) {
+  console.log(`labels OK — ${LANGS.length} languages, ${labelKeys.length} shared labels, ${packs.length} packs`);
+  process.exit(0);
+}
+
+const byLang = new Map();
+for (const p of problems) {
+  if (!byLang.has(p.lang)) byLang.set(p.lang, []);
+  byLang.get(p.lang).push(p);
+}
+console.log(`label drift: ${problems.length} mismatch${problems.length === 1 ? '' : 'es'} in ${byLang.size} language(s)\n`);
+for (const [lang, rows] of [...byLang.entries()].sort()) {
+  console.log(`${lang}  (${rows.length})`);
+  for (const r of rows.slice(0, 12)) {
+    console.log(`  ${r.kind.padEnd(6)} ${r.where.padEnd(34)} ${r.key.padEnd(16)} "${r.got}" != chrome "${r.want}"`);
+  }
+  if (rows.length > 12) console.log(`  … ${rows.length - 12} more`);
+  console.log('');
+}
+process.exit(1);
