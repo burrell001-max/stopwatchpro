@@ -1,5 +1,5 @@
 {
-  "_readme": "Link labels that must match the chrome dictionary. Shared by tools/i18n-build.py (footer/header rendering) and tools/check-labels.mjs (drift check).",
+  "_readme": "Link labels that must match the chrome dictionary. \"pages\" holds the nav/short labels (header and legal links), \"footer\" the long labels used in the footer. Shared by tools/i18n-build.py and tools/check-labels.mjs.",
   "tools": [
     "stopwatch.html",
     "countdown-timer.html",
@@ -48,5 +48,32 @@
     "terms.html": "nav_terms",
     "contact.html": "nav_contact"
   },
-  "footer_label": "footer_tools"
+  "footer_label": "footer_tools",
+  "footer": {
+    "stopwatch.html": "footer_stopwatch",
+    "countdown-timer.html": "footer_countdown",
+    "splits.html": "footer_splits",
+    "lap-timer.html": "footer_lap",
+    "interval-timer.html": "footer_interval",
+    "pomodoro-timer.html": "footer_pomodoro",
+    "exam-timer.html": "footer_exam",
+    "speech-timer.html": "footer_speech",
+    "breathing-timer.html": "footer_breathe",
+    "clock.html": "footer_clock",
+    "alarm.html": "footer_alarm",
+    "chess-clock.html": "footer_chess",
+    "date-countdown.html": "footer_datecount",
+    "metronome.html": "footer_metronome",
+    "tally-counter.html": "footer_tally",
+    "reaction-time-test.html": "footer_reaction",
+    "work-hours-calculator.html": "footer_hours",
+    "guides.html": "footer_guides",
+    "blog.html": "footer_blog",
+    "faq.html": "footer_faq",
+    "how-to-use.html": "footer_how_to_use",
+    "about.html": "footer_about",
+    "privacy.html": "footer_privacy",
+    "terms.html": "footer_terms",
+    "contact.html": "footer_contact"
+  }
 }

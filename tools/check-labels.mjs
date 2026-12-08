@@ -26,10 +26,12 @@ const LANGS = Object.keys(chrome);
 const EN = chrome.en;
 
 const linkKeys = JSON.parse(read('i18n/link-keys.json'));
-const byHref = linkKeys.pages;
+const byHref = linkKeys.pages;          // short nav wording: header, legal links
+const footerHref = linkKeys.footer || {}; // long wording: what the footer prints
 const footerLabelKey = linkKeys.footer_label;
 const labelKeys = [...new Set([
   ...Object.values(byHref),
+  ...Object.values(footerHref),
   ...Object.keys(EN).filter((k) => k.startsWith('nav_') || k.startsWith('menu_')),
   footerLabelKey,
 ])].sort();
@@ -105,7 +107,7 @@ for (const file of packs) {
     for (const a of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
       const href = (a[1].match(/href="([^"]*)"/i) || [])[1] || '';
       const clean = href.split('?')[0].split('#')[0].replace(/^\.?\//, '');
-      const key = byHref[clean];
+      const key = (section.sel === 'footer' ? footerHref[clean] || byHref[clean] : byHref[clean]);
       if (!key) continue;
       const text = unescape(a[2].replace(/<[^>]+>/g, ''));
       if (!text) continue;

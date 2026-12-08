@@ -326,12 +326,18 @@ def restore(translated, tags, trans):
 
 
 def load_link_keys():
-    """href -> chrome key, plus the footer tools label key.
+    """href -> chrome key maps, the footer label key, and every chrome-owned key.
 
+    "pages" carries the short nav wording used by the header and the legal
+    links, "footer" the long wording the footer prints ("Countdown Timer").
     Shared with tools/check-labels.mjs so the builder and the drift check use
     one list of labels rather than two copies of it."""
     data = json.load(open(LINK_KEYS_PATH, encoding='utf-8'))
-    return data.get('pages', {}), data.get('footer_label', 'footer_tools')
+    pages = data.get('pages', {})
+    footer = data.get('footer', {})
+    label = data.get('footer_label', 'footer_tools')
+    owned = set(pages.values()) | set(footer.values()) | {label}
+    return pages, footer, label, owned
 
 
 def chrome_links(english, chrome):
@@ -348,10 +354,13 @@ def chrome_links(english, chrome):
         if not href:
             return match.group(0)
         clean = href.group(1).split('?')[0].split('#')[0].replace('./', '')
-        key = LINK_MAP.get(clean)
+        key = FOOTER_MAP.get(clean) or LINK_MAP.get(clean)
         value = chrome.get(key) if key else None
         if not value:
             return match.group(0)
+        # The pack text is final: drop the page's data-i18n hint so site-i18n
+        # cannot overwrite the long footer label with the short nav one.
+        tag = re.sub(r'\s+data-i18n="[^"]*"', '', tag)
         return '%s%s</a>' % (tag, html.escape(value, quote=False))
 
     out = re.sub(r'(?is)(<a\b[^>]*>)([^<]*)</a>', repl_link, english)
@@ -585,7 +594,7 @@ def translate_language(lang, units, cache, waits=24, pause=240):
     return table
 
 
-LINK_MAP, FOOTER_LABEL_KEY = load_link_keys()
+LINK_MAP, FOOTER_MAP, FOOTER_LABEL_KEY, CHROME_OWNED = load_link_keys()
 
 
 def main():
@@ -726,7 +735,7 @@ def main():
         # read them from there), so they are not copied into app.js again.
         pairs = [(key, overrides.get(code, {}).get(key) or table.get(norm(value)) or value)
                  for key, value in en_pairs
-                 if not key.startswith(('nav_', 'menu_'))]
+                 if not key.startswith(('nav_', 'menu_')) and key not in CHROME_OWNED]
         body = ', '.join('%s:%s' % (key, json.dumps(value, ensure_ascii=False)) for key, value in pairs)
         generated.append('  %s:{ %s }' % (code, body))
     if not generated:
