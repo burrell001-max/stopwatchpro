@@ -14,7 +14,7 @@
   'use strict';
 
   var KEY = 'sp_lang';
-  var VERSION = '20261229';
+  var VERSION = '20261230';
   var RTL = 'ar';
   var REGIONS = ['header', 'main', '#toolIntro', '.info-block', 'footer'];
 
