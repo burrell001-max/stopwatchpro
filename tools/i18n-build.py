@@ -34,6 +34,7 @@ Run from the repository root:
 
 import hashlib
 import html
+import importlib.util
 import json
 import os
 import re
@@ -45,6 +46,16 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Spanish copy is written in the informal register (tú), so every Spanish
+# string this build produces goes through the same pass that tools/
+# es-informal.py applies. See i18n/es-informal.json for the rules.
+_spec = importlib.util.spec_from_file_location(
+    'es_informal', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'es-informal.py'))
+_es = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_es)
+informalize = _es.informalize
+informalize_html = _es.informalize_html
 CACHE_PATH = (os.environ.get('I18N_CACHE') or
               os.path.join(tempfile.gettempdir(), 'sp-i18n-cache.json'))
 OVERRIDES_PATH = os.path.join(ROOT, 'i18n', 'chrome-overrides.json')
@@ -413,6 +424,8 @@ def build_chrome(en_pairs, dicts, cached_table, overrides):
                             for key, value in en_pairs}
             chrome[code]['language'] = table.get('Language') or 'Language'
         chrome[code].update(overrides.get(code, {}))
+    if 'es' in chrome:
+        chrome['es'] = {key: informalize(value) for key, value in chrome['es'].items()}
     return chrome
 
 
@@ -695,6 +708,11 @@ def main():
                 meta[key] = table.get(plain, value) if ok_unit(plain) else value
             pack = {'v': 1, 'meta': meta, 'sections': pack_sections,
                     'ld': {key: table[key] for key in lds[name] if table.get(key)}}
+            if lang == 'es':
+                for section in pack['sections']:
+                    section['html'] = informalize_html(section['html'])
+                pack['meta'] = {key: informalize(value) for key, value in pack['meta'].items()}
+                pack['ld'] = {key: informalize(value) for key, value in pack['ld'].items()}
             with open(os.path.join(out_dir, '%s.%s.json' % (slug, lang)),
                       'w', encoding='utf-8', newline='\n') as handle:
                 json.dump(pack, handle, ensure_ascii=False, separators=(',', ':'))

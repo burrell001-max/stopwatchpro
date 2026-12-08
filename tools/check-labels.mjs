@@ -8,6 +8,10 @@
      app.js           the English source the builder reads
      i18n/pages/*.json the generated page packs
 
+   It also keeps the Spanish copy in the informal register: the rules in
+   i18n/es-informal.json list the formal (usted) wording that must not come
+   back, and tools/es-informal.py rewrites any that does.
+
    Exits 1 and lists every mismatch. Run:  node tools/check-labels.mjs
    ============================================================ */
 import fs from 'node:fs';
@@ -88,7 +92,56 @@ for (const [lang, dict] of Object.entries(appDicts)) {
   }
 }
 
-/* 3. generated packs against chrome */
+/* 3. Spanish register: the copy speaks to the reader as "tú"
+   The rules live in i18n/es-informal.json, the same file tools/es-informal.py
+   rewrites with, so a formal string that comes back is caught here. */
+const esRules = JSON.parse(read('i18n/es-informal.json'));
+const esAlt = (words) => [...words].sort((a, b) => b.length - a.length)
+  .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+const esProtect = esRules.protect.map((p) => new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'));
+
+// \\b is ASCII-only in JavaScript, so accented words need explicit bounds
+// ("té" would otherwise match inside "términos").
+const WORD = '[\\p{L}\\p{N}_]';
+const BEFORE = '(?<!' + WORD + ')';
+const AFTER = '(?!' + WORD + ')';
+const ES_POSITION = '^|[.!?¿¡:;—–"“«(\\[]\\s*|,\\s*|' + BEFORE + 'no\\s+|' + BEFORE +
+  '(?:y luego|y después|por eso|así que)\\s+|' + BEFORE +
+  '(?:y|luego|después|entonces|también|además|simplemente|solo|sólo|ahora|primero|pero|o)\\s+';
+const esVerbs = new RegExp('(' + ES_POSITION + ')(\\s*)(' +
+  esAlt(Object.keys(esRules.verbs)) + ')' + AFTER, 'giu');
+const esClitics = new RegExp(BEFORE + '(' + esAlt(Object.keys(esRules.clitics)) + ')' + AFTER, 'giu');
+const esPossessive = new RegExp(
+  BEFORE + '(?:su|sus)\\s+(?:(?:propio|propia|propios|propias)\\s+)?(?:' +
+  esAlt(esRules.possessive_nouns) + ')(?:es|s)?' + AFTER, 'giu');
+
+esVerbs.lastIndex = 0;
+esPossessive.lastIndex = 0;
+
+function formalWords(text, found) {
+  let prepared = String(text || '');
+  for (const pattern of esProtect) prepared = prepared.replace(pattern, ' ');
+  for (const match of prepared.matchAll(esVerbs)) found.push(match[3]);
+  for (const match of prepared.matchAll(esClitics)) found.push(match[1]);
+  for (const match of prepared.matchAll(esPossessive)) found.push(match[0]);
+  for (const match of prepared.matchAll(/\busted(?:es)?\b/giu)) found.push(match[0]);
+  return found;
+}
+
+const plainText = (markup) => unescape(String(markup || '').replace(/<[^>]*>/g, ' '));
+
+for (const [key, value] of Object.entries(chrome.es || {})) {
+  for (const word of formalWords(value, [])) {
+    fail('register', 'es', 'i18n-chrome.js', key + ':' + word, word, 'informal');
+  }
+}
+for (const [key, value] of Object.entries(appDicts.es || {})) {
+  for (const word of formalWords(value, [])) {
+    fail('register', 'es', 'app.js', key + ':' + word, word, 'informal');
+  }
+}
+
+/* 4. generated packs against chrome */
 for (const file of packs) {
   const match = file.match(/^(.*)\.([a-z]{2})\.json$/);
   if (!match) continue;
@@ -101,6 +154,22 @@ for (const file of packs) {
     fail('pack', lang, file, '(json)', error.message, 'valid JSON');
     continue;
   }
+  if (lang === 'es') {
+    for (const section of pack.sections || []) {
+      for (const word of formalWords(plainText(section.html), [])) {
+        fail('register', 'es', page + '.html', section.sel + ':' + word, word, 'informal');
+      }
+    }
+    for (const bucket of ['meta', 'ld']) {
+      for (const [key, value] of Object.entries(pack[bucket] || {})) {
+        if (typeof value !== 'string') continue;
+        for (const word of formalWords(value, [])) {
+          fail('register', 'es', page + '.html', bucket + '.' + key + ':' + word, word, 'informal');
+        }
+      }
+    }
+  }
+
   for (const section of pack.sections || []) {
     if (section.sel !== 'footer' && section.sel !== 'header') continue;
     const html = String(section.html || '');
