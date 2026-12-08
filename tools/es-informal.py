@@ -52,6 +52,12 @@ AFTER_TU = {key.lower(): value for key, value in RULES['verbs_after_tu'].items()
 QUESTIONS = RULES.get('questions', {})
 NOUNS = RULES['possessive_nouns']
 FIXES = RULES.get('fixes', {})
+SUBJUNCTIVE = {key.lower(): value for key, value in RULES['subjunctive'].items()}
+SI_CLAUSES = {key.lower(): value for key, value in RULES['si_clauses'].items()}
+MIENTRAS_CLAUSES = {key.lower(): value for key, value in RULES['mientras_clauses'].items()}
+CLITIC_KEEP = {word.lower() for word in RULES['clitic_keep']}
+GUARD_RES = [re.compile(pattern, re.IGNORECASE) for pattern in RULES['possessive_guard']]
+MARKERS = list(RULES['informal_markers']) + [v[0] for v in RULES['verbs'].values()]
 
 MARK = '\u0001%d\u0001'
 RESTORE_RE = re.compile('\u0001(\\d+)\u0001')
@@ -76,6 +82,45 @@ CLITIC_RE = re.compile(r'\b(%s)\b' % _alt(CLITICS), re.IGNORECASE)
 PHRASE_LIST = sorted(PHRASES.items(), key=lambda kv: len(kv[0]), reverse=True)
 PHRASE_RES = [(re.compile(r'\b%s\b' % re.escape(k), re.IGNORECASE), v) for k, v in PHRASE_LIST]
 QUESTION_RE = re.compile(r'(¿\s*)(%s)\b' % _alt(QUESTIONS))
+
+# ---- sentence-level rules: subjunctive, "Si" + verb, fused clitics ----------
+SENT_SPLIT = re.compile(r'((?<=[.!?])\s+)')
+INFORMAL_RE = re.compile(r'\b(?:%s)\b' % _alt(MARKERS), re.IGNORECASE)
+SUBJ_RE = re.compile(r'\b(%s)\b' % _alt(SUBJUNCTIVE), re.IGNORECASE)
+SI_RE = re.compile(r'\b(Si)\s+(%s)\b' % _alt(SI_CLAUSES), re.IGNORECASE)
+MIENTRAS_RE = re.compile(r'\b(Mientras|mientras)\s+(%s)\b' % _alt(MIENTRAS_CLAUSES), re.IGNORECASE)
+# A third-party subject in front of the verb ("que el reloj se pueda",
+# "para que todos puedan") means the subjunctive is not about the reader.
+THIRD_SUBJECT = re.compile(
+    r'\b(?:el|la|los|las|un|una|unos|unas|cada|cualquier|mi|mis|tu|tus|su|sus|'
+    r'otro|otra|otros|otras|este|esta|estos|estas|ese|esa)\s+'
+    r'(?:[\w\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1]+\s+){1,3}'
+    r'(?:(?:de|del|la|el|los|las|que)\s+)?'
+    r'(?:(?:no|se|te|me|le|les|nos|ya)\s+)?$'
+    r'|\b(?:alguien|nadie|cualquiera|esto|eso|todos|todas|todo|nada)\s+'
+    r'(?:(?:no|se)\s+)?$'
+    r'|\b(?:que|cuando|si|como)\s+se\s*$', re.IGNORECASE)
+# A subject after the verb ("cuando llegue la alarma", "cuando termine el
+# cronómetro") is not the reader either.
+THIRD_SUBJECT_AFTER = re.compile(
+    r'^\s+(?:el|la|los|las|un|una|unos|unas|cada|mi|mis|tu|tus|su|sus|'
+    r'otro|otra|este|esta|esto|eso|todos|todas|alguno|alguna)\s+'
+    r'[\w\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1]'
+    r'|^\s+[\w\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1]+rse\b', re.IGNORECASE)
+QUE_NO = re.compile(r'\b(?:que|cuando|si|como)\s+no\s+(?:se\s+)?$|\bno\s+se\s*$', re.IGNORECASE)
+# "trátelo" -> "trátalo": the formal imperative + clitic is proparoxytone and
+# always carries a written accent ("trá-te-lo"), which separates it from nouns
+# like "modelo" or "cielo".
+CLITIC_END = re.compile(
+    r'(^|[.!?\u00bf\u00a1:;\u2014\u2013\"\u201c\u00ab(\[]\s*|,\s*|'
+    r'\b(?:as\u00ed que|y luego|y despu\u00e9s|y|luego|despu\u00e9s|entonces|tambi\u00e9n|'
+    r'adem\u00e1s|pero|o|no)\s+)'
+    r'([A-Za-z\u00c1\u00c9\u00cd\u00d3\u00da\u00dc\u00d1\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1]{2,}?)'
+    r'(elo|ela|elos|elas)\b', re.IGNORECASE)
+ACCENTED = re.compile(r'[\u00e1\u00e9\u00ed\u00f3\u00fa\u00c1\u00c9\u00cd\u00d3\u00da]')
+CONSONANT_END = re.compile(r'[bcdfghjklmn\u00f1pqrstvwxyz]$', re.IGNORECASE)
+CLITIC_TAIL = {'elo': 'alo', 'ela': 'ala', 'elos': 'alos', 'elas': 'alas'}
+
 
 NOUN_RE = re.compile(
     r'\b(su|sus)\s+((?:propio|propia|propios|propias)\s+)?(%s)(es|s)?\b'
@@ -109,6 +154,8 @@ def informalize(text):
 
     for phrase in PROTECT:
         text = re.sub(re.escape(phrase), hide, text, flags=re.IGNORECASE)
+    for pattern in GUARD_RES:
+        text = pattern.sub(hide, text)
 
     for before, after in FIXES.items():
         text = text.replace(before, after)
@@ -146,6 +193,46 @@ def informalize(text):
         return 'tú %s%s' % (clitic, match_case(match.group(2), AFTER_TU[match.group(2).lower()]))
 
     text = AFTER_TU_RE.sub(after_tu, text)
+
+    # ---- sentence-level pass: only inside a sentence that already says "tú"
+    def subjunctive(match):
+        word = match.group(1)
+        before = match.string[max(0, match.start() - 90):match.start()]
+        after = match.string[match.end():match.end() + 40]
+        if THIRD_SUBJECT.search(before) or QUE_NO.search(before):
+            return word
+        if THIRD_SUBJECT_AFTER.match(after):
+            return word
+        return match_case(word, SUBJUNCTIVE[word.lower()])
+
+    def si_clause(match):
+        return '%s %s' % (match.group(1), match_case(match.group(2), SI_CLAUSES[match.group(2).lower()]))
+
+    def fused_clitic(match):
+        lead, stem, tail = match.group(1), match.group(2), match.group(3).lower()
+        word = match.group(0)[len(lead):]
+        if word.lower() in CLITIC_KEEP or not ACCENTED.search(word):
+            return match.group(0)
+        return lead + stem + CLITIC_TAIL[tail]
+
+    def mientras_clause(match):
+        form = MIENTRAS_CLAUSES[match.group(2).lower()]
+        if match.group(2)[:1].isupper():
+            form = form[:1].upper() + form[1:]
+        return '%s %s' % (match.group(1), form)
+
+    def addressed(chunk):
+        chunk = SUBJ_RE.sub(subjunctive, chunk)
+        chunk = SI_RE.sub(si_clause, chunk)
+        chunk = MIENTRAS_RE.sub(mientras_clause, chunk)
+        return CLITIC_END.sub(fused_clitic, chunk)
+
+    parts = SENT_SPLIT.split(text)
+    for index in range(0, len(parts), 2):
+        if parts[index] and INFORMAL_RE.search(parts[index]):
+            parts[index] = addressed(parts[index])
+    text = ''.join(parts)
+
     for before, after in FIXES.items():
         text = text.replace(before, after)
     text = RESTORE_RE.sub(lambda m: saved[int(m.group(1))], text)
@@ -178,6 +265,8 @@ def formal_markers(text):
     found = []
     for phrase in PROTECT:
         text = re.sub(re.escape(phrase), ' ', text, flags=re.IGNORECASE)
+    for pattern in GUARD_RES:
+        text = pattern.sub(' ', text)
 
     def note(match, word=None):
         at = match.start(match.lastindex) if match.lastindex else match.start()

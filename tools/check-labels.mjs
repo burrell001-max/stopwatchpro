@@ -114,6 +114,53 @@ const esClitics = new RegExp(BEFORE + '(' + esAlt(Object.keys(esRules.clitics)) 
 const esPossessive = new RegExp(
   BEFORE + '(?:su|sus)\\s+(?:(?:propio|propia|propios|propias)\\s+)?(?:' +
   esAlt(esRules.possessive_nouns) + ')(?:es|s)?' + AFTER, 'giu');
+const esGuards = (esRules.possessive_guard || []).map((p) => new RegExp(p, 'giu'));
+// A sentence already written to the reader ("tú", "puedes", "Presiona")
+const esInformal = new RegExp(BEFORE + '(?:' + esAlt([
+  ...esRules.informal_markers,
+  ...Object.values(esRules.verbs).map((pair) => pair[0]),
+]) + ')' + AFTER, 'iu');
+const esAddress = new RegExp(BEFORE + '(?:' + esAlt([
+  ...esRules.informal_markers.filter((word) => word !== 'tu' && word !== 'tus'),
+  ...Object.values(esRules.verbs).map((pair) => pair[0]),
+]) + ')' + AFTER, 'iu');
+const esFormalExtra = new RegExp(BEFORE + '(' + esAlt(esRules.formal_extra) + ')' + AFTER, 'giu');
+const esFormalStrong = new RegExp(BEFORE + '(' + esAlt(esRules.formal_strong || []) + ')' + AFTER, 'giu');
+// Third-person forms are formal only when the reader is the subject, which
+// shows up inside one clause: "coloca la pantalla donde pueda verla" is mixed,
+// "para que el reloj se pueda leer" is not.
+const CLAUSE_SPLIT = /(?<=[,;:—–()])|\b(?:y|pero|o|porque|que|cuando|si|mientras|aunque|así que|para que)\b/;
+// "para que tu reloj pueda crecer" is about the clock, not the reader.
+const ES_THIRD_SUBJECT = new RegExp('(?:^|[^\\p{L}])(?:el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|'
+  + 'cada|cualquier|todos|todas|algunos|algunas|otro|otra)\\s+\\p{L}+'
+  + '(?:\\s+(?:de|del|la|el|los|las|que))?\\s+(?:(?:no|se|te|me|le|les|nos|ya)\\s+)?$', 'u');
+
+function thirdPartySubject(clause, at) {
+  return ES_THIRD_SUBJECT.test(clause.slice(0, at));
+}
+
+const mixed = [];
+const mixedSeen = new Set();
+
+function checkMixed(where, key, text) {
+  for (const sentence of String(text || '').split(/(?<=[.!?])\s+/)) {
+    const clean = sentence.trim();
+    if (clean.length < 20 || !esInformal.test(clean)) continue;
+    const found = [...formalWords(clean, []), ...[...clean.matchAll(esFormalStrong)].map((m) => m[1])];
+    for (const clause of clean.split(CLAUSE_SPLIT)) {
+      if (clause.trim().length < 8 || !esAddress.test(clause)) continue;
+      for (const hit of clause.matchAll(esFormalExtra)) {
+        if (thirdPartySubject(clause, hit.index)) continue;
+        found.push(hit[1]);
+      }
+    }
+    if (!found.length) continue;
+    const id = clean;
+    if (mixedSeen.has(id)) continue;
+    mixedSeen.add(id);
+    mixed.push({ where, key, sentence: clean, formal: [...new Set(found)].join(', ') });
+  }
+}
 
 esVerbs.lastIndex = 0;
 esPossessive.lastIndex = 0;
@@ -121,6 +168,7 @@ esPossessive.lastIndex = 0;
 function formalWords(text, found) {
   let prepared = String(text || '');
   for (const pattern of esProtect) prepared = prepared.replace(pattern, ' ');
+  for (const pattern of esGuards) prepared = prepared.replace(pattern, ' ');
   for (const match of prepared.matchAll(esVerbs)) found.push(match[3]);
   for (const match of prepared.matchAll(esClitics)) found.push(match[1]);
   for (const match of prepared.matchAll(esPossessive)) found.push(match[0]);
@@ -134,11 +182,13 @@ for (const [key, value] of Object.entries(chrome.es || {})) {
   for (const word of formalWords(value, [])) {
     fail('register', 'es', 'i18n-chrome.js', key + ':' + word, word, 'informal');
   }
+  checkMixed('i18n-chrome.js', key, value);
 }
 for (const [key, value] of Object.entries(appDicts.es || {})) {
   for (const word of formalWords(value, [])) {
     fail('register', 'es', 'app.js', key + ':' + word, word, 'informal');
   }
+  checkMixed('app.js', key, value);
 }
 
 /* 4. generated packs against chrome */
@@ -156,9 +206,11 @@ for (const file of packs) {
   }
   if (lang === 'es') {
     for (const section of pack.sections || []) {
-      for (const word of formalWords(plainText(section.html), [])) {
+      const text = plainText(section.html);
+      for (const word of formalWords(text, [])) {
         fail('register', 'es', page + '.html', section.sel + ':' + word, word, 'informal');
       }
+      checkMixed(page + '.html', section.sel, text);
     }
     for (const bucket of ['meta', 'ld']) {
       for (const [key, value] of Object.entries(pack[bucket] || {})) {
@@ -166,6 +218,7 @@ for (const file of packs) {
         for (const word of formalWords(value, [])) {
           fail('register', 'es', page + '.html', bucket + '.' + key + ':' + word, word, 'informal');
         }
+        checkMixed(page + '.html', bucket + '.' + key, value);
       }
     }
   }
@@ -209,7 +262,18 @@ for (const file of packs) {
 }
 
 /* ---------- report ---------- */
+if (mixed.length) {
+  console.log(`mixed register: ${mixed.length} Spanish sentence(s) mix informal and formal wording\n`);
+  for (const m of mixed.slice(0, 40)) {
+    console.log(`  ${m.where}  [${m.key}]  (${m.formal})`);
+    console.log(`    "${m.sentence.slice(0, 190)}"`);
+  }
+  if (mixed.length > 40) console.log(`  … ${mixed.length - 40} more`);
+  console.log('');
+}
+
 if (!problems.length) {
+  if (mixed.length) process.exit(1);
   console.log(`labels OK — ${LANGS.length} languages, ${labelKeys.length} shared labels, ${packs.length} packs`);
   process.exit(0);
 }
