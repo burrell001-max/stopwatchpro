@@ -643,8 +643,11 @@ def main():
         if code not in available:
             continue
         table = cached_table(code)
+        # nav_/menu_ labels are owned by i18n-chrome.js (nav.js and app.js both
+        # read them from there), so they are not copied into app.js again.
         pairs = [(key, overrides.get(code, {}).get(key) or table.get(norm(value)) or value)
-                 for key, value in en_pairs]
+                 for key, value in en_pairs
+                 if not key.startswith(('nav_', 'menu_'))]
         body = ', '.join('%s:%s' % (key, json.dumps(value, ensure_ascii=False)) for key, value in pairs)
         generated.append('  %s:{ %s }' % (code, body))
     if not generated:
