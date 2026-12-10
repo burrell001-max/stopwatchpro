@@ -1,0 +1,13 @@
+{
+  "name": "stopwatchpro-browser-checks",
+  "private": true,
+  "type": "module",
+  "description": "Browser checks for stopwatchpro.xyz, run in a Browserless managed browser",
+  "scripts": {
+    "test": "playwright test",
+    "example": "node browserless-example.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

@@ -26,6 +26,29 @@ Run these from the repo root:
 
 `tools/i18n-head.py`, `tools/i18n-newpages.py`, `tools/i18n-verify.py` and `tools/i18n-wire.py` are one-off helpers from the pack rollout and are kept for reference.
 
+### Browser checks in Browserless
+
+`tests/` holds a Playwright check of the live site. It drives a
+[Browserless](https://docs.browserless.io/baas/quick-start) managed browser over
+Chrome's DevTools Protocol, so the machine needs no browser binaries of its own —
+only a token. `tests/site.spec.mjs` opens the home page, follows the Stopwatch
+link and checks that the tool page renders.
+
+```bash
+cd tests
+npm install                                   # once
+cp .env.example .env                          # then put the token after BROWSERLESS_TOKEN=
+node --env-file=.env browserless-example.mjs  # smallest example: opens a page, prints its title
+npx playwright test                           # the site check, in the remote browser
+```
+
+`tests/browserless.mjs` builds the CDP URL
+(`wss://production-sfo.browserless.io?token=…`) from `BROWSERLESS_TOKEN` and
+connects with `chromium.connectOverCDP()`. `BROWSERLESS_ENDPOINT` picks another
+region (London, Amsterdam), `BROWSERLESS_SITE` another copy of the site. Without a
+token the check skips. `tests/.env` is ignored by git; the token comes from the
+Browserless dashboard.
+
 ## Deployment
 
 The site is static and served from the repository root. Pages are canonical to `https://stopwatchpro.xyz/`; language variants use the `?lang=` query string, and their alternates are declared in both the page head and `sitemap.xml`.

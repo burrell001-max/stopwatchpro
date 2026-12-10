@@ -1,1 +1,18 @@
 tools/__pycache__/
+tests/node_modules/
+# A real Browserless token lives here, never in a tracked file.
+tests/.env
+tests/test-results/
+
+# Each site has its own repo and deploy target
+/calculatorpro/
+/saverbites/
+/hearth-and-harvest/
+/LetterLoom/
+/mypdftoolbox/
+/WordCounterPro/
+/yesnowheel-site/
+
+# Generated screenshots and build archives
+.preview-ads/
+*.zip
