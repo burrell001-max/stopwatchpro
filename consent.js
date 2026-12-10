@@ -143,7 +143,7 @@
     style.id = 'sp-consent-style';
     style.textContent =
       '.sp-consent{position:fixed;left:0;right:0;bottom:0;z-index:400;display:flex;justify-content:center;' +
-      'padding:14px;pointer-events:none;}' +
+      'padding:14px;pointer-events:none;overflow-anchor:none;}' +
       '.sp-consent[hidden]{display:none;}' +
       '.sp-consent-inner{pointer-events:auto;width:100%;max-width:560px;' +
       'background:var(--surface,#fff);color:var(--text,#14181f);border:1px solid var(--border,#e2e8f0);' +
@@ -169,6 +169,7 @@
       '.sp-consent-foot{font-size:.78rem;margin:10px 0 0;}' +
       '.sp-consent-foot a{color:var(--accent,#2952e3);}' +
       '@media (max-width:520px){.sp-consent{padding:8px;}.sp-consent-inner{padding:14px;}}' +
+      '@media (max-height:839px){.sp-consent{position:static;padding:0;}.sp-consent-inner{padding:6px 8px;font-size:.76rem;line-height:1.3;max-height:none;}.sp-consent-inner h2{font-size:.84rem;margin:0 0 2px;}.sp-consent-inner p{margin:0 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.sp-consent-actions{gap:5px;margin-top:2px;}.sp-btn{padding:5px 10px;font-size:.76rem;}.sp-consent-prefs{margin:6px 0 2px;padding:6px;}.sp-consent-prefs label{margin-bottom:4px;}.sp-consent-foot{margin:4px 0 0;font-size:.7rem;}}' +
       '@media (prefers-reduced-motion:reduce){.sp-consent *{transition:none;}}';
     document.head.appendChild(style);
   }
@@ -209,7 +210,12 @@
         '</div>' +
         '<p class="sp-consent-foot"><a href="privacy.html" data-key="consent_privacy"></a></p>' +
       '</div>';
-    document.body.appendChild(box);
+    /* The banner always goes at the top of the document. On short screens
+       the CSS above puts it in the page flow there, so it never floats over
+       the Start button (or any other control); on tall screens the CSS puts
+       it back at the bottom of the viewport. */
+    var anchor = document.querySelector('main') || document.body.firstChild;
+    document.body.insertBefore(box, anchor);
 
     prefs = box.querySelector('#spConsentPrefs');
     manageBtn = box.querySelector('[data-act="manage"]');
@@ -263,6 +269,11 @@
     }
   }
 
+  function toTop() {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch (e) { window.scrollTo(0, 0); }
+  }
+
   function show(manageFirst) {
     build();
     box.hidden = false;
@@ -270,7 +281,14 @@
     togglePrefs(!!manageFirst);
     if (!manageFirst) {
       var accept = box.querySelector('[data-act="accept"]');
-      if (accept) accept.focus({ preventScroll: true });
+      if (accept && !(window.matchMedia && window.matchMedia('(max-height: 839px)').matches)) {
+        accept.focus({ preventScroll: true });
+      }
+    }
+    if (window.matchMedia && window.matchMedia('(max-height: 839px)').matches) {
+      /* Instant, not the page's smooth scroll: the banner must be in view now. */
+      toTop();
+      setTimeout(toTop, 60);
     }
   }
   function hide() {
