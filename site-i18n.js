@@ -112,17 +112,6 @@
     root.dir = isRtl(lang) ? 'rtl' : 'ltr';
   }
 
-  function langUrl(code) {
-    try {
-      var base = new URL(canonicalEN || location.href);
-      base.hash = '';
-      var params = new URLSearchParams(base.search);
-      params.delete('lang');
-      if (code !== 'en') params.set('lang', code);
-      var q = params.toString();
-      return base.origin + base.pathname + (q ? '?' + q : '');
-    } catch (e) { return null; }
-  }
 
   function syncUrl() {
     var url = '';
@@ -138,27 +127,22 @@
     try { history.replaceState(null, '', url + location.hash); } catch (e) { /* file:// */ }
   }
 
+  /* Language variants are translated in the browser from the same HTML, so
+     they are not separate documents. Alternate hreflang pairs would tell
+     search engines otherwise and split ranking between duplicate URLs.
+     Every ?lang= view therefore keeps one clean canonical URL and no
+     hreflang links. The switcher still works because it rewrites ?lang= and
+     applies the page pack locally. */
   function applyAlt() {
-    var url = langUrl(lang);
-    if (url) {
-      var canonical = document.querySelector('link[rel="canonical"]');
-      if (canonical) canonical.setAttribute('href', url);
-      setMeta('meta[property="og:url"]', url);
-    }
     var head = document.head;
     if (!head) return;
     var old = document.querySelectorAll('link[rel="alternate"][hreflang]');
     for (var i = old.length - 1; i >= 0; i--) old[i].parentNode.removeChild(old[i]);
-    function add(code, href) {
-      if (!href) return;
-      var link = document.createElement('link');
-      link.rel = 'alternate';
-      link.hreflang = code;
-      link.href = href;
-      head.appendChild(link);
+    if (canonicalEN) {
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.setAttribute('href', canonicalEN);
+      setMeta('meta[property="og:url"]', canonicalEN);
     }
-    for (var j = 0; j < LANGS.length; j++) add(LANGS[j].code, langUrl(LANGS[j].code));
-    add('x-default', langUrl('en'));
   }
 
   function applyJsonLd(ld) {
@@ -225,6 +209,10 @@
     if (!chrome) return;
     var nodes = document.querySelectorAll('[data-i18n]');
     for (var i = 0; i < nodes.length; i++) {
+      /* Static blocks kept through translation carry the page's own English
+         wording. Keep that wording on English pages instead of swapping in
+         the shorter chrome labels. */
+      if (lang === 'en' && nodes[i].closest && nodes[i].closest('[data-static]')) continue;
       var value = chrome[nodes[i].getAttribute('data-i18n')];
       if (value != null && nodes[i].textContent !== value) nodes[i].textContent = value;
     }
@@ -240,11 +228,28 @@
     for (var i = 0; i < captured.length; i++) {
       var item = captured[i];
       if (item.sel !== selector) continue;
-      /* The packs' footer snapshots predate the footer tools list, so keep the
-         page's own list (plain links, English labels) around the translation. */
+      /* The packs' footer snapshots predate the footer tools list and the
+         Cookie settings link, so keep the page's own nodes around the
+         translation. */
       var tools = selector === 'footer' ? item.el.querySelector('.tool-links') : null;
+      var consentLink = selector === 'footer' ? item.el.querySelector('[data-consent-settings]') : null;
+      /* The packs were generated from older page text, so they do not carry the
+         blocks added to the static pages later. Mark such blocks with
+         data-static and keep the page's own nodes, in order, after the
+         translated text. */
+      var keepNodes = [];
+      var keep = item.el.querySelectorAll('[data-static]');
+      for (var k = 0; k < keep.length; k++) keepNodes.push(keep[k]);
       item.el.innerHTML = html;
       if (tools && !item.el.querySelector('.tool-links')) item.el.appendChild(tools);
+      for (var n = 0; n < keepNodes.length; n++) {
+        if (!item.el.contains(keepNodes[n])) item.el.appendChild(keepNodes[n]);
+      }
+      if (consentLink && !item.el.querySelector('[data-consent-settings]')) {
+        var holder = item.el.querySelector('p');
+        if (holder) holder.appendChild(consentLink);
+        else item.el.appendChild(consentLink);
+      }
       if (selector === 'header' && select && !document.contains(select)) {
         item.el.appendChild(select);
       }
