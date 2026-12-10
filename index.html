@@ -5,26 +5,6 @@
   // Redirect /index.html (and /index) to the canonical root URL, preserving query string and hash.
   (function(){var p=location.pathname;if(/\/index(\.html)?$/.test(p)){location.replace(p.replace(/index(\.html)?$/,'')+location.search+location.hash);}})();
 </script>
-<script>
-(function(){
-  var loaded=false;
-  function load(){
-    if(loaded) return; loaded=true;
-    var s=document.createElement('script');
-    s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-4QM7BFWC5G';
-    document.head.appendChild(s);
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){dataLayer.push(arguments);}
-    window.gtag=gtag;
-    gtag('js', new Date());
-    gtag('config','G-4QM7BFWC5G');
-  }
-  ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){
-    window.addEventListener(e, load, {once:true, passive:true});
-  });
-  if(window.requestIdleCallback){requestIdleCallback(load,{timeout:10000});}else{setTimeout(load,5000);}
-})();
-</script>
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,17 +12,6 @@
 <meta name="description" content="Free online stopwatch with lap times and splits, plus a countdown timer, interval timer, alarm clock, chess clock and more. No sign-up, works on any device." />
 <meta name="keywords" content="online stopwatch, stopwatch online, free stopwatch, stopwatch with laps, lap timer, stopwatch milliseconds, countdown timer, online timer, interval timer, alarm clock, chess clock, tally counter, metronome" />
 <link rel="canonical" href="https://stopwatchpro.xyz/" />
-<link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/" />
-<link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/?lang=es" />
-<link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/?lang=fr" />
-<link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/?lang=de" />
-<link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/?lang=pt" />
-<link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/?lang=it" />
-<link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/?lang=nl" />
-<link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/?lang=ja" />
-<link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/?lang=ko" />
-<link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/?lang=ar" />
-<link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='57' r='33' fill='none' stroke='%232952e3' stroke-width='9'/%3E%3Cpath d='M50 57V37' stroke='%232952e3' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="robots" content="index, follow" />
 <meta name="author" content="StopwatchPro" />
@@ -467,10 +436,7 @@ footer .footer-social{display:flex; flex-wrap:wrap; gap:4px 12px; justify-conten
 footer .footer-social a{margin:0; border-bottom:1px solid transparent;}
 footer .footer-social a:hover,footer .footer-social a:focus-visible{border-bottom-color:currentColor;}
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667"
-     crossorigin="anonymous"></script>
-<script data-goatcounter="https://stopwatch.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script src="consent.js?v=20261210"></script>
 </head>
 <body>
 <header class="site-header">
@@ -494,7 +460,35 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
   </div>
 </header>
 
-<main id="app"><section class="hero"><h1>Free Online Stopwatch, Countdown Timer &amp; Interval Timer</h1></section></main>
+<main id="app">
+<section class="hero">
+  <div class="hero-eyebrow">Free · No sign-up · Works offline</div>
+  <h1>Free Online Stopwatch, Countdown Timer &amp; Interval Timer</h1>
+  <p>StopwatchPro gives you a millisecond stopwatch, a countdown timer and an interval timer in the same tab. Every tool runs in the browser, keeps your laps and saved timers on your own device, and needs no account. Choose a tool below and press start.</p>
+</section>
+
+<section class="wrap" style="padding-bottom:8px;">
+  <div class="quick-access-label">All timer tools</div>
+  <div class="quick-grid">
+    <a class="quick-tile" href="stopwatch.html"><span class="qi">⏱️</span><span class="qt">Online Stopwatch</span><span class="qd">Count up with laps and splits.</span></a>
+    <a class="quick-tile" href="countdown-timer.html"><span class="qi">⏲️</span><span class="qt">Countdown Timer</span><span class="qd">Count down and get an alert.</span></a>
+    <a class="quick-tile" href="splits.html"><span class="qi">🏁</span><span class="qt">Split Timer</span><span class="qd">Compare each segment of a run.</span></a>
+    <a class="quick-tile" href="lap-timer.html"><span class="qi">🔁</span><span class="qt">Lap Timer</span><span class="qd">Log lap after lap while the clock runs.</span></a>
+    <a class="quick-tile" href="interval-timer.html"><span class="qi">🔂</span><span class="qt">Interval Timer</span><span class="qd">Build work and rest rounds.</span></a>
+    <a class="quick-tile" href="pomodoro-timer.html"><span class="qi">🍅</span><span class="qt">Pomodoro Timer</span><span class="qd">25 minutes on, 5 minutes off.</span></a>
+    <a class="quick-tile" href="exam-timer.html"><span class="qi">📝</span><span class="qt">Exam Timer</span><span class="qd">Time a paper or a classroom test.</span></a>
+    <a class="quick-tile" href="clock.html"><span class="qi">🕒</span><span class="qt">Digital Clock</span><span class="qd">A large clock for any screen.</span></a>
+    <a class="quick-tile" href="alarm.html"><span class="qi">⏰</span><span class="qt">Alarm Clock</span><span class="qd">Set one or more alarms online.</span></a>
+    <a class="quick-tile" href="metronome.html"><span class="qi">🎵</span><span class="qt">Metronome</span><span class="qd">Hold a steady tempo in BPM.</span></a>
+    <a class="quick-tile" href="chess-clock.html"><span class="qi">♟️</span><span class="qt">Chess Clock</span><span class="qd">Two-sided timing for turn games.</span></a>
+    <a class="quick-tile" href="tally-counter.html"><span class="qi">🔢</span><span class="qt">Tally Counter</span><span class="qd">Count items with big buttons.</span></a>
+    <a class="quick-tile" href="speech-timer.html"><span class="qi">🎤</span><span class="qt">Speech Timer</span><span class="qd">Colour-coded lights for speakers.</span></a>
+    <a class="quick-tile" href="reaction-time-test.html"><span class="qi">⚡</span><span class="qt">Reaction Time Test</span><span class="qd">Measure how fast you react.</span></a>
+    <a class="quick-tile" href="work-hours-calculator.html"><span class="qi">🧾</span><span class="qt">Work Hours Calculator</span><span class="qd">Add up a shift and your pay.</span></a>
+    <a class="quick-tile" href="date-countdown.html"><span class="qi">📅</span><span class="qt">Date Countdown</span><span class="qd">Days until a date that matters.</span></a>
+    <a class="quick-tile" href="breathing-timer.html"><span class="qi">🌬️</span><span class="qt">Breathing Timer</span><span class="qd">Guided breathing at your pace.</span></a>
+  </div>
+</section>
 
 <section class="wrap info-block" style="margin-top: 40px; line-height: 1.7;">
   <h2>Free Online Stopwatch with Laps, Splits and Millisecond Precision</h2>
@@ -530,6 +524,7 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
   <h3>Does StopwatchPro store my lap times or saved timers?</h3>
   <p>Saved countdowns, routines and alarms are stored locally in your browser only. Lap times exist only in your current session and clear on reset.</p>
 </section>
+</main>
 
 <footer>
   <p>&copy; <span id="year">2026</span> StopwatchPro &nbsp;|&nbsp;
@@ -539,6 +534,7 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
     <a href="how-to-use.html">How to Use</a>
     <a href="about.html" data-i18n="nav_about">About</a>
     <a href="privacy.html" data-i18n="nav_privacy">Privacy Policy</a>
+    <a href="#cookie-settings" data-consent-settings data-i18n="cookie_settings">Cookie settings</a>
     <a href="terms.html">Terms of Service</a>
     <a href="contact.html" data-i18n="nav_contact">Contact</a>
   </p>

@@ -1,26 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script>
-(function(){
-  var loaded=false;
-  function load(){
-    if(loaded) return; loaded=true;
-    var s=document.createElement('script');
-    s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-4QM7BFWC5G';
-    document.head.appendChild(s);
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){dataLayer.push(arguments);}
-    window.gtag=gtag;
-    gtag('js', new Date());
-    gtag('config','G-4QM7BFWC5G');
-  }
-  ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){
-    window.addEventListener(e, load, {once:true, passive:true});
-  });
-  if(window.requestIdleCallback){requestIdleCallback(load,{timeout:10000});}else{setTimeout(load,5000);}
-})();
-</script>
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,17 +8,6 @@
 <meta name="description" content="Free date countdown. Pick a date and time to see the days, hours, minutes and seconds remaining, or how long has passed since it." />
 <meta name="keywords" content="date countdown, days until, countdown to date, days between dates, event countdown" />
 <link rel="canonical" href="https://stopwatchpro.xyz/date-countdown.html" />
-  <link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/date-countdown.html" />
-  <link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/date-countdown.html?lang=es" />
-  <link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/date-countdown.html?lang=fr" />
-  <link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/date-countdown.html?lang=de" />
-  <link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/date-countdown.html?lang=pt" />
-  <link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/date-countdown.html?lang=it" />
-  <link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/date-countdown.html?lang=nl" />
-  <link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/date-countdown.html?lang=ja" />
-  <link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/date-countdown.html?lang=ko" />
-  <link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/date-countdown.html?lang=ar" />
-  <link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/date-countdown.html" />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="StopwatchPro" />
 <meta property="og:type" content="website" />
@@ -498,9 +467,7 @@ footer .footer-social{display:flex; flex-wrap:wrap; gap:4px 12px; justify-conten
 footer .footer-social a{margin:0; border-bottom:1px solid transparent;}
 footer .footer-social a:hover,footer .footer-social a:focus-visible{border-bottom-color:currentColor;}
 </style>
-<script data-goatcounter="https://stopwatch.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<script src="consent.js?v=20261210"></script>
 </head>
 <body data-tool="date-countdown">
 <header class="site-header">
@@ -550,6 +517,15 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p>Your own device time zone. For shared deadlines, agree a single zone such as UTC and convert it before entering the date.</p>
 <h3>Does it handle leap years and month lengths?</h3>
 <p>The browser date object does the arithmetic, so month lengths and leap days are handled for you.</p>
+
+<div class="info-static">
+  <h2>Planning Backwards From the Date</h2>
+  <p>A countdown is more useful when you read it backwards as well as forwards. Take the number of days left and subtract the time you need for the last steps. A 30-day countdown for a trip might mean booking transport with 21 days left, packing with two days left and printing documents the night before.</p>
+  <p>Write those checkpoints down as short notes next to the countdown. When the number on the screen reaches 21, the note tells you what to do that day instead of leaving you to remember. This works for renewals, tax dates, wedding planning and product launches, because the deadline is fixed but the preparation is not.</p>
+</div>
+
+  <h2 data-static data-i18n="related_tools">Related Tools</h2>
+  <ul class="related-tools" data-static><li><a href="countdown-timer.html" data-i18n="nav_countdown">Countdown Timer</a></li><li><a href="clock.html" data-i18n="nav_clock">Digital Clock</a></li><li><a href="alarm.html" data-i18n="nav_alarm">Alarm Clock</a></li><li><a href="work-hours-calculator.html" data-i18n="nav_hours">Work Hours Calculator</a></li></ul>
 </section>
 
 <footer>
@@ -560,6 +536,7 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
     <a href="how-to-use.html">How to Use</a>
     <a href="about.html">About</a>
     <a href="privacy.html">Privacy Policy</a>
+    <a href="#cookie-settings" data-consent-settings data-i18n="cookie_settings">Cookie settings</a>
     <a href="contact.html">Contact</a>
   </p>
 <p class="tool-links" style="margin-top:10px;"><strong>Timer tools:</strong> <a href="stopwatch.html">Stopwatch</a> <a href="countdown-timer.html">Countdown Timer</a> <a href="splits.html">Split Timer</a> <a href="lap-timer.html">Lap Timer</a> <a href="interval-timer.html">Interval Timer</a> <a href="pomodoro-timer.html">Pomodoro Timer</a> <a href="exam-timer.html">Exam Timer</a> <a href="clock.html">Digital Clock</a> <a href="alarm.html">Alarm Clock</a> <a href="metronome.html">Metronome</a> <a href="chess-clock.html">Chess Clock</a> <a href="tally-counter.html">Tally Counter</a> <a href="speech-timer.html">Speech Timer</a> <a href="reaction-time-test.html">Reaction Test</a> <a href="work-hours-calculator.html">Work Hours Calculator</a> <a href="date-countdown.html">Date Countdown</a> <a href="breathing-timer.html">Breathing Timer</a></p>

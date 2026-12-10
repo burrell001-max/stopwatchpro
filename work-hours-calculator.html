@@ -1,26 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<script>
-(function(){
-  var loaded=false;
-  function load(){
-    if(loaded) return; loaded=true;
-    var s=document.createElement('script');
-    s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id=G-4QM7BFWC5G';
-    document.head.appendChild(s);
-    window.dataLayer=window.dataLayer||[];
-    function gtag(){dataLayer.push(arguments);}
-    window.gtag=gtag;
-    gtag('js', new Date());
-    gtag('config','G-4QM7BFWC5G');
-  }
-  ['pointerdown','keydown','scroll','touchstart'].forEach(function(e){
-    window.addEventListener(e, load, {once:true, passive:true});
-  });
-  if(window.requestIdleCallback){requestIdleCallback(load,{timeout:10000});}else{setTimeout(load,5000);}
-})();
-</script>
 
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,17 +8,6 @@
 <meta name="description" content="Free work hours calculator. Enter start and end times plus an unpaid break to get shift length, decimal hours for payroll, and an optional pay estimate." />
 <meta name="keywords" content="work hours calculator, shift calculator, timesheet calculator, decimal hours, hours worked" />
 <link rel="canonical" href="https://stopwatchpro.xyz/work-hours-calculator.html" />
-  <link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/work-hours-calculator.html" />
-  <link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=es" />
-  <link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=fr" />
-  <link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=de" />
-  <link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=pt" />
-  <link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=it" />
-  <link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=nl" />
-  <link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=ja" />
-  <link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=ko" />
-  <link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/work-hours-calculator.html?lang=ar" />
-  <link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/work-hours-calculator.html" />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="StopwatchPro" />
 <meta property="og:type" content="website" />
@@ -497,9 +466,7 @@ footer .footer-social{display:flex; flex-wrap:wrap; gap:4px 12px; justify-conten
 footer .footer-social a{margin:0; border-bottom:1px solid transparent;}
 footer .footer-social a:hover,footer .footer-social a:focus-visible{border-bottom-color:currentColor;}
 </style>
-<script data-goatcounter="https://stopwatch.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+<script src="consent.js?v=20261210"></script>
 </head>
 <body data-tool="work-hours-calculator">
 <header class="site-header">
@@ -548,6 +515,16 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p>Decimal hours multiplied by the hourly rate you enter. It ignores overtime rates, tax, deductions and currency, so treat it as a quick estimate rather than a payslip.</p>
 <h3>Is my shift data stored?</h3>
 <p>Your last entries are kept in your browser so the fields are filled next time. Nothing is uploaded and no account is needed.</p>
+
+<div class="info-static">
+  <h2>Payroll, Freelancing and Overtime</h2>
+  <p>A timesheet rarely arrives as one neat block. Most weeks are a mix of normal days, a late finish, a Saturday shift and an unpaid lunch. The calculator handles that by letting you enter each block on its own line, so you can total a whole week without adding the hours in your head.</p>
+  <p>If you invoice clients by the hour, keep the decimal figure. A three-hour-forty-five-minute session is 3.75 hours, which multiplies cleanly by your rate. If your employer pays overtime after a set number of hours, total the regular week first, then add the overtime block separately so the two rates stay apart.</p>
+  <p>Rounding is where timesheets go wrong. Some payroll systems round to the nearest quarter hour, others round each clock-in to the minute. Check your contract before you compare the calculator with your payslip; a small rule like that can explain a difference of half an hour over a month.</p>
+</div>
+
+  <h2 data-static data-i18n="related_tools">Related Tools</h2>
+  <ul class="related-tools" data-static><li><a href="clock.html" data-i18n="nav_clock">Digital Clock</a></li><li><a href="countdown-timer.html" data-i18n="nav_countdown">Countdown Timer</a></li><li><a href="date-countdown.html" data-i18n="nav_datecount">Date Countdown</a></li></ul>
 </section>
 
 <footer>
@@ -558,6 +535,7 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
     <a href="how-to-use.html">How to Use</a>
     <a href="about.html">About</a>
     <a href="privacy.html">Privacy Policy</a>
+    <a href="#cookie-settings" data-consent-settings data-i18n="cookie_settings">Cookie settings</a>
     <a href="contact.html">Contact</a>
   </p>
 <p class="tool-links" style="margin-top:10px;"><strong>Timer tools:</strong> <a href="stopwatch.html">Stopwatch</a> <a href="countdown-timer.html">Countdown Timer</a> <a href="splits.html">Split Timer</a> <a href="lap-timer.html">Lap Timer</a> <a href="interval-timer.html">Interval Timer</a> <a href="pomodoro-timer.html">Pomodoro Timer</a> <a href="exam-timer.html">Exam Timer</a> <a href="clock.html">Digital Clock</a> <a href="alarm.html">Alarm Clock</a> <a href="metronome.html">Metronome</a> <a href="chess-clock.html">Chess Clock</a> <a href="tally-counter.html">Tally Counter</a> <a href="speech-timer.html">Speech Timer</a> <a href="reaction-time-test.html">Reaction Test</a> <a href="work-hours-calculator.html">Work Hours Calculator</a> <a href="date-countdown.html">Date Countdown</a> <a href="breathing-timer.html">Breathing Timer</a></p>

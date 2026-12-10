@@ -4,19 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy – StopwatchPro</title>
-  <meta name="description" content="How StopwatchPro handles data: local storage for saved timers, Google Analytics and AdSense cookies, GDPR and CCPA rights, and how to opt out." />
+  <meta name="description" content="How StopwatchPro handles data: your cookie choice, local storage for saved timers, Google Analytics and AdSense cookies, personalised and non-personalised ads, GDPR and CCPA rights, and how to opt out." />
   <link rel="canonical" href="https://stopwatchpro.xyz/privacy.html" />
-  <link rel="alternate" hreflang="en" href="https://stopwatchpro.xyz/privacy.html" />
-  <link rel="alternate" hreflang="es" href="https://stopwatchpro.xyz/privacy.html?lang=es" />
-  <link rel="alternate" hreflang="fr" href="https://stopwatchpro.xyz/privacy.html?lang=fr" />
-  <link rel="alternate" hreflang="de" href="https://stopwatchpro.xyz/privacy.html?lang=de" />
-  <link rel="alternate" hreflang="pt" href="https://stopwatchpro.xyz/privacy.html?lang=pt" />
-  <link rel="alternate" hreflang="it" href="https://stopwatchpro.xyz/privacy.html?lang=it" />
-  <link rel="alternate" hreflang="nl" href="https://stopwatchpro.xyz/privacy.html?lang=nl" />
-  <link rel="alternate" hreflang="ja" href="https://stopwatchpro.xyz/privacy.html?lang=ja" />
-  <link rel="alternate" hreflang="ko" href="https://stopwatchpro.xyz/privacy.html?lang=ko" />
-  <link rel="alternate" hreflang="ar" href="https://stopwatchpro.xyz/privacy.html?lang=ar" />
-  <link rel="alternate" hreflang="x-default" href="https://stopwatchpro.xyz/privacy.html" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='57' r='33' fill='none' stroke='%232952e3' stroke-width='9'/%3E%3Cpath d='M50 57V37' stroke='%232952e3' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="fonts.css?v=20261214">
 <link rel="stylesheet" href="nav-menu.css?v=20261224">
@@ -65,8 +54,7 @@
 footer .footer-social a{margin:0; border-bottom:1px solid transparent;}
 footer .footer-social a:hover,footer .footer-social a:focus-visible{border-bottom-color:currentColor;}
 </style>
-<script data-goatcounter="https://stopwatch.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script src="consent.js?v=20261210"></script>
 </head>
 <body>
 <header class="site-header">
@@ -91,7 +79,7 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <main>
   <div class="page-tag">Legal</div>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated: December 4, 2026</p>
+  <p class="updated">Last updated: December 10, 2026</p>
 
   <div class="card">
     <h2>Overview</h2>
@@ -109,40 +97,52 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 
   <div class="card">
     <h2>What is stored in your browser</h2>
-    <p>Saved items live in your browser's local storage on your own device: saved countdown presets (<code>sp_countdowns</code>), interval routines (<code>sp_routines</code>), your theme choice (<code>sp_theme</code>) and your language choice (<code>sp_lang</code>).</p>
+    <p>Several features save your settings in your browser's local storage on your own device. The keys we use are:</p>
+    <ul>
+      <li><code>sp_consent</code> — your cookie choice: whether analytics and advertising may load</li>
+      <li><code>sp_lang</code> and <code>sp_theme</code> — your language and dark or light theme</li>
+      <li><code>sp_countdowns</code>, <code>sp_routines</code> and <code>sp_alarms</code> — timers, interval routines and alarms you saved</li>
+      <li><code>sp_pomodoro</code>, <code>sp_hours</code>, <code>sp_datecount</code>, <code>sp_speech</code> and <code>sp_breathe</code> — the last lengths or values you entered in those tools</li>
+    </ul>
+    <p>Local storage is not a cookie. It stays on your device, is not attached to every request and is never sent to us. You can clear it at any time in your browser settings under site data or cookies for stopwatchpro.xyz. Clearing it deletes your saved presets and your cookie choice, so the banner will ask again. Because we never had a copy, we cannot restore saved items for you.</p>
     <p>Lap and split times exist only while the page is open. Refreshing or closing the tab clears them, and we never receive a copy.</p>
-    <p>Local storage is not a cookie: it stays on your device and is not attached to every request. You can clear it at any time in your browser settings under site data or cookies for stopwatchpro.xyz. Clearing it deletes your saved presets and routines, and because we never had a copy, we cannot restore them for you.</p>
+    <p>To change your cookie choice without clearing anything else, use the <a href="#cookie-settings" data-consent-settings>Cookie settings</a> link in the footer of any page.</p>
   </div>
 
   <div class="card">
     <h2>Cookies and similar technologies</h2>
-    <p>We do not set cookies of our own for the timing tools. The third-party services the pages load do:</p>
+    <p>We do not set cookies of our own for the timing tools, and we set none before you choose. When you first open a page, a small banner offers <strong>Accept all</strong>, <strong>Reject non-essential</strong> and <strong>Manage</strong>. Nothing from the services below loads until you accept, so no analytics or advertising cookie is written on a first visit that you have not agreed to.</p>
     <ul>
-      <li>Google Analytics 4 (measurement ID <code>G-4QM7BFWC5G</code>) sets analytics cookies such as <code>_ga</code> and <code>_ga_*</code> to count visits and understand how pages are used</li>
-      <li>Google AdSense (publisher ID <code>ca-pub-5783852883880667</code>) sets advertising cookies such as <code>__gads</code>, <code>__gpi</code> and <code>IDE</code> to serve, cap and measure ads</li>
-      <li>GoatCounter (<code>stopwatch.goatcounter.com</code>) counts page views without cookies and without a persistent identifier; it records aggregate figures such as the page, the referring site, the screen size and the country</li>
+      <li>Google Analytics 4 (measurement ID <code>G-4QM7BFWC5G</code>) sets analytics cookies such as <code>_ga</code> and <code>_ga_*</code> to count visits and understand how pages are used. It loads only if you allow analytics.</li>
+      <li>Google AdSense (publisher ID <code>ca-pub-5783852883880667</code>) sets advertising cookies such as <code>__gads</code>, <code>__gpi</code> and <code>IDE</code> to serve, cap and measure ads. It loads only if you allow advertising.</li>
+      <li>GoatCounter (<code>stopwatch.goatcounter.com</code>) counts page views without cookies and without a persistent identifier; it records aggregate figures such as the page, the referring site, the screen size and the country. It loads only if you allow analytics.</li>
     </ul>
-    <p>You can block or delete cookies in your browser settings, and you can opt out of personalised advertising as described below. Blocking cookies does not stop the timers working, because the timing itself does not depend on them.</p>
+    <p>The banner sends Google Consent Mode v2 signals. Until you choose, <code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code> and <code>analytics_storage</code> are all set to denied, and Google receives cookieless pings only. Your choice also controls whether the AdSense script loads at all, so a rejection stops the request before it reaches Google.</p>
+    <p>You can change or withdraw your choice at any time from the <a href="#cookie-settings" data-consent-settings>Cookie settings</a> link in the footer, and you can block or delete cookies in your browser settings. Blocking cookies does not stop the timers working, because the timing itself does not depend on them.</p>
   </div>
 
   <div class="card">
     <h2>Analytics</h2>
-    <p>Google Analytics tells us which tools and guides are used, which pages load slowly and where visitors arrive from. It records a truncated IP address, a random client identifier stored in a cookie, the pages viewed, the time spent on each page, the browser, the operating system, the device type, the approximate location derived from the IP address and the referring site.</p>
+    <p>Google Analytics tells us which tools and guides are used, which pages load slowly and where visitors arrive from. It records a truncated IP address, a random client identifier stored in a cookie, the pages viewed, the time spent on each page, the browser, the operating system, the device type, the approximate location derived from the IP address and the referring site. It starts only after you allow analytics, so visitors who reject it are not counted in Google Analytics.</p>
+    <p>GoatCounter is the second, lighter counter. It sets no cookies, keeps no persistent identifier and reports only aggregate page views, referrers, screen sizes and countries. It is also gated by the same analytics choice.</p>
     <p>We use those figures to decide what to fix and what to write next. We do not use them to identify individual visitors, and we do not combine them with any other information about you.</p>
     <p>Google Analytics keeps event data for the period configured in our property, which is 14 months or less. To opt out across every website, install Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Analytics opt-out browser add-on</a>.</p>
   </div>
 
   <div class="card">
     <h2>Advertising and Google AdSense</h2>
-    <p>StopwatchPro is free and funded by advertising. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</p>
-    <p>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and other sites on the internet. Google may also use your IP address and cookie identifiers to cap how often an ad is shown and to measure its performance.</p>
-    <p>You can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>. To learn how Google uses data from sites that use its services, read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
+    <p>StopwatchPro is free and funded by advertising. Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this website or other websites. Third-party vendors and ad networks may also use cookies, web beacons or similar technologies to collect information about your activity on this site and other sites in order to provide advertising based on your interests.</p>
+    <p><strong>Personalised ads.</strong> If you allow advertising, Google and its partners can use your cookie identifiers and approximate location to choose ads that match your interests, to cap how often you see an ad and to measure how it performed. These ads may use cookies such as <code>__gads</code>, <code>__gpi</code> and <code>IDE</code>.</p>
+    <p><strong>Non-personalised ads.</strong> If you reject advertising, the AdSense script does not load at all, so no personalised or non-personalised ad request is made by this site. Where a request is made under Google's own controls, non-personalised ads use contextual information such as the page, your approximate location and your device type, and do not use your past browsing history to choose the ad.</p>
+    <p>You can opt out of personalised advertising in <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>, and opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info" target="_blank" rel="noopener">www.aboutads.info</a>. To learn how Google uses data from sites that use its services, read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
     <p>The sellers authorised to sell advertising on this site are listed in our <a href="ads.txt">ads.txt</a> file. We do not choose which advertisements appear, and an advertisement does not mean we endorse the product or service it describes.</p>
   </div>
 
   <div class="card">
     <h2>Consent in the EEA, the UK and Switzerland</h2>
-    <p>StopwatchPro does not show its own cookie banner. Consent for advertising and analytics cookies is handled through Google's consent controls, which AdSense can display on this site for visitors in the European Economic Area, the United Kingdom and Switzerland: where such a message is shown, ad and analytics storage stay off and ads are not personalised until you agree, and you can change or withdraw your choice at any time from the message. Whether or not a message appears, you can opt out of personalised advertising in <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>, and you can block or delete this site's cookies in your browser, which does not stop the timing tools working.</p>
+    <p>The site's own cookie banner applies to every visitor. Before you choose, the Google tags are not loaded and the Consent Mode v2 signals stay at denied. Accepting turns on the signals you agreed to; rejecting keeps them denied; Manage lets you allow analytics and advertising separately.</p>
+    <p>Google also requires a certified consent management platform (CMP) for ad traffic from the European Economic Area, the United Kingdom and Switzerland. That message is configured in the AdSense account under <em>Privacy &amp; messaging</em>, and it works together with the Consent Mode signals this site sends. Where such a message applies, ad and analytics storage stay off and ads are not personalised until you agree, and you can change or withdraw your choice from the message or from the footer link.</p>
+    <p>Whether or not a message appears, you can opt out of personalised advertising in <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>, and you can block or delete this site's cookies in your browser, which does not stop the timing tools working.</p>
   </div>
 
   <div class="card">
@@ -236,6 +236,7 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
     <a href="how-to-use.html">How to Use</a>
     <a href="about.html">About</a>
     <a href="privacy.html">Privacy Policy</a>
+    <a href="#cookie-settings" data-consent-settings data-i18n="cookie_settings">Cookie settings</a>
     <a href="terms.html">Terms of Service</a>
     <a href="contact.html">Contact</a>
   </p>
