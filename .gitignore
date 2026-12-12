@@ -13,6 +13,11 @@ tests/test-results/
 /WordCounterPro/
 /yesnowheel-site/
 
+# akinator-clone (mindgenieai.xyz) is a nested repo with its own .git and
+# .gitignore. Do not ignore the folder here: parent ignore files hide it from
+# search tools. Git lists it as one untracked folder, not loose files.
+
 # Generated screenshots and build archives
 .preview-ads/
 *.zip
+tools/.env

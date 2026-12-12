@@ -26,6 +26,23 @@ Run these from the repo root:
 
 `tools/i18n-head.py`, `tools/i18n-newpages.py`, `tools/i18n-verify.py` and `tools/i18n-wire.py` are one-off helpers from the pack rollout and are kept for reference.
 
+
+### Narrated videos from the splain API
+
+`tools/splain.mjs` sends one question to the [splain API](https://splain.it/api) and
+reads back the narrated explainer. The test call uses a made-up code snippet only,
+so no project file, customer data or credential goes into the request. It needs
+Node 20.6 or later and no package:
+
+```bash
+cp tools/.env.example tools/.env               # then put the key after SPLAIN_API_KEY=
+node --env-file=tools/.env tools/splain.mjs
+```
+
+The key stays in `tools/.env`, which git ignores. The video is created with
+`audience: restricted`, so only the key's workspace can watch it.
+
+
 ### Browser checks in Browserless
 
 `tests/` holds a Playwright check of the live site. It drives a

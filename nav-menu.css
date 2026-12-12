@@ -142,3 +142,60 @@ footer .tool-links a:hover{ color:var(--text); }
   .site-header{ gap:10px; }
   .header-actions{ gap:6px; }
 }
+
+/* ── Header bar: brand at the left, actions at the right ────────────────
+   One physical layout in every language, so the language menu is in the same
+   top-right corner in English, Arabic (RTL) and the rest. The text inside each
+   item still follows the page direction: only the bar's own layout is fixed.
+   The bar sticks to the top on every page, content pages included, so the
+   language menu stays in view while the page scrolls. */
+header.site-header{
+  position:sticky; top:0; z-index:40;
+  direction:ltr;
+  background:var(--surface, #fff);
+  border-bottom:1px solid var(--border, #e2e8f0);
+}
+header.site-header .header-actions{
+  display:flex; align-items:center; gap:8px;
+  margin-left:auto; flex-wrap:wrap; justify-content:flex-end;
+}
+/* Language menu last: it is the item nearest the top-right corner. */
+header.site-header .header-actions .icon-btn{ order:1; }
+header.site-header .header-actions select#langSelect,
+header.site-header .header-actions select.site-lang{
+  order:2; flex:0 0 auto;
+  height:36px; padding:0 10px;
+  border:1px solid var(--border, #e2e8f0); border-radius:999px;
+  background:var(--surface, #fff); color:var(--text, #1a1a1a);
+  font:inherit; font-size:.78rem; font-weight:600;
+  max-width:11rem; cursor:pointer;
+}
+header.site-header .header-actions select#langSelect:focus-visible,
+header.site-header .header-actions select.site-lang:focus-visible{
+  outline:2px solid var(--accent, #1e6fa8); outline-offset:2px;
+}
+
+/* Phone and tablet: two rows under one sticky bar.
+   Row 1 holds the brand and the menu button, row 2 holds the actions with the
+   language menu at the right edge. */
+@media (max-width:900px){
+  header.site-header{
+    position:sticky; top:0; z-index:70;
+    display:grid; grid-template-columns:auto 1fr auto;
+    align-items:center; column-gap:10px; row-gap:8px;
+  }
+  header.site-header .logo{ grid-column:1; grid-row:1; min-width:0; }
+  header.site-header .nav-toggle{
+    grid-column:3; grid-row:1; margin-inline-start:0; justify-self:end;
+  }
+  header.site-header .header-actions{
+    grid-column:1 / -1; grid-row:2;
+    margin-left:0; justify-content:flex-end;
+  }
+}
+
+/* Arabic phone menu: the bar keeps its layout, but each label reads right to
+   left inside the panel, as Arabic does. */
+@media (max-width:900px){
+  html[dir="rtl"] header.site-header .primary-nav a{ direction:rtl; text-align:right; }
+}
