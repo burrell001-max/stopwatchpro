@@ -236,6 +236,29 @@ main{flex:1; width:100%;}
 .quick-tile .qt{font-size:0.85rem; font-weight:600;}
 .quick-tile .qd{font-size:0.74rem; color:var(--muted); line-height:1.4;}
 
+/* ── Sponsored card (home) ──────────────────────────────── */
+/* Its own wrapper, not .wrap: body is a flex column, and .wrap's auto margins
+   stop it from stretching, so a short Arabic or Japanese card would shrink to
+   its text width. */
+.sponsor-wrap{width:100%; max-width:1100px; margin:24px auto 0; padding:0 24px;}
+.sponsor-card{
+  display:flex; flex-direction:column; gap:10px; margin:0 0 40px;
+  background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent);
+  border-radius:var(--radius); padding:20px 22px; box-shadow:var(--shadow);
+}
+[dir="rtl"] .sponsor-card{border-left-width:1px; border-right:3px solid var(--accent);}
+.sponsor-tag{
+  font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+}
+.sponsor-card h2{font-family:var(--display); font-size:1.05rem; font-weight:700; line-height:1.35; max-width:52ch;}
+.sponsor-card p{color:var(--muted); font-size:.86rem; line-height:1.6; max-width:62ch;}
+.sponsor-btn{
+  align-self:flex-start; margin-top:4px; display:inline-flex; align-items:center; gap:6px;
+  background:var(--accent); color:#fff; text-decoration:none; font-weight:700; font-size:.84rem;
+  padding:10px 18px; border-radius:var(--radius-sm); transition:opacity .15s;
+}
+.sponsor-btn:hover{opacity:.9;}
+
 /* ── SEO content blocks (home) ──────────────────────────── */
 .seo-grid{
   display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px;
@@ -525,6 +548,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
   <p>Saved countdowns, routines and alarms are stored locally in your browser only. Lap times exist only in your current session and clear on reset.</p>
 </section>
 </main>
+
+<!-- Sponsored card. Outside <main> on purpose: the language layer replaces the
+     main element with a translated pack, so anything inside it would vanish in
+     every language but English. Here it stays, and its labels are translated
+     from i18n-chrome.js through the data-i18n keys. -->
+<section class="sponsor-wrap" aria-labelledby="sponsorTitle">
+  <aside class="sponsor-card">
+    <p class="sponsor-tag" data-i18n="sponsor_tag">Sponsored</p>
+    <h2 id="sponsorTitle" data-i18n="sponsor_title">Get instant video explanations to any question with splain</h2>
+    <p data-i18n="sponsor_body">Ask a question or paste your own text, and splain turns it into a narrated explainer video with slides in seconds. It works in your browser, narrates in 30+ languages, and a free account starts with 10 minutes of video.</p>
+    <a class="sponsor-btn" href="https://splain.it/" target="_blank" rel="sponsored noopener noreferrer"><span data-i18n="sponsor_cta">Make a video with splain</span> <span aria-hidden="true">↗</span></a>
+  </aside>
+</section>
 
 <footer>
   <p>&copy; <span id="year">2026</span> StopwatchPro &nbsp;|&nbsp;

@@ -42,6 +42,16 @@ node --env-file=tools/.env tools/splain.mjs
 The key stays in `tools/.env`, which git ignores. The video is created with
 `audience: restricted`, so only the key's workspace can watch it.
 
+The home page also carries the sponsored splain card (`.sponsor-card`, marked
+`rel="sponsored"`). It is a link to [splain.it](https://splain.it/) and holds no
+key: a static page cannot call the API without publishing the key, so visitors
+make their own video on splain's own site.
+
+The card sits after `</main>`, not inside it, because `site-i18n.js` replaces
+the whole `main` element with a translated pack. Its four labels carry
+`data-i18n` hooks (`sponsor_tag`, `sponsor_title`, `sponsor_body`,
+`sponsor_cta`), the English copy is in `app.js`, and the ten translations are in
+`i18n-chrome.js`, so the card shows in every language view.
 
 ### Browser checks in Browserless
 

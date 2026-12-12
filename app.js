@@ -11,6 +11,10 @@
 --------------------------------------------------------- */
 const I18N = {
   en:{ brand:"StopwatchPro",
+    sponsor_tag:"Sponsored",
+    sponsor_title:"Get instant video explanations to any question with splain",
+    sponsor_body:"Ask a question or paste your own text, and splain turns it into a narrated explainer video with slides in seconds. It works in your browser, narrates in 30+ languages, and a free account starts with 10 minutes of video.",
+    sponsor_cta:"Make a video with splain",
     btn_close:"Close",
     lbl_dark_mode:"Dark mode",
     btn_toggle_dark:"Toggle dark mode",

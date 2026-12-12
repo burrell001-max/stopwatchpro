@@ -210,7 +210,11 @@ window.I18NC = {
     "blog_home_1": "The two-minute rule for starting avoided work",
     "blog_home_2": "Timeboxing your day with a timer",
     "blog_home_3": "How to run a meeting that ends on time",
-    "blog_home_4": "Why your timer drifts, and how to time accurately"
+    "blog_home_4": "Why your timer drifts, and how to time accurately",
+    "sponsor_tag": "Sponsored",
+    "sponsor_title": "Get instant video explanations to any question with splain",
+    "sponsor_body": "Ask a question or paste your own text, and splain turns it into a narrated explainer video with slides in seconds. It works in your browser, narrates in 30+ languages, and a free account starts with 10 minutes of video.",
+    "sponsor_cta": "Make a video with splain"
   },
   "es": {
     "cookie_settings": "Configuración de cookies",
@@ -408,7 +412,11 @@ window.I18NC = {
     "blog_home_2": "Timeboxing de tu día con un temporizador",
     "blog_home_3": "Cómo organizar una reunión que termina a tiempo",
     "blog_home_4": "Por qué tu temporizador se desfasa y cómo medir el tiempo con precisión",
-    "language": "Idioma"
+    "language": "Idioma",
+    "sponsor_tag": "Patrocinado",
+    "sponsor_title": "Consigue explicaciones en vídeo al instante para cualquier pregunta con splain",
+    "sponsor_body": "Escribe una pregunta o pega tu propio texto y splain lo convierte en un vídeo explicativo narrado con diapositivas en segundos. Funciona en tu navegador, narra en más de 30 idiomas y una cuenta gratuita empieza con 10 minutos de vídeo.",
+    "sponsor_cta": "Crea un vídeo con splain"
   },
   "fr": {
     "cookie_settings": "Paramètres des cookies",
@@ -606,7 +614,11 @@ window.I18NC = {
     "blog_home_2": "Timeboxing de votre journée avec un minuteur",
     "blog_home_3": "Comment diriger une réunion qui se termine à l'heure",
     "blog_home_4": "Pourquoi votre minuterie dérive et comment minuter avec précision",
-    "language": "Langue"
+    "language": "Langue",
+    "sponsor_tag": "Sponsorisé",
+    "sponsor_title": "Obtenez des explications vidéo instantanées pour n’importe quelle question avec splain",
+    "sponsor_body": "Posez une question ou collez votre propre texte : splain en fait une vidéo explicative narrée avec des diapositives en quelques secondes. Il fonctionne dans votre navigateur, narre en plus de 30 langues, et un compte gratuit commence avec 10 minutes de vidéo.",
+    "sponsor_cta": "Créer une vidéo avec splain"
   },
   "de": {
     "cookie_settings": "Cookie-Einstellungen",
@@ -804,7 +816,11 @@ window.I18NC = {
     "blog_home_2": "Planen Sie Ihren Tag mit einem Timer",
     "blog_home_3": "So leiten Sie ein Meeting, das pünktlich endet",
     "blog_home_4": "Warum Ihr Timer abweicht und wie Sie die Zeit genau bestimmen",
-    "language": "Sprache"
+    "language": "Sprache",
+    "sponsor_tag": "Gesponsert",
+    "sponsor_title": "Sofortige Video-Erklärungen zu jeder Frage mit splain",
+    "sponsor_body": "Stellen Sie eine Frage oder fügen Sie eigenen Text ein, und splain macht daraus in Sekunden ein erklärtes Video mit Folien. Es läuft im Browser, spricht über 30 Sprachen, und ein kostenloses Konto startet mit 10 Minuten Video.",
+    "sponsor_cta": "Video mit splain erstellen"
   },
   "pt": {
     "cookie_settings": "Definições de cookies",
@@ -1002,7 +1018,11 @@ window.I18NC = {
     "blog_home_2": "Timeboxing do seu dia com um temporizador",
     "blog_home_3": "Como conduzir uma reunião que termina no horário",
     "blog_home_4": "Por que seu temporizador se atrasa e como cronometrar com precisão",
-    "language": "Idioma"
+    "language": "Idioma",
+    "sponsor_tag": "Patrocinado",
+    "sponsor_title": "Tenha explicações em vídeo na hora para qualquer pergunta com o splain",
+    "sponsor_body": "Faça uma pergunta ou cole o seu próprio texto, e o splain transforma isso em um vídeo explicativo narrado com slides em segundos. Ele funciona no navegador, narra em mais de 30 idiomas, e uma conta gratuita começa com 10 minutos de vídeo.",
+    "sponsor_cta": "Criar um vídeo com o splain"
   },
   "it": {
     "cookie_settings": "Impostazioni dei cookie",
@@ -1200,7 +1220,11 @@ window.I18NC = {
     "blog_home_2": "Timeboxing della tua giornata con un timer",
     "blog_home_3": "Come condurre una riunione che finisca in orario",
     "blog_home_4": "Perché il tuo timer deriva e come cronometrarlo con precisione",
-    "language": "Lingua"
+    "language": "Lingua",
+    "sponsor_tag": "Sponsorizzato",
+    "sponsor_title": "Spiegazioni video immediate per qualsiasi domanda con splain",
+    "sponsor_body": "Fai una domanda o incolla un tuo testo e splain lo trasforma in un video esplicativo narrato con diapositive in pochi secondi. Funziona nel browser, narra in più di 30 lingue e un account gratuito inizia con 10 minuti di video.",
+    "sponsor_cta": "Crea un video con splain"
   },
   "nl": {
     "cookie_settings": "Cookie-instellingen",
@@ -1398,7 +1422,11 @@ window.I18NC = {
     "blog_home_2": "Timeboxing je dag met een timer",
     "blog_home_3": "Hoe organiseer je een vergadering die op tijd eindigt",
     "blog_home_4": "Waarom je timer afwijkt, en hoe je nauwkeurig kunt timen",
-    "language": "Taal"
+    "language": "Taal",
+    "sponsor_tag": "Gesponsord",
+    "sponsor_title": "Direct video-uitleg bij elke vraag met splain",
+    "sponsor_body": "Stel een vraag of plak je eigen tekst, en splain maakt er in seconden een ingesproken uitlegvideo met dia’s van. Het werkt in je browser, spreekt meer dan 30 talen en een gratis account begint met 10 minuten video.",
+    "sponsor_cta": "Maak een video met splain"
   },
   "ja": {
     "cookie_settings": "Cookie 設定",
@@ -1596,7 +1624,11 @@ window.I18NC = {
     "blog_home_2": "タイマーを使った1日のタイムボクシング",
     "blog_home_3": "時間通りに終わる会議の運営方法",
     "blog_home_4": "なぜあなたのタイマーがずれるのか、そして正確に時間を計る方法",
-    "language": "言語"
+    "language": "言語",
+    "sponsor_tag": "スポンサー",
+    "sponsor_title": "splain なら、どんな質問にもすぐに動画の解説を",
+    "sponsor_body": "質問を書くか手持ちの文章を貼り付けるだけで、splain が数秒でナレーション付きのスライド動画にします。ブラウザで動作し、30 以上の言語でナレーションできます。無料アカウントは 10 分の動画から始められます。",
+    "sponsor_cta": "splain で動画を作る"
   },
   "ko": {
     "cookie_settings": "쿠키 설정",
@@ -1794,7 +1826,11 @@ window.I18NC = {
     "blog_home_2": "타이머로 하루를 타임박싱하기",
     "blog_home_3": "시간에 맞춰 회의를 진행하는 방법",
     "blog_home_4": "타이머가 흔들리는 이유와 정확하게 시간을 측정하는 방법",
-    "language": "언어"
+    "language": "언어",
+    "sponsor_tag": "스폰서",
+    "sponsor_title": "splain으로 어떤 질문이든 바로 영상 설명을 받아보세요",
+    "sponsor_body": "질문을 쓰거나 직접 쓴 글을 붙여 넣으면 splain이 몇 초 만에 나레이션이 있는 슬라이드 영상으로 만들어 줍니다. 브라우저에서 실행되고 30개 이상의 언어로 나레이션하며, 무료 계정은 10분의 영상으로 시작합니다.",
+    "sponsor_cta": "splain으로 영상 만들기"
   },
   "ar": {
     "cookie_settings": "إعدادات ملفات تعريف الارتباط",
@@ -1992,7 +2028,11 @@ window.I18NC = {
     "blog_home_2": "تحديد وقت يومك باستخدام مؤقت",
     "blog_home_3": "كيفية إدارة اجتماع ينتهي في الوقت المحدد",
     "blog_home_4": "لماذا يتحرك مؤقتك، وكيفية القياس بدقة",
-    "language": "اللغة"
+    "language": "اللغة",
+    "sponsor_tag": "برعاية",
+    "sponsor_title": "احصل على شرح بالفيديو لأي سؤال فورًا مع splain",
+    "sponsor_body": "اطرح سؤالًا أو الصق نصك الخاص، ويحوّله splain إلى فيديو شرح معلَّق عليه مع شرائح في ثوانٍ. يعمل في المتصفح، ويعلّق بأكثر من 30 لغة، وتبدأ الحسابات المجانية بعشر دقائق من الفيديو.",
+    "sponsor_cta": "أنشئ فيديو باستخدام splain"
   }
 }
 };
