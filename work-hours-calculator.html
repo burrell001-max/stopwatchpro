@@ -82,7 +82,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -187,17 +187,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -495,6 +484,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">Enter a start and end time plus any unpaid break to get your shift length in hours and minutes, decimal hours, and an estimated pay figure.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
 <h2>What the work hours calculator does</h2>
 <p>Enter the time you started, the time you finished and any unpaid break, and the calculator returns the length of the shift in hours and minutes, the same figure in decimal hours for payroll, and an optional pay estimate based on an hourly rate. Everything is calculated in your browser; no times are sent anywhere.</p>
@@ -507,7 +500,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p>The calculator subtracts exactly the break you enter. It does not apply overtime multipliers, policy rounding or unpaid meal rules, because those differ by employer and country. Use it to get the raw shift length, then apply your own rules for premiums and rounding.</p>
 <h2>Overnight and split shifts</h2>
 <p>A shift that starts at 22:00 and ends at 06:00 is counted as eight hours, not minus sixteen. For split shifts, calculate each block separately and add the decimal hours together.</p>
+<h2>Adding Up a Week on a Timesheet</h2>
+<p>Calculate one shift at a time, then add the decimal figures. A week of 7.5, 8.25, 6.75, 8 and 4.5 hours comes to 35 decimal hours, which is the same as 35 hours exactly. Adding hours and minutes first and converting at the end gives the same answer, and it is easier to check against a contract.</p>
+<p>Compare the total with your contracted hours before you submit it. If the difference is small and repeats each week, it is usually a break that is deducted in one place and not the other. If the difference is large, check for a shift that crossed midnight and was entered as two separate days.</p>
+
+<h2>Common Timesheet Mistakes</h2>
+<p>Entering 8.30 for eight hours and thirty minutes is the most common error, because 8.30 in decimal is eight hours and eighteen minutes. Use the decimal table above, or enter the shift as times and let the calculator convert it.</p>
+<p>Two more: forgetting an unpaid break, and rounding each shift before adding them. Round the weekly total, not each day, or five shifts can drift by ten minutes or more. Overnight shifts are handled when the end time is earlier than the start time, but only if you enter both times rather than a duration.</p>
+
 <h2>Frequently Asked Questions</h2>
+<h3>How do I add several shifts together?</h3>
+<p>Calculate each shift to decimal hours, then add the figures. Keep the unrounded value for each shift and round only the final total, so small differences do not build up across a week.</p>
+<h3>Why does 8.5 hours not mean 8 hours 50 minutes?</h3>
+<p>Decimal hours count in hundredths of an hour, so 0.5 is 30 minutes. Eight hours and fifty minutes is 8.83 decimal hours. Use the table above or enter the clock times.</p>
 <h3>Does the calculator handle overnight shifts?</h3>
 <p>Yes. When the end time is earlier than the start time, 24 hours are added before the break is subtracted, so a 22:00 to 06:00 shift is eight hours.</p>
 <h3>Are breaks deducted automatically?</h3>
@@ -566,6 +571,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

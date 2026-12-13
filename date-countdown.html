@@ -82,7 +82,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -187,17 +187,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -496,6 +485,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">Pick a date and optional time to see exactly how many days, hours, minutes and seconds remain — or how long has passed since.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
 <h2>What the date countdown does</h2>
 <p>A date countdown answers a single question precisely: how long is left until a chosen date and time, or how long has passed since it. The result is broken into days, hours, minutes and seconds and updates every second, which makes it useful for deadlines, launches, exams, trips and personal milestones.</p>
@@ -509,7 +502,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p>The figures are recalculated from the current clock time on every tick rather than by subtracting one second at a time. That means a background tab, a sleeping laptop or a slow moment cannot make the countdown drift: when the page is visible again it shows the correct remaining time.</p>
 <h2>Ideas for using a date countdown</h2>
 <ul><li>Exam or dissertation deadline on the wall of a study space.</li><li>Product launch or event date on a team screen.</li><li>Holiday, wedding or race day on a personal dashboard.</li><li>A “days since” counter for a habit, a streak or a project start.</li><li>A retirement or countdown-to-Friday joke for an office monitor.</li></ul>
+<h2>Does Today Count? Inclusive and Exclusive Day Counts</h2>
+<p>“Twelve days to go” can mean twelve full days before the date, or the date itself plus eleven days before it. Both are correct in different places, which is why written invitations usually say “12 days from today” rather than “12 days left”. The countdown here measures the exact time between now and the target, so it is neither: it is the honest figure, down to the second.</p>
+<p>When the number matters to other people, convert it. A wedding on the 20th, seen at noon on the 8th, is 11 days and 12 hours away. Most people would call that 11 days. Say “11 days” to a guest, keep the exact figure for your own planning, and avoid the argument about whether today is day one.</p>
+
+<h2>Several Countdowns for One Project</h2>
+<p>A project rarely has one deadline. It has a draft date, a review date and a launch date, and the earlier dates are the ones that decide the work. Run a separate countdown for each and keep them in the same browser tab group, so the nearest one is always visible.</p>
+<p>For planning, work backwards from each date rather than forwards from today. A review on the 15th means the draft has to be finished by the 8th, which means the first complete version is due on the 1st. A countdown shows the pressure; working backwards shows the order. The best use of the two together is to check, every week, that the nearest date still has enough days behind it.</p>
+
 <h2>Frequently Asked Questions</h2>
+<h3>Is the day of the event included in the count?</h3>
+<p>No. The countdown stops at the chosen time on that date and then switches to counting up. If you want to include the event day, set the target to the end of that day instead of its start.</p>
+<h3>Can I count down to more than one date?</h3>
+<p>Yes, one countdown per date. Save each in its own tab and check the nearest date first, or write the dates in your calendar and use the countdown for the one you are actively planning.</p>
 <h3>Does the countdown keep running if I close the page?</h3>
 <p>The target date is saved in your browser, so reopening the page restores the countdown and shows the correct remaining time based on the current clock.</p>
 <h3>Can I count up instead of down?</h3>
@@ -567,6 +572,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

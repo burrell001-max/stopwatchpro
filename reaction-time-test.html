@@ -82,7 +82,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -187,17 +187,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -500,6 +489,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">Click the panel as soon as it turns green. Five trials, with your last, best and average times in milliseconds.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
 <h2>What the reaction test measures</h2>
 <p>The test measures simple visual reaction time: the delay between a change on screen and your click. You press Start, the panel waits for an unpredictable moment, turns green, and records the milliseconds until you click. Five trials are collected so a single lucky or unlucky attempt does not define your result.</p>
@@ -515,7 +508,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p>Sleep, caffeine, distraction and age all move reaction time, and so does hardware: a slow display or a wireless mouse adds delay that has nothing to do with you. If you are checking whether a new monitor or mouse feels laggy, run a set with each and compare averages rather than guessing.</p>
 <h2>Ways to use it</h2>
 <ul><li>Warm up before a sport that depends on a fast start.</li><li>Check a new screen or input device for obvious lag.</li><li>Run a short break game in a classroom or workshop.</li><li>Track your own baseline across a week and see how sleep changes it.</li></ul>
+<h2>Comparing Your Own Results Over Time</h2>
+<p>A single score means very little. A score taken on the same device, at the same time of day, once a week for a month means rather more. Keep the device and the browser fixed, sit in the same position, and take the median of five trials rather than the best of five.</p>
+<p>Treat a change under about 20 milliseconds as noise. Human reaction time varies that much between trials, so a move from 240 to 228 milliseconds is not proof that anything improved. A change of 40 milliseconds or more, held across two sessions, is worth noting. Fatigue, caffeine, sleep and even the time since your last meal can each move the figure by more than a week of practice will.</p>
+
+<h2>What the Test Cannot Tell You</h2>
+<p>The test measures the time from the screen changing to your click, on one device, on one day. It is not a medical measurement and it cannot diagnose anything. It is also not a driving or fitness assessment, and a good score here does not mean you will brake faster in a real car.</p>
+<p>Comparisons between devices are unreliable, because the screen refresh, the input hardware and the browser's scheduling all add their own delay. Compare your own runs on the same setup. If you want a number you can take to a clinician or a coach, use their equipment and their protocol.</p>
+
 <h2>Frequently Asked Questions</h2>
+<h3>Is a reaction time under 200 ms good?</h3>
+<p>Yes, on a computer with a mouse it is a fast result. Most people score between 200 and 300 milliseconds. A browser test on a phone usually reads slower, because touching the screen and the display refresh add delay.</p>
+<h3>Should I warm up before the test?</h3>
+<p>Take a few practice trials first and discard them, because the first attempts are usually slow while you learn the rhythm. Do not try to anticipate the change: guessing makes the score faster and meaningless.</p>
 <h3>Why did the panel go red before green?</h3>
 <p>That is the too-soon warning. Clicking while the panel is still waiting restarts the delay, so an early guess cannot be recorded as a fast reaction.</p>
 <h3>Does the test save my scores?</h3>
@@ -567,6 +572,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

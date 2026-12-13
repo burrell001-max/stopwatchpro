@@ -63,7 +63,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -168,17 +168,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -470,6 +459,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">Set one or more alarms for a time of day, each with its own label and sound; the display counts down to the next one. Keep this tab open, since the alarm runs inside the page.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
   <h2>A Free Online Alarm Clock</h2>
   <p>StopwatchPro's alarm clock lets you set one or more specific times of day at which your browser will sound an alert. It works like a traditional alarm clock, but from any device with a browser and without installing an app. You can save multiple named alarms and choose from different alert sounds.</p>
@@ -498,7 +491,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <li>Turn off battery-saver modes that put background tabs to sleep.</li>
 <li>Use the test button next to a saved alarm to check its sound, and delete alarms you no longer need so they do not go off by surprise.</li>
 </ul>
-  <h2>Frequently Asked Questions</h2>
+  <h2>When an Alarm Will Not Sound</h2>
+<p>Almost every missed alarm has one of five causes. The tab was closed. The device was asleep. The browser was set to stop background activity to save battery. The volume was muted, or the phone was in Do Not Disturb. The alarm was set for the wrong half of the day.</p>
+<p>Test each part before you rely on it. Set an alarm two minutes ahead, leave the tab in the background, and listen. If the sound does not play, check the site's sound permission, the system volume and the power-saving settings. Keep the device on charge for anything long.</p>
+
+<h2>Alarms You Leave Running All Day</h2>
+<p>An alarm is a reminder at a time of day; a countdown is a reminder after a length of time. Use the alarm for a fixed schedule, such as a stand-up, a medication or a school pickup, and the countdown for a block you are about to start.</p>
+<p>Several alarms can be saved at once, each with its own label and sound. Give them labels you can read at a glance, because "Alarm 3" tells you nothing at eight in the morning. After a browser restart, open the page again and check that the alarms are still listed.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Why did my alarm not ring?</h3>
+<p>The tab was probably closed, asleep or throttled, or the sound was muted. Keep the tab open, turn off battery saver for the browser and test with an alarm two minutes ahead.</p>
+<h3>Can I set a daily repeating alarm?</h3>
+<p>Not automatically. The alarms you save stay in the list, but you set them again each day by opening the page and pressing start. A phone's built-in alarm is better for a strict daily wake-up.</p>
   <h3>Will the alarm still go off if I close the browser?</h3>
   <p>No. Because the alarm runs within the browser tab, the tab needs to remain open (it can be in the background) for the alert to trigger at the scheduled time.</p>
   <h3>Can I set more than one alarm at a time?</h3>
@@ -552,6 +557,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

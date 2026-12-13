@@ -464,7 +464,7 @@ function render(){
   currentToolApi = {};
 
   if(!route){ setToolAccent('stopwatch'); renderHome(); }
-  else if(VIEWS[route]){ setToolAccent(route); VIEWS[route](); insertToolAdSlot(); applyVariant(); }
+  else if(VIEWS[route]){ setToolAccent(route); VIEWS[route](); applyVariant(); }
   else { renderHome(); }
 
   // The header nav is built once by nav.js; highlight the current page here.
@@ -474,21 +474,6 @@ function render(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', render);
-
-/* Restores the old design's in-page ad placement (previously a sidebar slot)
-   next to every tool's card, instead of only top/bottom of the whole page. */
-function insertToolAdSlot(){
-  const shell = document.querySelector('.tool-shell');
-  if(!shell) return;
-  const card = shell.querySelector('.tool-card');
-  if(!card) return;
-  const slot = document.createElement('div');
-  slot.className = 'ad-slot rectangle';
-  slot.style.margin = '22px auto 0';
-  slot.setAttribute('data-i18n','ad_placeholder');
-  slot.textContent = t('ad_placeholder');
-  card.after(slot);
-}
 
 /* ---------------------------------------------------------
    7. HOME VIEW
@@ -1811,7 +1796,10 @@ document.getElementById('langSelect').addEventListener('change', (e)=>{
 /* ---------------------------------------------------------
    18. INIT
 --------------------------------------------------------- */
-document.getElementById('year').textContent = new Date().getFullYear();
+/* The footer year span exists on the home page but not on the standalone
+   tool pages, so a missing node must not stop the app from rendering. */
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 loadTheme();
 renderPresets();
 render();

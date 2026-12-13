@@ -63,7 +63,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -168,17 +168,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -470,6 +459,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">A large digital clock showing your device's time in 24-hour format with seconds, plus the full date. Go full screen for classrooms, presentations, streams and shared screens.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
   <h2>A Simple Online Digital Clock</h2>
   <p>StopwatchPro's digital clock displays the current time in large, easy-to-read digits. It works as a distraction-free wall clock or desk clock in your browser, which is useful for classrooms, workspaces, livestreams, or any screen you want to read from a distance without opening a full operating system clock app.</p>
@@ -498,7 +491,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <li>Check your device's automatic time and time zone settings if the clock looks wrong, since the page reads them directly.</li>
 <li>Need an alert at a particular time? Use the <a href="alarm.html">alarm clock</a>. Need to measure elapsed time? Use the <a href="stopwatch.html">stopwatch</a>.</li>
 </ul>
-  <h2>Frequently Asked Questions</h2>
+  <h2>Putting the Clock on a Projector or a Stream</h2>
+<p>Use the fullscreen button rather than zooming the page, so the browser toolbar and the cursor leave the screen. Turn off the screen saver and sleep timer on the machine that drives the projector, and raise the brightness: a projector dims the display further, and white digits on a dark background read best from the back row.</p>
+<p>If you are recording or streaming, move the window to a second display and capture only that screen. Keep the tab visible in the foreground. A hidden tab lowers its refresh rate, and the seconds can appear to jump.</p>
+
+<h2>Daylight Saving and Travel</h2>
+<p>The clock reads your device's system time, so it follows the device. When daylight saving starts or ends, the digits change with the operating system, not with this page. If the clock is an hour out, the device's time zone or automatic time setting is the first thing to check.</p>
+<p>Two devices in the same room can show different times if one has automatic time switched off or is set to another zone. Check both before a timed event. A countdown is the safer choice for a fixed duration, because it does not depend on the time zone at all.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Why did the clock jump by an hour?</h3>
+<p>Your device changed between standard time and daylight saving time. The page shows whatever the system clock reports, so check the device's automatic time setting if the change looks wrong.</p>
+<h3>Can I show a different time zone?</h3>
+<p>No. The clock shows the device's own zone. To show another city's time, change the device time zone, or use a countdown to a fixed moment instead.</p>
   <h3>Does the clock use 12-hour or 24-hour time?</h3>
   <p>It shows time in 24-hour format (for example 15:30), with seconds, and the full date underneath.</p>
   <h3>Can I make the clock fill the screen?</h3>
@@ -552,6 +557,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

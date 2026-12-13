@@ -36,7 +36,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -141,17 +141,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (hidden during review so Google doesn't flag empty slots) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none;
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -443,6 +432,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <main id="app"><div class="tool-shell"><div class="tool-title"><h1>Stopwatch</h1></div></div></main>
 <p id="toolIntro" class="tool-intro">Press Start to count up from zero with millisecond precision, record laps as you go, and pause or resume without losing your time. Use it for workouts, races, cooking, studying or any task where you want to measure how long something takes.</p>
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="wrap info-block" style="margin-top:40px; line-height:1.7;">
   <h2>What Is an Online Stopwatch?</h2>
   <p>A stopwatch measures elapsed time from the moment you press start until you press stop. There is no target time and no countdown, just an accurate running clock. StopwatchPro's stopwatch uses your browser's high-resolution timing API, so the numbers you see are accurate to the millisecond rather than rounded to the nearest second like a basic clock app. It works in any modern browser on a phone, tablet or computer, with no download and no account.</p>
@@ -529,6 +522,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

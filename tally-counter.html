@@ -63,7 +63,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -168,17 +168,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -470,6 +459,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">Tap + to add one and − to subtract one (it never goes below zero); the + and − keys work too. The count is not saved, so note it down before you close the page.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
   <h2>What Is a Tally Counter?</h2>
   <p>A tally counter is a simple digital click-counter that increases or decreases a running total each time you press a button. It is the digital version of the handheld clicker counters used for manual counting. It is built for any situation where you need to count occurrences of something without writing tally marks on paper.</p>
@@ -499,7 +492,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <li>Counting within a time limit, such as reps in 60 seconds? Use the <a href="countdown-timer.html">countdown timer</a> alongside it.</li>
 <li>Counting rounds of a workout? The <a href="interval-timer.html">interval timer</a> repeats a routine for a set number of rounds.</li>
 </ul>
+  <h2>Counting a Crowd: Why Sampling Beats an Exact Tally</h2>
+  <p>You cannot count a moving queue one person at a time without losing count. For a busy door, count for a fixed minute and multiply. If 28 people pass in one minute and the rush lasts 40 minutes, the estimate is about 1,120. Repeat the count at the start, the middle and the end of the rush and average them, because a queue rarely moves at one steady rate.</p>
+  <p>For a seated room, count one full row and multiply by the number of rows of the same length, then add the short rows by hand. For a shelf or a pallet, count one layer and multiply by the number of layers. Both methods give you a figure you can check quickly: if a second count differs by more than about five per cent, count again.</p>
+
+  <h2>Keeping a Count You Can Trust</h2>
+  <p>A tally counter only helps if the total survives the session. Write the number down at each natural break, such as every fifty clicks or every ten minutes. If the count is later questioned, a written checkpoint tells you where the error started, which is faster than starting again.</p>
+  <p>Click on the beat of the thing you are counting, not ahead of it. For repeated movements, say the number quietly as you press, so a missed press is noticed at once. When two people count the same thing, give each person a separate tab and compare at the end. The higher figure is usually the wrong one, because a doubled click is more common than a missed one.</p>
+
   <h2>Frequently Asked Questions</h2>
+  <h3>How do I count people at an event without a people counter?</h3>
+  <p>Count for one minute at three points in the rush, multiply each figure by the length of the rush in minutes, and average the results. It is an estimate, and it is accurate enough for capacity, staffing and stock decisions.</p>
+  <h3>What is the fastest way to count many small items?</h3>
+  <p>Count into groups of ten or twenty, then add the groups. Pile counting is faster and more reliable than one click per item, and the tally counter is most useful for events you cannot physically group.</p>
   <h3>Can I decrease the count if I click by mistake?</h3>
   <p>Yes, there is a separate decrement button so you can correct an accidental extra click without resetting the whole count.</p>
   <h3>Does the tally counter save my count if I leave the page?</h3>
@@ -553,6 +558,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

@@ -82,7 +82,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -187,17 +187,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -499,6 +488,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">A guided breathing pacer with adjustable inhale, hold, exhale and hold phases. The circle expands as you breathe in and settles as you breathe out.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
 <h2>What a breathing timer is for</h2>
 <p>A breathing pacer gives your breath a rhythm to follow, so you do not have to count in your head. The circle expands while you breathe in, holds, and settles while you breathe out. Following a steady pace is easier than trying to remember whether you are on a four-count or a six-count, and it keeps a session consistent from the first cycle to the last.</p>
@@ -510,7 +503,20 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p>Two to five minutes is enough to notice a change. Keep the breath quiet and unforced: if you hear yourself gasping at the end of an inhale, the pace is too fast for you today. Lower the phase length rather than pushing through. Sitting upright with your feet flat makes full breaths easier than slouching.</p>
 <h2>A note on safety</h2>
 <p>Breathing exercises are generally gentle, but stop if you feel dizzy, light-headed or short of breath, and return to your normal breathing. Do not practise breath holds in water, while driving or anywhere a lapse in attention would be unsafe. This page is a timing tool, not medical advice; if you have a respiratory or cardiac condition, ask a clinician before trying extended holds.</p>
+<h2>Common Mistakes When Following a Pace</h2>
+<p>The first mistake is forcing the counts. A pacer shows a rhythm to follow, not a target to hit. If four seconds in feels like a stretch, use three. A comfortable smaller breath repeated fifteen times does more than a strained larger one abandoned after four cycles.</p>
+<p>The second is holding too long on the hold counts. That is a breath hold, not a pause, and it is not what the pattern is for. Let the breath rest at the end of the inhale without closing the throat.</p>
+<p>The third is watching the circle instead of the breath. Once you know the pattern, look at the circle only at the start of each phase, or close your eyes and listen for the change. A screen held two feet away is enough; you do not need to stare at it.</p>
+
+<h2>Building a Short Daily Practice</h2>
+<p>Five minutes once a day is a better starting point than twenty minutes once a week. Pick a fixed moment you already have, such as after you sit down at your desk or before you start the evening, and run one session at a pace you can hold without effort. Keep the number of cycles the same for a week before you lengthen the session.</p>
+<p>If you miss a day, start again the next day rather than doubling the session. A practice that fits into the day is the one that continues.</p>
+
 <h2>Frequently Asked Questions</h2>
+<h3>How long should one breathing session be?</h3>
+<p>Three to five minutes is enough to start. Lengthen it only when the short session feels easy and you are not watching the clock. A fixed number of cycles is easier to build on than a fixed number of minutes.</p>
+<h3>Is a breathing timer the same as meditation?</h3>
+<p>No. It gives your breath a rhythm to follow for a few minutes. Meditation is a broader practice. Many people use a pacer as the first minute of a longer quiet sit, and the two work well together.</p>
 <h3>Can I change the length of each phase?</h3>
 <p>Yes. Inhale, hold in, exhale and hold out each have their own field from one to twenty seconds, and zero removes a hold entirely.</p>
 <h3>Should I breathe through my nose or my mouth?</h3>
@@ -568,6 +574,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

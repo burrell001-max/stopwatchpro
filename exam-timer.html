@@ -78,7 +78,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -183,17 +183,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (hidden during review so Google doesn't flag empty slots) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none;
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -485,6 +474,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <main id="app"><div class="tool-shell"><div class="tool-title"><h1>Exam Timer</h1></div></div></main>
 <p id="toolIntro" class="tool-intro">Tap a preset from 30 minutes to 3 hours (or set your own), press Start, and hear beeps at 10, 5 and 1 minute left. Use full screen to show it on a projector.</p>
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="wrap info-block" style="margin-top:40px; line-height:1.7;">
   <h2>What Is an Exam Timer?</h2>
   <p>An exam timer is a countdown set to the length of a test, with a clear display you can glance at while you work. This one has one-tap presets from 30 minutes to 3 hours, plays a short beep at 10, 5 and 1 minute remaining, and sounds a chime when time is up. It works for real exams, timed practice papers, quizzes and any assignment with a fixed time limit.</p>
@@ -566,6 +559,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Why browser and phone timers lose time, what throttling does to a hidden tab, and a simple checklist for timing things accurately without special equipment." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='57' r='33' fill='none' stroke='%232952e3' stroke-width='9'/%3E%3Cpath d='M50 57V37' stroke='%232952e3' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -172,13 +172,23 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p>Timers that measure elapsed time should use a monotonic source, which is not affected by the user or the network changing the system clock. A countdown to a calendar date is different: it must use the real wall clock, including time zones and daylight saving, which is why date countdowns recalculate from the target timestamp instead of adding days one at a time.</p>
 <h2>A five-point accuracy checklist</h2>
 <ol><li>Prefer a timer that recalculates from the clock rather than counting intervals. Our <a href="stopwatch.html">stopwatch</a> and <a href="countdown-timer.html">countdown timer</a> both do this.</li><li>Keep the tab in the foreground for timing that matters.</li><li>Disable battery-saver mode when you need precise long runs.</li><li>For anything over an hour, sanity-check the reading against a second device.</li><li>When comparing results, keep the method identical: same device, same conditions.</li></ol>
+<h2>Testing Your Own Timer</h2>
+<p>You do not need lab equipment to find out whether a timer is losing time. Open the same timer on two devices, start both, and leave them for ten minutes. Compare the readings. A difference of a second or two is normal, because no two devices start on the same instant. A difference that grows with every minute is drift.</p>
+<p>Run the test twice: once with the tab visible, and once with it hidden behind another window. If the hidden run loses time and the visible run does not, you have found the cause, and the fix is to keep the tab in front for timing that matters.</p>
+<p>For longer work, repeat the test over an hour. Ten minutes can hide a small error, and an hour makes it obvious. Write down the device, the browser and the result, so a future failure has something to compare against.</p>
+
 <h2>Reaction times are a different problem</h2>
 <p>Measuring a human reaction adds display latency and input latency on top of the timer itself. A screen that refreshes 60 times a second can add up to about 16 ms before the change is even drawn; a wireless mouse adds its own delay. That is why the <a href="reaction-time-test.html">reaction time test</a> is best used to compare your own runs on the same hardware rather than to produce an absolute score.</p>
 <h2>What drift does and does not affect</h2>
 <p>Drift matters when the elapsed time is the product: a race, a lab step, a billable hour. It matters less when the timer is a prompt to move on, such as a writing sprint or a classroom transition. Knowing which one you are doing tells you how much engineering the moment needs. Our <a href="work-hours-calculator.html">work hours calculator</a> avoids the issue entirely by subtracting clock times after the fact, which is the right approach for timesheets.</p>
 
   <div class="cta"><strong>Time it properly.</strong><br>The stopwatch recalculates from the clock, so late updates cannot make it drift.<br><a class="btn" href="stopwatch.html">Open the stopwatch</a></div>
-  <h2>Frequently Asked Questions</h2>
+  <h2>Matching the Timing Method to the Job</h2>
+<p>Four different jobs hide behind the word “timer”, and each one needs a different method.</p>
+<ul><li><strong>Measurement.</strong> How long did it take? Use a stopwatch that recalculates from a monotonic clock, and keep the tab visible.</li><li><strong>Prompt.</strong> Tell me when to move on. A countdown is enough, and a second of error does not matter. Cooking, classrooms and writing sprints live here.</li><li><strong>Accounting.</strong> How many hours should be paid? Subtract recorded clock times after the fact, as the work-hours calculator does, rather than running a timer all day.</li><li><strong>Official timing.</strong> Records, exams and competitions. Use a dedicated, calibrated device and a backup, because a browser tab is a convenience, not an instrument.</li></ul>
+<p>Deciding which of the four you are doing takes ten seconds, and it settles whether the drift described here is a problem for you at all.</p>
+
+<h2>Frequently Asked Questions</h2>
 <h3>Why did my timer lose time while the tab was in the background?</h3>
 <p>Browsers throttle timers in hidden tabs. A timer that counts interval callbacks falls behind; one that recalculates from the start time shows the correct value as soon as it runs again.</p>
 <h3>Is a phone stopwatch more accurate than a browser timer?</h3>
@@ -191,6 +201,11 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
   <ul><li><a href="reaction-time-test.html">Reaction Test</a></li><li><a href="work-hours-calculator.html">Work Hours Calculator</a></li><li><a href="guide-time-practice-exams.html">Timing practice exams</a></li><li><a href="blog.html">All blog posts</a></li><li><a href="guides.html">All guides</a></li></ul>
   </article>
 </main>
+
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <footer>
   <p>© 2026 StopwatchPro &nbsp;|&nbsp;
     <a href="guides.html">Guides</a>

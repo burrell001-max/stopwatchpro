@@ -63,7 +63,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -168,17 +168,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -470,6 +459,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">Set the minutes per side, press Start game, and tap your half of the screen after each move to pass the turn. Both players get equal time with no increment, which suits sudden-death chess and other two-player games.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
   <h2>What Is a Chess Clock?</h2>
   <p>A chess clock (or game clock) gives each of two players a separate countdown timer, and only one side's clock runs at a time. Pressing your button stops your own clock and starts your opponent's. It enforces time limits in chess and other turn-based games so that thinking time is divided fairly and clearly between both players.</p>
@@ -500,7 +493,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <li><strong>Classroom activities:</strong> give each participant an equal, tracked amount of time to respond.</li>
 <li><strong>Quick club games and lessons:</strong> an instant clock when no physical one is handy.</li>
 </ul>
+  <h2>Clock Handling in a Real Game</h2>
+  <p>Move with one hand and press with that same hand. Press the clock after the piece is released, not before, so a change of mind cannot leave the clock running on the wrong side. Keep the clock to the side of the board you can reach without crossing in front of your opponent.</p>
+  <p>Press firmly and check that the button has gone down. A half press that does not register is the most common cause of a lost game in casual play. When a flag falls, stop the game and say so before touching the pieces. In a dispute, pause the clock, note both times, and settle the question before play continues.</p>
+
+  <h2>Practising With the Clock Before You Play</h2>
+  <p>A clock changes how you play, so practise with one. Set a control slightly faster than your real event, such as five minutes when you will play ten, and play a few games. Notice where the time goes: the opening moves you repeat, the middle-game think that runs long, and the endgame you have never timed.</p>
+  <p>Then rehearse the control you will actually use. Ten minutes per side with a five-second increment feels very different from ten minutes sudden death, and the last two minutes of each are a skill of their own. Use the same clock you will use on the day, and test it before the first round.</p>
+
   <h2>Frequently Asked Questions</h2>
+  <h3>Should I press the clock before or after I move?</h3>
+  <p>After. Release the piece on its square, then press. Pressing first gives your opponent extra time, and if you change your mind the clock is already running for them.</p>
+  <h3>Can I press the clock with both hands?</h3>
+  <p>Tournament rules normally require the same hand that moved the piece. This online clock cannot enforce that, but using one hand keeps the habit correct for over-the-board play.</p>
   <h3>Does the chess clock support time increments?</h3>
   <p>No. It gives each player a fixed number of minutes with no added time per move, which suits sudden-death games such as 3-minute or 5-minute blitz.</p>
   <h3>What happens when a player's time runs out?</h3>
@@ -554,6 +559,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

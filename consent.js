@@ -80,6 +80,46 @@
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + ADS_CLIENT;
     document.head.appendChild(s);
   }
+  /* ---- Ad units inside the fixed-height slots ----
+     Every .ad-slot reserves its height in CSS, so a creative arriving later
+     cannot move the timer digits or the start/stop buttons above it. A slot
+     whose data-ad-slot is empty stays a labelled, reserved box: paste the
+     numeric unit ID from AdSense > Ads > By ad unit to make it live. ---- */
+  /* True when the page carries at least one slot with a real unit ID.
+     Without one there is nothing to request, so the AdSense script is not
+     loaded at all: the legal and trust pages have no slots, and every
+     other page keeps its slot collapsed until an ID is filled in. */
+  function hasConfiguredSlot() {
+    return !!document.querySelector('.ad-slot[data-ad-slot]:not([data-ad-slot=""])');
+  }
+
+  function mountAds() {
+    var slots = document.querySelectorAll('.ad-slot[data-ad-slot]');
+    for (var i = 0; i < slots.length; i++) {
+      (function (slot) {
+        var unit = (slot.getAttribute('data-ad-slot') || '').trim();
+        if (!unit || slot.getAttribute('data-ad-mounted') === '1') return;
+        var ins = document.createElement('ins');
+        ins.className = 'adsbygoogle';
+        ins.style.display = 'block';
+        ins.style.width = '100%';
+        ins.style.height = '100%';
+        ins.setAttribute('data-ad-client', ADS_CLIENT);
+        ins.setAttribute('data-ad-slot', unit);
+        ins.setAttribute('data-ad-format', 'fixed');
+        ins.setAttribute('data-full-width-responsive', 'false');
+        slot.appendChild(ins);
+        slot.setAttribute('data-ad-mounted', '1');
+        if (window.MutationObserver) {
+          new MutationObserver(function () {
+            if (ins.getAttribute('data-ad-status') === 'filled') slot.classList.add('is-filled');
+          }).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+        }
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* blocked */ }
+      }(slots[i]));
+    }
+  }
+
   function loadGoat() {
     if (document.getElementById('sp-goat')) return;
     var s = document.createElement('script');
@@ -99,8 +139,12 @@
       ad_personalization: ads ? 'granted' : 'denied',
       analytics_storage: analytics ? 'granted' : 'denied'
     });
+    /* Rejecting ads collapses the reserved slots; the timer is above them,
+       so its digits and buttons stay exactly where they were. */
+    document.documentElement.setAttribute('data-ads', ads ? 'on' : 'off');
     if (ads || analytics) loadGtag();
-    if (ads) loadAds();
+    if (ads && hasConfiguredSlot()) loadAds();
+    if (ads && hasConfiguredSlot()) mountAds();
     if (analytics) loadGoat();
   }
 

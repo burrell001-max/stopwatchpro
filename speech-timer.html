@@ -82,7 +82,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -187,17 +187,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (Cleaned up style to prevent UX flags prior to approval) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none; /* Hide during review so Google doesn't flag "empty ad slots" */
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -495,6 +484,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p id="toolIntro" class="tool-intro">Set the length of your talk and how early the amber warning appears. The light starts green, turns amber when time is nearly up, turns red at the limit, then counts your overtime.</p>
 
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="info-block">
 <h2>What a speech timer does</h2>
 <p>A speech timer shows you how much of your speaking time is left without asking you to read small digits mid-sentence. This one uses three lights, the same way a lectern timer does: green while you have room, amber when you are close to the end, and red once your time is up. After the red light the display counts your overtime in minutes and seconds, so you know exactly how far past the limit you have gone.</p>
@@ -510,7 +503,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <p>For a 20-minute talk, set 20 minutes and a warning of four. The amber light gives you enough room to land a conclusion instead of being cut off mid-slide. If you share your screen, full screen mode makes the light readable from the back of a room.</p>
 <h2>Tips for staying on time</h2>
 <ul><li>Rehearse once with the timer before the real thing. Most overruns are discovered only in rehearsal.</li><li>Mark two points in your notes: one where the amber light should find you, and one for the red.</li><li>If you run into red, skip optional material rather than speeding up. Rushed speaking is harder to follow than a shortened talk.</li><li>Keep the timer visible but not distracting. A screen behind the audience works better than one you have to turn to read.</li></ul>
+<h2>Rehearsing Against the Clock</h2>
+<p>Read the talk aloud once with a stopwatch running and press lap at the end of each section. The lap list gives you the real length of every part, which is usually not what you guessed. The introduction is often too long, the middle is fine, and the ending is rushed because the clock reached you.</p>
+<p>Cut from the section that ran over, then read it again under a countdown set to the slot. Two rehearsals are enough to know whether the talk fits; a third is mostly for nerves. Write the section times on a card and keep it where you can see it on the day, because the countdown tells you the total and the card tells you where you should be.</p>
+
+<h2>Timing a Panel or a Q&A</h2>
+<p>A discussion needs a different method from a speech. Set the countdown for the whole session and agree the order before you start. Give each answer a soft limit you keep in your head, and use the visible timer to warn the room rather than the speaker.</p>
+<p>When time is short, say how many questions are left and how long each gets. Being explicit about the limit is kinder than cutting someone off mid-sentence, and it lets the room help you keep to it.</p>
+
 <h2>Frequently Asked Questions</h2>
+<h3>Should I time the whole talk or each section?</h3>
+<p>Both. Rehearse with a stopwatch and lap marks to find the length of each section, then run the final rehearsal against a countdown set to the total. The laps fix the structure and the countdown fixes the nerves.</p>
+<h3>What should I do if I go over time?</h3>
+<p>Go straight to your closing line and stop. An audience forgives a short talk more than a long one, and the answer to “what was the point” is worth more than the last paragraph you wrote.</p>
 <h3>Does the timer stop at zero?</h3>
 <p>No. When the speaking time runs out the light turns red and the display counts overtime with a plus sign, so you can see how far past the limit you are.</p>
 <h3>Can I change the amber warning?</h3>
@@ -562,6 +567,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

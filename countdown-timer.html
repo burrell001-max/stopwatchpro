@@ -36,7 +36,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -141,17 +141,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (hidden during review so Google doesn't flag empty slots) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none;
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -443,6 +432,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <main id="app"><div class="tool-shell"><div class="tool-title"><h1>Countdown Timer</h1></div></div></main>
 <p id="toolIntro" class="tool-intro">Choose a unit and an amount, press Set, then Start, and an alert sounds when the time is up. It handles anything from seconds to years, and you can save named timers for things you repeat.</p>
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="wrap info-block" style="margin-top:40px; line-height:1.7;">
   <h2>What Is a Countdown Timer?</h2>
   <p>A countdown timer starts from a duration you choose and counts down to zero, then alerts you that time is up. It is the opposite of a stopwatch: a stopwatch measures how long something took, while a countdown timer limits how long something is allowed to take. It is the right tool whenever you already know the time you want to give a task, such as a 25-minute study block, a 5-minute presentation slot or a 3-minute tea steep.</p>
@@ -538,6 +531,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

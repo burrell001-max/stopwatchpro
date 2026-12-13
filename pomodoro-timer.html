@@ -78,7 +78,7 @@
 </script>
 
 <link rel="stylesheet" href="fonts.css?v=20261214">
-<link rel="stylesheet" href="nav-menu.css?v=20261225">
+<link rel="stylesheet" href="nav-menu.css?v=20261213">
 
 <style>
 /* ══════════════════════════════════════════════════════════════
@@ -183,17 +183,6 @@ select#langSelect{
   border:1px solid var(--border); background:var(--surface); color:var(--text);
   border-radius:999px; padding:8px 10px; font-size:0.78rem; font-weight:600; cursor:pointer;
 }
-
-/* ── Ad slots (hidden during review so Google doesn't flag empty slots) ── */
-.ad-slot{
-  max-width:1100px; width:100%; margin:18px auto 0; padding:14px;
-  border-radius:var(--radius-sm);
-  text-align:center; font-size:0.72rem; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted);
-  display: none;
-}
-.ad-slot.leaderboard{min-height:90px;}
-.ad-slot.rectangle{min-height:250px; max-width:300px;}
 
 main{flex:1; width:100%;}
 .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
@@ -485,6 +474,10 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <main id="app"><div class="tool-shell"><div class="tool-title"><h1>Pomodoro Timer</h1></div></div></main>
 <p id="toolIntro" class="tool-intro">Work through focus sessions and breaks automatically: 25 minutes of focus, a 5-minute break and a longer break after every fourth session, all adjustable. A chime marks each change and the tab title shows the time left.</p>
 
+<aside class="ad-slot leaderboard" aria-label="Advertisement" data-ad-slot="" data-static>
+  <span class="ad-slot-label" data-i18n="ad_placeholder">Advertisement</span>
+</aside>
+
 <section class="wrap info-block" style="margin-top:40px; line-height:1.7;">
   <h2>What Is a Pomodoro Timer?</h2>
   <p>A Pomodoro timer runs the cycle behind the Pomodoro Technique, a time-management method created by Francesco Cirillo in the late 1980s and named after a tomato-shaped kitchen timer. You work in short, focused blocks (traditionally 25 minutes) separated by short breaks, with a longer break after every few blocks. The timer above keeps track of the phase and the session count for you, so you can stay on the task instead of watching a clock.</p>
@@ -515,7 +508,19 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
   <h2>Tips</h2>
   <p>Keep the tab open while you work. The remaining time is calculated from your device's clock, so it stays correct, but a browser that puts a background tab to sleep may delay the chime. Starting the timer also allows the page to play sound, so press Start before you rely on the alert. If you want a custom pattern with differently named steps, build it with the <a href="interval-timer.html">interval timer</a>; for a single fixed block, use the <a href="countdown-timer.html">countdown timer</a>.</p>
 
-  <h2>Frequently Asked Questions</h2>
+  <h2>Pomodoro, Timeboxing and the Interval Timer: Which One to Use</h2>
+<p>All three put a limit on a task, and they answer different questions. The Pomodoro timer runs a fixed focus-and-break cycle and counts how many complete cycles you finish. Timeboxing gives one specific task a slot in the day, whatever the length. The interval timer runs a list of named steps, which is what a workout or a workshop needs.</p>
+<p>Use the Pomodoro timer when the problem is starting and staying on one task. Use a countdown when the task has a natural length, such as a 40-minute meeting or a 90-minute exam. Use the interval timer when the steps have different names and different lengths, and you do not want to switch timers by hand.</p>
+
+<h2>What to Record to Get Better at It</h2>
+<p>Two numbers are enough: completed cycles and interruptions. Write the interruptions down as they happen, in one line each, and read the list at the end of the day. Most people find that the same three things break their blocks: notifications, an unanswered question they are waiting on, and a task that was never one block long.</p>
+<p>Look at the pattern once a week. If a specific task always breaks the timer, give it a longer block. If a specific hour always breaks, move the block. If nothing changes for two weeks, the length is probably wrong for the work rather than the technique being wrong for you.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Can I use the Pomodoro timer for a task that takes four hours?</h3>
+<p>Yes, if you break it into several blocks and record where each one stopped. Four pomodoros with a short note between them is usually more progress than one long attempt, and it gives you a much better estimate for next time.</p>
+<h3>Should I reset the timer if I get interrupted?</h3>
+<p>Reset it only if the interruption lasted more than a minute or two. A short interruption is a note on your list and a return to the block. A long one means the block is spent and the next one is fresh.</p>
   <h3>How long is one Pomodoro?</h3>
   <p>Traditionally one Pomodoro is a 25-minute focus session followed by a 5-minute break. This timer uses those lengths by default and lets you change them.</p>
   <h3>How many Pomodoros before a long break?</h3>
@@ -574,6 +579,6 @@ footer .footer-social a:hover,footer .footer-social a:focus-visible{border-botto
 <script src="i18n-chrome.js?v=20261230"></script>
 <script src="site-i18n.js?v=20261231"></script>
 <script src="nav.js?v=20261224"></script>
-<script src="app.js?v=20261230"></script>
+<script src="app.js?v=20261213"></script>
 </body>
 </html>

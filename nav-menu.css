@@ -199,3 +199,38 @@ header.site-header .header-actions select.site-lang:focus-visible{
 @media (max-width:900px){
   html[dir="rtl"] header.site-header .primary-nav a{ direction:rtl; text-align:right; }
 }
+
+/* ── Advertising slots ───────────────────────────────────────────────
+   A slot stays collapsed while its data-ad-slot is empty, because there
+   is no unit to show and an empty labelled box helps nobody. As soon as a
+   real unit ID is filled in, the slot takes its fixed height from the
+   first paint, so the digits and the Start/Stop buttons above it never
+   move when a creative arrives. `contain:layout` keeps an ad's internals
+   from resizing the slot itself. */
+.ad-slot{
+  position:relative;
+  display:none; align-items:center; justify-content:center;
+  width:100%; max-width:970px;
+  margin:26px auto 6px;
+  background:var(--surface-alt, #f1f4f8);
+  border:1px dashed var(--border, #e2e8f0);
+  border-radius:8px;
+  overflow:hidden;
+  contain:layout paint;
+}
+.ad-slot[data-ad-slot]:not([data-ad-slot=""]){display:flex;}
+.ad-slot.leaderboard{height:100px; max-width:320px;}
+.ad-slot.rectangle{height:250px; max-width:300px;}
+.ad-slot ins{display:block; width:100%; height:100%;}
+.ad-slot-label{
+  pointer-events:none;
+  font-family:var(--sans, Inter, system-ui, sans-serif);
+  font-size:0.64rem; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--muted, #5b6779); opacity:0.8;
+}
+.ad-slot.is-filled .ad-slot-label{display:none;}
+html[data-ads="off"] .ad-slot{display:none;}
+@media (min-width:1000px){
+  .ad-slot.leaderboard{height:90px; max-width:970px;}
+}
+
