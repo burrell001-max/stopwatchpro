@@ -121,6 +121,14 @@
     table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 0.9rem; }
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
     th { background: var(--surface); }
+    /* The seven-column table cannot fit a phone: let the article scroll it
+       sideways instead of widening the whole page. */
+    @media (max-width: 520px) {
+      body { grid-template-columns: minmax(0, 1fr); }
+      main { min-width: 0; width: 100%; }
+      article { min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th, td { white-space: nowrap; }
+    }
     .cta { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin: 32px 0; }
     .cta a.btn { display: inline-block; margin-top: 8px; background: var(--accent); color: #fff; text-decoration: none; padding: 9px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; margin-bottom: 16px; }
