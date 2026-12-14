@@ -336,6 +336,18 @@ def restore(translated, tags, trans):
     return TOKEN_RE.sub(lambda m: rewrite_tag(tags[int(m.group(1))], trans), escaped)
 
 
+MARKER_RE = re.compile(r'\{\{\s*(\d+)\s*\}\}')
+
+
+def protect_tokens(text):
+    """Send [[n]] as {{n}}: a plain bracket marker is sometimes dropped."""
+    return TOKEN_RE.sub(lambda m: '{{%s}}' % m.group(1), text)
+
+
+def unprotect_tokens(text):
+    return MARKER_RE.sub(lambda m: '[[%s]]' % m.group(1), text)
+
+
 def load_link_keys():
     """href -> chrome key maps, the footer label key, and every chrome-owned key.
 
@@ -487,7 +499,7 @@ def gtx_request(lines, lang):
     Uses the GET form of the endpoint: it answers up to roughly four thousand
     characters per request, while the POST form now redirects and is refused.
     """
-    query = '\n'.join(protect_brand(line) for line in lines)
+    query = '\n'.join(protect_tokens(protect_brand(line)) for line in lines)
     # client=gtx: the same endpoint, and the quota the 'at' client was hitting
     # answers 429 from a home connection while this one still serves.
     url = (ENDPOINT + '?client=gtx&sl=en&dt=t&tl=' + lang +
@@ -524,7 +536,7 @@ def translate_batch(lines, lang, depth=0):
             if len(parts) == len(lines) + 1 and parts[-1].strip() == '':
                 parts.pop()
             if len(parts) == len(lines):
-                return [norm(unprotect_brand(part)) for part in parts]
+                return [norm(unprotect_tokens(unprotect_brand(part))) for part in parts]
             break
         except urllib.error.HTTPError as error:
             if error.code == 429 or error.code >= 500:
@@ -539,7 +551,8 @@ def translate_batch(lines, lang, depth=0):
             time.sleep(2)
     if len(lines) == 1:
         try:
-            return [norm(unprotect_brand(gtx_text(gtx_request(lines, lang))))]
+            return [norm(unprotect_tokens(unprotect_brand(
+                gtx_text(gtx_request(lines, lang)))))]
         except Exception:
             return [None]
     if depth > 5:

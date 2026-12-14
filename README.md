@@ -20,6 +20,7 @@ Everything runs in the page. There is no account, no backend and no database; sa
 
 Run these from the repo root:
 
+- `python tools/ad-check.py` — ad placement guard. Fails when a legal or utility page carries a slot, when a slot sits above the timer controls or can shift the layout, or when the shared CSS stops reserving a fixed height.
 - `python tools/i18n-check.py` — pack layout, key set and untranslated sentences. It exits non-zero on any problem, including a page with no pack for a language.
 - `python tools/i18n-sitemap.py --check` — `sitemap.xml` is up to date with the pages and their commit dates. It reads `git log` for each `<lastmod>`, so run it in a git checkout.
 - `python tools/i18n-sitemap.py` — rewrite `sitemap.xml` after adding or editing a page. Do not edit the file by hand.
