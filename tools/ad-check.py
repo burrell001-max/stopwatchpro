@@ -7,20 +7,16 @@ Run from the repository root:
 
 The checks, all static so they need no browser:
 
-  - Legal and utility pages carry no ad slot, no `<ins class="adsbygoogle">`
-    and no AdSense script tag. Those pages load only the shared consent
-    script, and consent.js skips the ad request when a page has no
-    configured slot.
-  - A public page carries at most one `.ad-slot`, it has a `data-ad-slot`
-    attribute, and it sits after `</main>`: the timer card and the
-    Start/Stop buttons are drawn inside `<main>`, so a slot can never be
-    placed above them.
-  - No slot uses position fixed or sticky, and no slot uses min-height:
-    both would let a creative move the controls.
-  - `nav-menu.css` keeps the slot collapsed while `data-ad-slot` is empty,
-    and gives it a fixed 90 px (desktop) / 100 px (phone) height once a real
-    unit ID is set.
-  - `consent.js` asks for an ad only when a unit is configured.
+  - Legal and utility pages carry no ad slot, no `<ins class="adsbygoogle">`,
+    no AdSense script tag and no Adsterra banner script.
+  - A public page carries at most one `.ad-slot`, it sits after `</main>`,
+    it has the `ADVERTISEMENT` label above the ad box, and it holds the
+    Adsterra 300x250 banner script with key 43416dcff768bd3262eca8250d5020ee.
+  - No slot uses position fixed or sticky.
+  - `nav-menu.css` shows the slot centered with a 20-24 px top/bottom
+    margin, no dashed placeholder border and no background box, and keeps
+    the ad box at 300x250.
+  - `consent.js` asks for an AdSense unit only when a unit is configured.
 
 Exit status is non-zero when any check fails.
 """
@@ -39,9 +35,21 @@ AD_FREE = {
 }
 SKIP = {'googled689e5fb78af45db.html'}
 
+AD_KEY = '43416dcff768bd3262eca8250d5020ee'
+AD_SRC = 'https://bicea.org/22/' + AD_KEY
 SLOT = re.compile(r'<aside class="ad-slot[^"]*"[^>]*>', re.S)
-NEEDS = (
-    ('data-ad-slot=', 'has no data-ad-slot attribute'),
+LABEL = '<div class="ad-slot-label">ADVERTISEMENT</div>'
+SCRIPT = (
+    "<script>\n"
+    "  atOptions = {\n"
+    "    'key' : '%s',\n"
+    "    'format' : 'iframe',\n"
+    "    'height' : 250,\n"
+    "    'width' : 300,\n"
+    "    'params' : {}\n"
+    "  };\n"
+    "</script>\n"
+    '<script data-cfasync="false" src="%s"></script>' % (AD_KEY, AD_SRC)
 )
 
 
@@ -64,6 +72,8 @@ def main():
                 problems.append('%s: legal or utility page carries an ad slot' % name)
             if '.ad-slot' in source:
                 problems.append('%s: legal or utility page still references .ad-slot' % name)
+            if 'bicea.org' in source or AD_KEY in source:
+                problems.append('%s: ad-free page carries the Adsterra script' % name)
             continue
 
         if len(slots) > 1:
@@ -73,38 +83,50 @@ def main():
         slot_pages += 1
 
         tag = slots[0]
-        for needle, reason in NEEDS:
-            if needle not in tag:
-                problems.append('%s: ad slot %s' % (name, reason))
+        if 'aria-label="Advertisement"' not in tag:
+            problems.append('%s: ad slot has no Advertisement aria-label' % name)
         if re.search(r'position\s*:\s*(fixed|sticky)', tag):
             problems.append('%s: ad slot is fixed or sticky' % name)
         if 'min-height' in tag:
-            problems.append('%s: ad slot sets min-height instead of a fixed height' % name)
+            problems.append('%s: ad slot sets min-height inline instead of in the shared CSS' % name)
 
         main_end = source.rfind('</main>')
-        slot_at = source.index(tag)
-        if main_end < 0 or slot_at < main_end:
+        if main_end < 0 or source.index(tag) < main_end:
             problems.append('%s: ad slot is placed above the timer controls (before </main>)' % name)
+
+        slot_end = source.find('</aside>', source.index(tag))
+        block = source[source.index(tag):slot_end + len('</aside>')] if slot_end > 0 else tag
+        if LABEL not in block:
+            problems.append('%s: ad slot has no visible ADVERTISEMENT label' % name)
+        if '<div class="ad-box">' not in block:
+            problems.append('%s: ad slot has no .ad-box around the ad script' % name)
+        if SCRIPT not in block:
+            problems.append('%s: ad slot does not hold the exact Adsterra 300x250 script' % name)
 
     css = open(os.path.join(ROOT, 'nav-menu.css'), encoding='utf-8').read()
     base = re.search(r'\.ad-slot\{([^}]*)\}', css)
     if not base:
         problems.append('nav-menu.css: no .ad-slot rule')
     else:
-        if 'display:none' not in base.group(1).replace(' ', ''):
-            problems.append('nav-menu.css: an empty ad slot is not collapsed')
-        if 'min-height' in base.group(1):
-            problems.append('nav-menu.css: .ad-slot uses min-height; it can grow and shift the page')
+        rule = base.group(1).replace(' ', '')
+        if 'display:none' in rule:
+            problems.append('nav-menu.css: .ad-slot is hidden before the ad loads')
+        if 'dashed' in rule:
+            problems.append('nav-menu.css: .ad-slot still has a dashed placeholder border')
+        if 'background:transparent' not in rule:
+            problems.append('nav-menu.css: .ad-slot has a visible placeholder background')
+        if not re.search(r'margin:(2[0-4])pxauto', rule):
+            problems.append('nav-menu.css: .ad-slot needs a centered top/bottom margin of 20-24 px')
+        if 'align-items:center' not in rule or 'justify-content:center' not in rule:
+            problems.append('nav-menu.css: .ad-slot is not centered')
 
     required = [
-        (r'\.ad-slot\[data-ad-slot\]:not\(\[data-ad-slot=""\]\)\s*\{[^}]*display\s*:\s*flex',
-         'a configured slot is not shown'),
-        (r'\.ad-slot\.leaderboard\s*\{[^}]*height\s*:\s*100px',
-         'the phone leaderboard height is not fixed at 100 px'),
-        (r'\.ad-slot\.leaderboard\s*\{[^}]*height\s*:\s*90px',
-         'the desktop leaderboard height is not fixed at 90 px'),
-        (r'\.ad-slot\.rectangle\s*\{[^}]*height\s*:\s*250px',
-         'the rectangle height is not fixed at 250 px'),
+        (r'\.ad-slot-label\{[^}]*text-transform\s*:\s*uppercase',
+         'the ADVERTISEMENT label is not styled above the ad box'),
+        (r'\.ad-slot\s+\.ad-box\{[^}]*width\s*:\s*300px',
+         'the ad box is not 300 px wide'),
+        (r'\.ad-slot\s+\.ad-box\{[^}]*min-height\s*:\s*250px',
+         'the ad box does not reserve 250 px'),
     ]
     for pattern, reason in required:
         if not re.search(pattern, css):
