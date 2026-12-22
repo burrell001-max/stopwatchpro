@@ -199,38 +199,3 @@ header.site-header .header-actions select.site-lang:focus-visible{
 @media (max-width:900px){
   html[dir="rtl"] header.site-header .primary-nav a{ direction:rtl; text-align:right; }
 }
-
-/* ── Advertising slots ───────────────────────────────────────────────
-   Each public page carries one centred Adsterra 300x250 slot below the
-   tool or article. The container has no border and no background, so no
-   empty wireframe box shows while the ad loads. The ADVERTISEMENT label
-   stays above the ad box, and the 250 px box reserves its space so the
-   digits and Start/Stop buttons above it do not move when a creative
-   arrives. */
-.ad-slot{
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  width:100%; max-width:728px;
-  margin:22px auto; padding:0;
-  border:0; border-radius:0;
-  background:transparent;
-  color:var(--muted, #5b6779);
-}
-.ad-slot-label{
-  display:block; margin:0 0 6px; padding:0;
-  pointer-events:none;
-  font-family:var(--sans, Inter, system-ui, sans-serif);
-  font-size:0.68rem; font-weight:700; line-height:1.2;
-  letter-spacing:0.14em; text-transform:uppercase;
-  color:var(--muted, #5b6779);
-}
-.ad-slot .ad-box{
-  display:flex; align-items:center; justify-content:center;
-  width:300px; max-width:100%; min-height:250px;
-  overflow-x:auto; overflow-y:hidden;
-}
-.ad-slot ins{display:block; width:100%; height:100%;}
-html[data-ads="off"] .ad-slot{display:none;}
-@media (max-width:780px){
-  .ad-slot{max-width:320px;}
-}
-

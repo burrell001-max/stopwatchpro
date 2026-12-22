@@ -22,6 +22,23 @@
 (function () {
   'use strict';
 
+  /* Remove the old third-party push service worker (/sw.js) for returning visitors. */
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        for (var i = 0; i < regs.length; i++) {
+          var reg = regs[i];
+          var worker = reg.active || reg.waiting || reg.installing;
+          if (!worker || !worker.scriptURL) continue;
+          try {
+            var path = new URL(worker.scriptURL).pathname;
+            if (path === '/sw.js') reg.unregister();
+          } catch (err) { /* ignore bad URL */ }
+        }
+      }).catch(function () { /* ignore */ });
+    }
+  } catch (err) { /* no service worker support */ }
+
   var KEY = 'sp_consent';
   var GA_ID = 'G-4QM7BFWC5G';
   var ADS_CLIENT = 'ca-pub-5783852883880667';
